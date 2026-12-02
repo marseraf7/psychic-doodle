@@ -80,6 +80,11 @@ window.I18N.extend('cs', {
   terms_google: 'Vytvořením nového účtu přes Google souhlasíte s Podmínkami služby a se Zásadami ochrany osobních údajů (oba odkazy najdete v přihlašovacím okně). Souhlasit a pokračovat?',
   terms_update: 'Chcete-li účet dál používat, přečtěte si Podmínky služby a Zásady ochrany osobních údajů (na kartě Další) a souhlaste s nimi. Souhlasíte?',
   srv_terms_required: 'K vytvoření účtu je třeba souhlasit s Podmínkami služby',
+  data_export: 'Stáhnout moje data',
+  data_export_hint: 'Stáhněte si soubor JSON se svými osobními údaji: profil, partie, přátelé, odeslané zprávy, vytvořený obsah, zařízení…',
+  data_export_done: 'Soubor s vašimi daty je připraven',
+  data_export_failed: 'Soubor se nepodařilo stáhnout. Otevřete hru v běžném prohlížeči (Chrome, Safari…) a zkuste to znovu.',
+  srv_export_wait: 'Právě jste si stáhli svá data. Stáhnout je lze jednou za 10 minut – zkuste to prosím později.',
   srv_bad_name: 'Toto jméno obsahuje nevhodná slova',
   srv_weak_password: 'Toto heslo se dá snadno uhodnout – zvol prosím jiné',
 });

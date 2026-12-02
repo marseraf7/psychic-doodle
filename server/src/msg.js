@@ -12,6 +12,7 @@ const VI = {
   error: 'Lỗi',
   no_guest_key: 'Thiếu mã khách',
   too_many_attempts: 'Thử sai quá nhiều lần, vui lòng đợi vài phút',
+  export_wait: 'Bạn vừa tải dữ liệu của mình. Mỗi 10 phút chỉ tải được một lần, vui lòng đợi rồi thử lại',
   bad_username: 'Tên đăng nhập 3–20 ký tự: chữ thường không dấu, số, dấu _ hoặc .',
   short_password: 'Mật khẩu cần ít nhất 6 ký tự',
   username_taken: 'Tên đăng nhập đã có người dùng',

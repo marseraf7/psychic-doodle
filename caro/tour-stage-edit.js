@@ -397,7 +397,7 @@
     // Giai đoạn đứng trước phải là vòng tròn / Thụy Sĩ và có số người đi tiếp
     stages.forEach((c, i) => {
       if (i < stages.length - 1 && !c.points && c.type !== 'race' && c.type !== 'gsl' && c.type !== 'kings' && !((c.type === 'single' || c.type === 'double' || (K.kindOf && K.kindOf(c.type))) && c.advance)) stages[i] = DEFAULT.roundrobin();
-      else if (i < stages.length - 1 && !c.advance && c.type !== 'kings') c.advance = DEFAULT[c.type] ? DEFAULT[c.type]().advance : 1;
+      else if (i < stages.length - 1 && !c.advance && c.type !== 'kings') c.advance = Object.prototype.hasOwnProperty.call(DEFAULT, c.type) ? DEFAULT[c.type]().advance : 1;
     });
     dropPlayoff(stages);
     if (RE) RE.clean(stages);

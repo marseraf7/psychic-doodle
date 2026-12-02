@@ -80,6 +80,11 @@ window.I18N.extend('pt', {
   terms_google: 'Ao criar uma conta nova com o Google, você concorda com os Termos de serviço e a Política de privacidade (os dois links estão na janela de login). Concordar e continuar?',
   terms_update: 'Leia e concorde com os Termos de serviço e a Política de privacidade (na aba Mais) para continuar usando sua conta. Você concorda?',
   srv_terms_required: 'É preciso concordar com os Termos de serviço para criar uma conta',
+  data_export: 'Baixar meus dados',
+  data_export_hint: 'Baixe um arquivo JSON com seus dados pessoais: perfil, partidas, amigos, mensagens que você enviou, conteúdo que você criou, dispositivos…',
+  data_export_done: 'Seu arquivo de dados está pronto',
+  data_export_failed: 'Não foi possível baixar o arquivo. Abra o jogo em um navegador completo (Chrome, Safari…) e tente de novo.',
+  srv_export_wait: 'Você acabou de baixar seus dados. Só é possível baixar uma vez a cada 10 minutos; tente de novo mais tarde.',
   srv_bad_name: 'Esse nome contém palavras impróprias',
   srv_weak_password: 'Essa senha é fácil demais de adivinhar – escolha outra',
 });

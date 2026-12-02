@@ -58,7 +58,7 @@
     try { x = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { x = null; }
     F.d = { ...blank(), ...(x && x.d) };
     F.preset = x && Object.prototype.hasOwnProperty.call(PRESETS, x.preset) ? x.preset : 'arena';
-    F.stages = x && Array.isArray(x.stages) && x.stages.length ? x.stages.slice(0, MAX_STAGES) : PRESETS[F.preset] ? PRESETS[F.preset]() : null;
+    F.stages = x && Array.isArray(x.stages) && x.stages.length ? x.stages.slice(0, MAX_STAGES) : Object.prototype.hasOwnProperty.call(PRESETS, F.preset) ? PRESETS[F.preset]() : null;
     if (F.preset === 'custom' && !F.stages) F.stages = PRESETS.groups_single();
     // Giờ bắt đầu đã qua (nháp cũ) → về mặc định
     if (!F.d.start || new Date(F.d.start).getTime() < Date.now()) F.d.start = defaultStart();
@@ -191,7 +191,7 @@
     if (form.preset) {
       form.preset.onchange = () => {
         F.preset = form.preset.value;
-        if (PRESETS[F.preset]) F.stages = PRESETS[F.preset]();
+        if (Object.prototype.hasOwnProperty.call(PRESETS, F.preset)) F.stages = PRESETS[F.preset]();
         else if (F.preset === 'custom' && !F.stages) F.stages = PRESETS.groups_single();
         drawStages();
         sync();

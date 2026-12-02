@@ -80,6 +80,11 @@ window.I18N.extend('zh-Hant', {
   terms_google: '使用 Google 建立新帳號，即表示你同意服務條款與隱私政策（兩個連結都在登入視窗中）。要同意並繼續嗎？',
   terms_update: '要繼續使用帳號，請閱讀並同意服務條款與隱私政策（在「更多」分頁）。你同意嗎？',
   srv_terms_required: '建立帳號必須先同意服務條款',
+  data_export: '下載我的資料',
+  data_export_hint: '下載包含你個人資料的 JSON 檔案：個人檔案、對局、好友、你傳送的訊息、你建立的內容、裝置等。',
+  data_export_done: '資料檔案已產生',
+  data_export_failed: '無法下載檔案。請用完整的瀏覽器（Chrome、Safari 等）開啟遊戲後重試。',
+  srv_export_wait: '你剛剛下載過資料。每 10 分鐘只能下載一次，請稍後再試。',
   srv_bad_name: '名稱包含不當用語',
   srv_weak_password: '密碼太容易被猜到，請換一個',
 });

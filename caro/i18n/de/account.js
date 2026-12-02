@@ -80,6 +80,11 @@ window.I18N.extend('de', {
   terms_google: 'Wenn du mit Google ein neues Konto erstellst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu (beide Links findest du im Anmeldefenster). Zustimmen und fortfahren?',
   terms_update: 'Lies bitte die Nutzungsbedingungen und die Datenschutzerklärung (im Tab Mehr) und stimme ihnen zu, um dein Konto weiter zu nutzen. Stimmst du zu?',
   srv_terms_required: 'Zum Erstellen eines Kontos musst du den Nutzungsbedingungen zustimmen',
+  data_export: 'Meine Daten herunterladen',
+  data_export_hint: 'Lade eine JSON-Datei mit deinen persönlichen Daten herunter: Profil, Partien, Freunde, gesendete Nachrichten, erstellte Inhalte, Geräte…',
+  data_export_done: 'Deine Datendatei ist fertig',
+  data_export_failed: 'Die Datei konnte nicht heruntergeladen werden. Öffne das Spiel in einem vollwertigen Browser (Chrome, Safari…) und versuche es erneut.',
+  srv_export_wait: 'Du hast deine Daten gerade heruntergeladen. Der Download ist nur alle 10 Minuten möglich – versuche es später erneut.',
   srv_bad_name: 'Dieser Name enthält unangemessene Wörter',
   srv_weak_password: 'Dieses Passwort ist zu leicht zu erraten – bitte wähle ein anderes',
 });

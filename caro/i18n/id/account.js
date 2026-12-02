@@ -80,6 +80,11 @@ window.I18N.extend('id', {
   terms_google: 'Membuat akun baru dengan Google berarti kamu setuju dengan Ketentuan layanan dan Kebijakan privasi (kedua tautan ada di kotak masuk). Setuju dan lanjutkan?',
   terms_update: 'Baca dan setujui Ketentuan layanan dan Kebijakan privasi (di tab Lainnya) untuk terus memakai akunmu. Setuju?',
   srv_terms_required: 'Kamu harus menyetujui Ketentuan layanan untuk membuat akun',
+  data_export: 'Unduh data saya',
+  data_export_hint: 'Unduh berkas JSON berisi data pribadimu: profil, permainan, teman, pesan yang kamu kirim, konten yang kamu buat, perangkat…',
+  data_export_done: 'Berkas datamu sudah siap',
+  data_export_failed: 'Berkas tidak bisa diunduh. Buka game di peramban lengkap (Chrome, Safari…) lalu coba lagi.',
+  srv_export_wait: 'Kamu baru saja mengunduh datamu. Unduhan hanya bisa sekali tiap 10 menit, coba lagi nanti.',
   srv_bad_name: 'Nama itu mengandung kata yang tidak pantas',
   srv_weak_password: 'Kata sandi itu terlalu mudah ditebak – pilih yang lain',
 });

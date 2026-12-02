@@ -72,8 +72,9 @@
       lastHeard = Date.now();
       let m;
       try { m = JSON.parse(e.data); } catch (err) { return; }
-      if (handlers[m.t]) handlers[m.t](m);
-      for (const fn of hooks[m.t] || []) fn(m); // phần mở rộng (social.js)
+      // Tên loại tin do máy chủ gửi: chỉ nhận khoá của chính đối tượng (không 'constructor', '__proto__'… thừa kế từ Object.prototype)
+      if (Object.prototype.hasOwnProperty.call(handlers, m.t)) handlers[m.t](m);
+      if (Object.prototype.hasOwnProperty.call(hooks, m.t)) for (const fn of hooks[m.t]) fn(m); // phần mở rộng (social.js)
     };
     ws.onclose = () => dropped(0);
   }
@@ -369,13 +370,13 @@
   document.querySelectorAll('.privacy-link').forEach((a) => { a.href = privacyUrl; });
   /**
    * Tài khoản chưa đồng ý Điều khoản dịch vụ bản hiện hành (tài khoản cũ, tạo qua Telegram / VK, hoặc điều khoản vừa đổi):
-   * hỏi MỘT lần mỗi lần mở trang. Đồng ý → acceptTerms (máy chủ ghi phiên bản + thời điểm). Huỷ → vẫn dùng bình thường, lần mở sau hỏi lại.
+   * hỏi MỘT lần cho mỗi tài khoản mỗi lần mở trang. Đồng ý → acceptTerms (máy chủ ghi phiên bản + thời điểm). Huỷ → vẫn dùng bình thường, lần mở sau hỏi lại.
    */
-  let termsAsked = false;
+  let termsAskedFor = ''; // uid đã được hỏi trong lần mở trang này (đăng xuất rồi đăng nhập tài khoản khác thì hỏi tiếp)
   function askTerms() {
     const me = S.me;
-    if (termsAsked || !me || me.guest || me.terms !== false || !S.termsV || !window.CaroConfirm) return;
-    termsAsked = true;
+    if (!me || me.guest || me.terms !== false || termsAskedFor === me.uid || !S.termsV || !window.CaroConfirm) return;
+    termsAskedFor = me.uid;
     window.CaroConfirm.ask(T('terms_update')).then((ok) => { if (ok) send({ t: 'acceptTerms', v: S.termsV }); });
   }
   // Điều khoản dịch vụ (terms.html): cùng chỗ với chính sách quyền riêng tư

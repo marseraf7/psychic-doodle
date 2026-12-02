@@ -80,6 +80,11 @@ window.I18N.extend('fr', {
   terms_google: 'En créant un nouveau compte avec Google, vous acceptez les Conditions d’utilisation et la Politique de confidentialité (les deux liens se trouvent dans la fenêtre de connexion). Accepter et continuer ?',
   terms_update: 'Lisez et acceptez les Conditions d’utilisation et la Politique de confidentialité (dans l’onglet Plus) pour continuer à utiliser votre compte. Acceptez-vous ?',
   srv_terms_required: 'Vous devez accepter les Conditions d’utilisation pour créer un compte',
+  data_export: 'Télécharger mes données',
+  data_export_hint: 'Téléchargez un fichier JSON contenant vos données personnelles : profil, parties, amis, messages envoyés, contenu créé, appareils…',
+  data_export_done: 'Votre fichier de données est prêt',
+  data_export_failed: 'Impossible de télécharger le fichier. Ouvrez le jeu dans un navigateur complet (Chrome, Safari…) et réessayez.',
+  srv_export_wait: 'Vous venez de télécharger vos données. Le téléchargement n’est possible qu’une fois toutes les 10 minutes ; réessayez plus tard.',
   srv_bad_name: 'Ce nom contient des mots inappropriés',
   srv_weak_password: 'Ce mot de passe est trop facile à deviner – veuillez en choisir un autre',
 });

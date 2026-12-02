@@ -80,6 +80,11 @@ window.I18N.extend('tr', {
   terms_google: 'Google ile yeni bir hesap oluşturmak, Hizmet şartlarını ve Gizlilik politikasını kabul ettiğin anlamına gelir (iki bağlantı da giriş kutusunda). Kabul edip devam edilsin mi?',
   terms_update: 'Hesabını kullanmaya devam etmek için lütfen Hizmet şartlarını ve Gizlilik politikasını (Daha fazla sekmesinde) oku ve kabul et. Kabul ediyor musun?',
   srv_terms_required: 'Hesap oluşturmak için Hizmet şartlarını kabul etmen gerekir',
+  data_export: 'Verilerimi indir',
+  data_export_hint: 'Kişisel verilerini içeren bir JSON dosyası indir: profil, oyunlar, arkadaşlar, gönderdiğin mesajlar, oluşturduğun içerikler, cihazlar…',
+  data_export_done: 'Veri dosyan hazır',
+  data_export_failed: 'Dosya indirilemedi. Oyunu tam bir tarayıcıda (Chrome, Safari…) açıp yeniden dene.',
+  srv_export_wait: 'Verilerini az önce indirdin. Her 10 dakikada yalnızca bir kez indirebilirsin, lütfen daha sonra tekrar dene.',
   srv_bad_name: 'Bu ad uygunsuz sözcükler içeriyor',
   srv_weak_password: 'Bu şifre çok kolay tahmin edilir – lütfen başka bir şifre seç',
 });

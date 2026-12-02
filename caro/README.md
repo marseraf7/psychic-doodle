@@ -570,6 +570,7 @@ node caro/tests/e2e/devices.e2e.js       # bố cục đa thiết bị: điện 
 | `history.js`, `i18n-history.js` | Lịch sử đấu: thẻ Trên máy này / Online, quyền xem, danh sách ván, xem lại, phân tích |
 | `local-games.js`, `local-history.js`, `local-save.js`, `i18n-local.js` | Lịch sử đấu trên máy này: kho ván (localStorage), danh sách + chọn nhiều để xoá, hỏi lưu khi thoát ván, Cài đặt |
 | `devices.js`, `i18n-devices.js` | Thiết bị: nơi tài khoản đang đăng nhập, đăng xuất từ xa |
+| `data-export.js` | Tải dữ liệu cá nhân (JSON): nút trong Cài đặt tài khoản ↔ máy chủ `server/src/hub/data-export.js` + `server/src/store-export*.js` (phản chiếu `Store.deleteUser`) |
 | `timectl.js`, `tc-picker.js`, `local-clock.js`, `setup.css` | Mức thời gian cho phép (dùng chung máy chủ); bộ chọn thời gian; đồng hồ tổng khi chơi trên máy; giao diện Thiết lập ván đấu |
 | `player-strips.js`, `game.css`, `puzzle-home.js`, `pages.css` | Thẻ người chơi + thanh công cụ màn chơi; thẻ Câu đố hôm nay; kiểu danh sách của tab Câu đố / Học tập / Xem |
 | `feat-dlg.js`, `style-stats.css` | Khung chung cho trang tính năng mở dạng hộp (tạo `<dialog>` lúc cần, hàng ở tab Xem thêm) + biểu đồ thanh thắng / hoà / thua, đường độ chính xác |
