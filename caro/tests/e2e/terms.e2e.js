@@ -83,7 +83,8 @@ const { TERMS_VERSION } = require('../../../server/src/terms.js');
   await q.click('#confirm-ok');
   for (let i = 0; i < 40 && !(app.store.byUsername.get('tm_old').terms); i++) await sleep(100);
   ok(app.store.byUsername.get('tm_old').terms && app.store.byUsername.get('tm_old').terms.v === TERMS_VERSION, 'Đồng ý: máy chủ ghi phiên bản');
-  ok(await q.evaluate(() => window.CaroOnline.state.me.terms === true), 'me.terms = true sau khi đồng ý');
+  // tin `me` tới sau lúc máy chủ ghi: chờ thay vì đọc ngay (CI chậm hơn máy này)
+  ok(await q.waitForFunction(() => window.CaroOnline.state.me.terms === true, null, { timeout: 8000 }).then(() => true, () => false), 'me.terms = true sau khi đồng ý');
 
   // Huỷ: không ghi, vẫn dùng được
   app.store.createUser({ username: 'tm_old2', name: 'Cũ 2', pass });
