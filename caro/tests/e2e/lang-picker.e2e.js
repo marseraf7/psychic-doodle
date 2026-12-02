@@ -72,7 +72,9 @@ const ROOT = path.join(__dirname, '..', '..');
   const extra = ['es', 'fr', 'de', 'pt', 'it', 'pl', 'uk', 'tr', 'id', 'nl', 'hi', 'th', 'he', 'fa', 'sw'];
   // ngôn ngữ đã có khung (status hidden – vd. es, fr…) thì chỉ đổi status
   for (const c of extra) src = NL.setStatus(new RegExp(`code: '${c}'`).test(src) ? src : NL.addToLangs(src, NL.cldrInfo(c)), c, 'mt-draft');
-  src = NL.addToLangs(src, NL.cldrInfo('ar')); // ar còn hidden
+  // ar (RTL): hidden – nếu langs.js chưa có thì thêm; đang hiện thì ép lại hidden để thử ?lang=ar
+  src = src.replace(/^    \{ code: 'ar',.*\n/m, '');
+  src = NL.addToLangs(src, NL.cldrInfo('ar'));
   const p2 = await open('vi', '?bundle=0', src);
   await toLangPage(p2);
   r = await rows(p2);

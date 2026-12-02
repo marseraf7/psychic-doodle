@@ -103,7 +103,9 @@ test('i18n.js: chọn ngôn ngữ (trình duyệt, ?lang=, đã lưu); thiếu k
 
 test('i18n.js: hướng chữ (dir="rtl"), ngôn ngữ hidden chỉ mở bằng ?lang=, số nhiều theo Intl.PluralRules', () => {
   const NL = require('../scripts/new-lang.js');
-  const src = NL.addToLangs(fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8'), NL.cldrInfo('ar'));
+  // ar có thể đã có trong langs.js (hidden hoặc đã hiện): dựng bản thử không có ar rồi thêm lại ở trạng thái hidden
+  const without = (t, c) => t.replace(new RegExp("^    \\{ code: '" + c + "',.*\\n", 'm'), '');
+  const src = NL.addToLangs(without(fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8'), 'ar'), NL.cldrInfo('ar'));
   // ar còn 'hidden': trình duyệt tiếng Ả Rập không tự chọn; ?lang=ar thì mở để người dịch xem thử
   assert.strictEqual(runI18n({ languages: ['ar-EG', 'en'], langsSrc: src }).I18N.lang, 'en');
   const ar = runI18n({ search: '?lang=ar', langsSrc: src });
