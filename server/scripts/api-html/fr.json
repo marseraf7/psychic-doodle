@@ -1,0 +1,36 @@
+{
+  "label": "Français",
+  "host": "votre-domaine",
+  "title": "Caro x Gomoku – API publique",
+  "back": "Retour au jeu",
+  "h1": "API publique (v1)",
+  "meta": "Données JSON en lecture seule pour les sites web, les bots Discord / Telegram et les outils de statistiques.",
+  "chips": ["Lecture seule", "Sans clé", "CORS ouvert", "OpenAPI 3.1"],
+  "rules_h": "Règles générales",
+  "rules": [
+    "URL de base : <code>/api/v1</code> (le même domaine que cette page).",
+    "Chaque IP peut faire <strong>120 requêtes par minute</strong> ; au-delà, vous recevez <code>429</code> avec <code>Retry-After</code> (secondes).",
+    "Chaque réponse porte un <code>ETag</code> : renvoyez-le dans <code>If-None-Match</code> pour obtenir <code>304</code> (sans nouveau téléchargement).",
+    "Les erreurs ont toujours cette forme : <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Aucune donnée privée : e-mail, amis, joueurs bloqués, appareils. Les parties récentes ne sont renvoyées que si l’historique des parties du joueur est public ; les tournois privés, de club ou en brouillon ne sont pas accessibles."
+  ],
+  "nota_h": "Notation des cases",
+  "nota": "Le plateau est illimité. Les cases sont nommées sur un cadre de 15×15 autour du centre : colonnes a…o de gauche à droite, lignes 1…15 de bas en haut, et le centre est <code>h8</code> ; au-delà du cadre, le décompte continue (colonnes p, q…, lignes 16…, lignes 0, -1…). En JSON, un coup s’écrit <code>[x, y]</code> : x augmente vers la droite, y augmente vers le bas, et <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpoints",
+  "col": ["Chemin", "Renvoie"],
+  "ex_h": "Exemples",
+  "spec": "Description complète (OpenAPI 3.1) :",
+  "eps": [
+    "Profil public : cote par cadence, victoires / défaites / nulles, résultats en tournoi",
+    "Historique de la cote : <code>[temps en ms, cote]</code> par catégorie",
+    "Parties récentes (<code>?max=1…50</code>) ; historique des parties non public → <code>\"hidden\": true</code>",
+    "Une partie par son identifiant de partage (comme un lien de relecture)",
+    "Partie en texte de type PGN, avec la notation de Caro",
+    "Informations sur un tournoi public",
+    "Classement du tournoi",
+    "Les 50 meilleurs joueurs (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Retransmission du tournoi : parties en cours, classement, derniers résultats (<code>key</code> = identifiant du tournoi ; hors ligne : <code>o.</code> + identifiant)",
+    "Problème du jour (change à 0 h, heure du Vietnam ; <code>?date=YYYY-MM-DD</code>)",
+    "Document OpenAPI 3.1"
+  ]
+}

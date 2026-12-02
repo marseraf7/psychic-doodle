@@ -114,6 +114,21 @@ const ROOT = path.join(__dirname, '..', '..');
   ok(al.right < al.left && al.tick, 'RTL: "English" căn phải, dấu chọn bên trái ' + JSON.stringify(al));
   await shot(p3, 'lang-picker-ar-rtl-390.png');
 
+  // ---------------------------------------------------------------- 4. Trang tĩnh: ngôn ngữ hidden không có nút trên thanh, vẫn mở được bằng #<mã>
+  for (const page of ['privacy.html', 'connector.html', 'licenses.html', 'api.html']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errors.push(page + ': ' + e.message));
+    await gotoRetry(p, `http://localhost:${PORT}/${page}`, { waitUntil: 'domcontentloaded' });
+    await sleep(300);
+    const nav = await p.$$eval('.langs a', (a) => a.map((x) => x.getAttribute('href').slice(1)));
+    ok(nav.length >= 8 && ['es', 'pt', 'fr', 'de'].every((c) => !nav.includes(c)), `${page}: thanh ngôn ngữ không có es / pt / fr / de (hidden): ${nav.join(' ')}`);
+    await p.goto(`http://localhost:${PORT}/${page}#es`, { waitUntil: 'domcontentloaded' });
+    await sleep(300);
+    ok(await p.evaluate(() => { const s = document.getElementById('es'); return !!s && !s.hidden && s.lang === 'es'; }), `${page}#es: mở được mục tiếng Tây Ban Nha bằng link`);
+    await ctx.close();
+  }
+
   ok(!errors.length, 'không có lỗi JS' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await finish();
 })();
