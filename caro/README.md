@@ -516,6 +516,7 @@ node caro/tests/e2e/devices.e2e.js       # bố cục đa thiết bị: điện 
 | `eval-key.js`, `eval-cloud.js` | Bộ nhớ chấm dùng chung: khoá thế chuẩn hoá (dời / xoay / lật, dùng chung máy chủ); hỏi / gửi máy chủ khi đã đăng nhập |
 | `rapfi/` | Rapfi WebAssembly (GPL-3): `worker.js`, `brain.js` (cách nghĩ mỗi nước, đọc chuỗi nước tốt nhất), `rapfi-single-simd128.{js,wasm}`, `rapfi-caro-simd128.{js,wasm}` (Rapfi-CARO), mô hình cổ điển + `model-caro.bin`, `COPYING.txt`, `SOURCE.md`, `build/` (mã nguồn, bản vá Rapfi-CARO, cách dựng) |
 | `licenses.html` | Giấy phép mã nguồn mở (Rapfi GPL-3, mạng CC0, phông OFL) – 4 ngôn ngữ, dùng `privacy.js` |
+| `terms.html` | Điều khoản dịch vụ (vi / en / ru / zh, dùng `privacy.js`); phiên bản ở `server/src/terms.js`, quy trình ở `docs/dieu-khoan-dich-vu-02-12-2026.md` |
 | `connector.html`, `policy-page.css` | Hướng dẫn connector Caro x Gomoku cho Claude (máy chủ MCP `server/src/mcp/`) – 4 ngôn ngữ, dùng `privacy.js`; kiểu trang chữ dùng chung với `privacy.html` |
 | `attention.js` | Ván online: tiêu đề tab "Đến lượt bạn" / "Đang chờ đối thủ", biểu tượng tab nhấp nháy khi tới lượt mà đang ở tab khác; giữ màn hình sáng khi đang có ván và đang ở bàn cờ (Wake Lock) |
 | `live-analysis.js` | Phân tích ngầm ván đang chơi trong Web Worker riêng; `study.js` lấy các thế đã chấm qua `CaroLive.evalsFor` |
@@ -569,6 +570,7 @@ node caro/tests/e2e/devices.e2e.js       # bố cục đa thiết bị: điện 
 | `history.js`, `i18n-history.js` | Lịch sử đấu: thẻ Trên máy này / Online, quyền xem, danh sách ván, xem lại, phân tích |
 | `local-games.js`, `local-history.js`, `local-save.js`, `i18n-local.js` | Lịch sử đấu trên máy này: kho ván (localStorage), danh sách + chọn nhiều để xoá, hỏi lưu khi thoát ván, Cài đặt |
 | `devices.js`, `i18n-devices.js` | Thiết bị: nơi tài khoản đang đăng nhập, đăng xuất từ xa |
+| `data-export.js` | Tải dữ liệu cá nhân (JSON): nút trong Cài đặt tài khoản ↔ máy chủ `server/src/hub/data-export.js` + `server/src/store-export*.js` (phản chiếu `Store.deleteUser`) |
 | `timectl.js`, `tc-picker.js`, `local-clock.js`, `setup.css` | Mức thời gian cho phép (dùng chung máy chủ); bộ chọn thời gian; đồng hồ tổng khi chơi trên máy; giao diện Thiết lập ván đấu |
 | `player-strips.js`, `game.css`, `puzzle-home.js`, `pages.css` | Thẻ người chơi + thanh công cụ màn chơi; thẻ Câu đố hôm nay; kiểu danh sách của tab Câu đố / Học tập / Xem |
 | `feat-dlg.js`, `style-stats.css` | Khung chung cho trang tính năng mở dạng hộp (tạo `<dialog>` lúc cần, hàng ở tab Xem thêm) + biểu đồ thanh thắng / hoà / thua, đường độ chính xác |

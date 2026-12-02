@@ -112,10 +112,12 @@ const PORT = Number(process.env.E2E_PORT) || 8191;
       const grid = await p.evaluate(() => [[0, 0], [3, -2], [-4, 1], [5, 5]].map((c) => window.CaroApp.screenOf(c[0], c[1]).map(Math.round)));
       if (!rtl) boardPts[w] = grid;
       else ok(JSON.stringify(grid) === JSON.stringify(boardPts[w]), `${tag} bàn cờ: toạ độ màn hình của các ô trùng LTR (không lật) ${JSON.stringify(grid)} = ${JSON.stringify(boardPts[w])}`);
-      for (const cell of [[0, 0], [2, -2]]) {
+      // Nước thứ hai: máy có thể vừa đi đúng ô định bấm ((2,-2) là nước đáp hay gặp của máy) → lấy ô trống đầu tiên trong danh sách
+      for (const cands of [[[0, 0]], [[2, -2], [-3, 3], [4, 4], [-4, -3]]]) {
         await p.waitForFunction(() => document.querySelector('#turn') && window.CaroApp.board.moves.length % 2 === 0, null, { timeout: 15000 }).catch(() => {});
         await sleep(300);
         const n0 = await p.evaluate(() => window.CaroApp.board.moves.length);
+        const cell = await p.evaluate((cs) => cs.find((c) => window.CaroApp.board.get(c[0], c[1]) === 0) || cs[0], cands);
         const free = await p.evaluate((c) => window.CaroApp.board.get(c[0], c[1]) === 0, cell);
         const [sx, sy] = await p.evaluate((c) => window.CaroApp.screenOf(c[0], c[1]), cell);
         await p.mouse.click(sx, sy);

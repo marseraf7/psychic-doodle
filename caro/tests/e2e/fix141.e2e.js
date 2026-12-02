@@ -52,6 +52,7 @@ const { setup, play, roomOf, sleep } = require('./helpers');
     await sleep(150);
     await p.fill('#auth-form input[name=username]', name);
     await p.fill('#auth-form input[name=password]', 'caro-pass1');
+    await p.check('#auth-terms');
     await p.click('#auth-submit');
     await sleep(700);
     p.uname = name;

@@ -59,9 +59,9 @@ Tạo bằng `node server/scripts/new-lang.js add id` (dữ liệu CLDR qua ICU 
 | seed | Unggulan | |
 | bye | Bye (lolos otomatis) | |
 | tie-breaker | Penentu seri | Buchholz, Sonneborn-Berger giữ nguyên |
-| round robin | Round robin (liga penuh) | |
+| round robin | Liga penuh (round robin) | |
 | single / double elimination | Gugur tunggal / Gugur ganda | |
-| grand final | Grand final | |
+| grand final | Final utama (nhãn ngắn); trong câu dài giữ "grand final" | |
 | Swiss | Sistem Swiss | |
 | check-in | Check-in | |
 | walkover / forfeit | menang WO / kalah WO | |
@@ -79,12 +79,12 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 
 ## Danh sách việc
 
-- [ ] Điền bảng thuật ngữ ở trên.
-- [ ] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/id/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
-- [ ] Đủ hết thì `i18n_files: 'all'`.
-- [ ] Chữ phía máy chủ `server/src/i18n/id.js` (mẫu `server/src/i18n/ja.js`).
+- [x] Điền bảng thuật ngữ ở trên.
+- [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/id/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
+- [x] Đủ hết thì `i18n_files: 'all'` (đã đặt).
+- [x] Chữ phía máy chủ `server/src/i18n/id.js` (mẫu `server/src/i18n/ja.js`).
 - [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
 - [ ] Phông theo chữ viết nếu chữ Latn thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
-- [ ] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.
+- [x] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.
 - [ ] Ảnh chụp 390px: Trang chủ, trong ván, Cài đặt → Ngôn ngữ.
 - [ ] Claude đổi status: `node server/scripts/new-lang.js status id mt-draft`; có người bản xứ soát trong game thì `reviewed`.

@@ -346,7 +346,7 @@
         <footer class="home-foot">
           <p class="home-about" data-i18n="home_about">Caro x Gomoku is a free, ad-free website and app for playing Caro (Vietnamese five-in-a-row) and Gomoku: play friends or matched opponents online, play against computer characters, analyse your games, solve puzzles and learn openings. Google Sign-In is used only to create and sign in to your player account.</p>
           <p class="home-credit" data-i18n="home_credit">Một sản phẩm của Chi đoàn Đại học Tổng hợp Bộ Nội vụ Liên bang Nga</p>
-          <p class="home-links"><a class="privacy-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy policy</a> · <a class="licenses-link" href="licenses.html" target="_blank" rel="noopener" data-i18n="licenses">Open-source licenses</a> · <a class="api-link" href="api.html" target="_blank" rel="noopener" data-i18n="api_docs">Public API for developers</a></p>
+          <p class="home-links"><a class="terms-link" href="terms.html" target="_blank" rel="noopener" data-i18n="terms">Terms of service</a> · <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy policy</a> · <a class="licenses-link" href="licenses.html" target="_blank" rel="noopener" data-i18n="licenses">Open-source licenses</a> · <a class="api-link" href="api.html" target="_blank" rel="noopener" data-i18n="api_docs">Public API for developers</a></p>
         </footer>
       </div>
     </section>
@@ -398,6 +398,7 @@
           <button type="button" class="li" id="more-settings"><svg class="ico li-ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="li-t" data-i18n="settings"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <button type="button" class="li online-need" data-social="account"><svg class="ico li-ic" aria-hidden="true"><use href="#i-user"/></svg><span class="li-t" data-i18n="account_settings"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <button type="button" class="li online-need" data-social="devices"><svg class="ico li-ic" aria-hidden="true"><use href="#i-phone"/></svg><span class="li-t" data-i18n="dev_title"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <a class="li terms-link" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-info"/></svg><span class="li-t" data-i18n="terms"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
           <a class="li privacy-link" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="li-t" data-i18n="privacy"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
           <a class="li licenses-link" href="licenses.html" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-info"/></svg><span class="li-t" data-i18n="licenses"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
         <!-- Tài liệu API công khai v1 (api.html – C4) -->
@@ -486,7 +487,8 @@
         <button type="button" class="li" data-open="habits"><svg class="ico li-ic" aria-hidden="true"><use href="#i-medal2"/></svg><span class="li-t" data-i18n="habits_title"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
         <!-- Trợ năng: bàn phím, chế độ không nhìn bàn (a11y.js) -->
         <button type="button" class="li" id="set-a11y"><svg class="ico li-ic" aria-hidden="true"><use href="#i-key"/></svg><span class="li-t" data-i18n="a11y_title"></span><svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <a class="li privacy-link" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="li-t" data-i18n="privacy"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="li terms-link" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-info"/></svg><span class="li-t" data-i18n="terms"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="li privacy-link" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-shield"/></svg><span class="li-t" data-i18n="privacy"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
         <a class="li licenses-link" href="licenses.html" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-info"/></svg><span class="li-t" data-i18n="licenses"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
         <!-- Tài liệu API công khai v1 (api.html – C4) -->
         <a class="li api-link" href="api.html" target="_blank" rel="noopener"><svg class="ico li-ic" aria-hidden="true"><use href="#i-globe"/></svg><span class="li-t" data-i18n="api_docs"></span><svg class="ico chev" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -741,6 +743,8 @@
       <label class="field"><span data-i18n="username"></span><input name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label class="field"><span data-i18n="password"></span><input name="password" type="password" maxlength="100" autocomplete="current-password" required></label>
       <a href="#" class="link login-only" id="go-forgot" data-i18n="forgot" hidden></a>
+      <label class="check reg-only" id="auth-terms-row"><input type="checkbox" id="auth-terms" name="terms"> <span data-i18n="terms_agree"></span></label>
+      <p class="hint auth-legal"><a class="terms-link" target="_blank" rel="noopener" data-i18n="terms"></a> · <a class="privacy-link" target="_blank" rel="noopener" data-i18n="privacy"></a></p>
       <p class="err" id="auth-err"></p>
       <button class="primary wide" id="auth-submit"></button>
       <div class="google-box" id="google-box" hidden>
@@ -1084,6 +1088,11 @@
         <h3 data-i18n="blocked_list"></h3>
         <ul class="people" id="blocked-list"></ul>
       </section>
+      <!-- Tải dữ liệu cá nhân (data-export.js) -->
+      <section class="card" id="export-card">
+        <p class="hint" data-i18n="data_export_hint"></p>
+        <button type="button" class="ghost wide" id="data-export-btn" data-i18n="data_export"></button>
+      </section>
       <form class="card danger" id="delete-form">
         <h3 data-i18n="delete_account"></h3>
         <p class="hint" data-i18n="delete_hint"></p>
@@ -1091,6 +1100,7 @@
         <p class="err" id="delete-err"></p>
         <button class="danger-btn" data-i18n="delete_btn"></button>
       </form>
+      <a class="link terms-link" target="_blank" rel="noopener" data-i18n="terms"></a>
       <a class="link privacy-link" target="_blank" rel="noopener" data-i18n="privacy"></a>
     </div>
   </dialog>
@@ -1285,6 +1295,7 @@
   <script src="history.js"></script>
   <script src="local-history.js"></script>
   <script src="devices.js"></script>
+  <script src="data-export.js"></script>
   <script src="match.js"></script>
   <script src="gamex.js"></script>
   <script src="rich-text.js"></script>

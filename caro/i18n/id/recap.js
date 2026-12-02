@@ -1,0 +1,23 @@
+// Tiếng Indonesia – bản dịch máy / AI của caro/i18n-recap.js (docs/dich/id.md; docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('id', {
+  rc_title: 'Rekap',
+  rc_t_month: 'Bulan',
+  rc_t_year: 'Tahun',
+  rc_year: 'Tahun {y}',
+  rc_prev: 'Periode sebelumnya',
+  rc_next: 'Periode berikutnya',
+  rc_empty: 'Belum ada permainan di periode ini.',
+  rc_dl: 'Seri / kalah',
+  rc_streak: 'Rekor menang beruntun terpanjang',
+  rc_days: 'Hari bermain',
+  rc_pz: 'Puzzle terpecahkan',
+  rc_storm: 'Rekor Storm',
+  rc_fav_rule: 'Aturan favorit: {rule} ({n} permainan)',
+  rc_fav_pool: 'Kontrol waktu favorit: {pool} ({n} permainan)',
+  rc_best: 'Kemenangan terbaik: melawan {name} ({r} poin)',
+  rc_best_anon: 'Kemenangan terbaik: melawan lawan ber-rating {r}',
+  rc_opp: 'Lawan yang paling sering dimainkan: {name} ({n} permainan)',
+  rc_note: 'Berdasarkan permainan yang tersimpan di akunmu. Puzzle dan Storm berasal dari perangkat ini. Nama lawan hanya ditampilkan kalau kalian berdua membagikan riwayat permainan secara publik. Bulan, tahun, dan hari bermain mengikuti zona waktu perangkatmu.',
+  rc_note_local: 'Berdasarkan permainan yang tersimpan di perangkat ini. Bulan, tahun, dan hari bermain mengikuti zona waktu perangkatmu.',
+  rc_share: 'Bagikan gambar rekap',
+});

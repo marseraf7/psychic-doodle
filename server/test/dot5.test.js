@@ -8,6 +8,7 @@
  * File này chứa các bài thử qua máy chủ thật cho mục 74 và mục 24.
  */
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const { ctx, Client, account, until } = require('./otour-client.js');
@@ -19,7 +20,7 @@ async function admin() {
   if (boss) return boss;
   for (const k of [...ctx.app.hub.fails.keys()]) if (k.startsWith('reg:')) ctx.app.hub.fails.delete(k);
   boss = await Client.open();
-  await boss.req({ t: 'register', username: 'boss', password: 'caro-pass1' }, 'welcome', undefined, 15000);
+  await boss.req({ t: 'register', terms: TERMS_V, username: 'boss', password: 'caro-pass1' }, 'welcome', undefined, 15000);
   return boss;
 }
 /** CLB đã duyệt của một chủ mới: { owner, id, c (bản ghi trên máy chủ) }. */

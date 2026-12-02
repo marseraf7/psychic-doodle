@@ -2,7 +2,7 @@
  * Online – tài khoản: thẻ tài khoản trong bảng Online (khách / đã đăng nhập, đổi tên, đăng xuất, liên kết Google),
  * hộp thoại đăng nhập / đăng ký, nút Google (web: thư viện GIS; app điện thoại: tài khoản Google trên máy).
  * online.js gọi window.CaroOnlineAuth(ctx) một lần (ctx: trạng thái + hàm chung của online.js); trả về
- * { renderAccount, openAuth, authLabel }.
+ * { renderAccount, openAuth, authLabel, askGoogleTerms }.
  */
 (function () {
   'use strict';
@@ -90,6 +90,7 @@
       f.password.autocomplete = tab === 'login' ? 'current-password' : 'new-password';
       f.password.minLength = tab === 'login' ? 1 : 6;
       $('auth-err').textContent = '';
+      f.terms.checked = false; // mỗi lần mở hộp thoại: chưa đồng ý (không tick sẵn)
       const gb = $('google-box');
       gb.hidden = !googleAvailable();
       if (googleAvailable()) mountGoogle($('google-btn'));
@@ -101,9 +102,27 @@
       const f = e.target;
       $('auth-err').textContent = '';
       const msg = { t: authTab, username: f.username.value.trim().toLowerCase(), password: f.password.value };
-      if (authTab === 'register') msg.name = f.name.value.trim();
+      if (authTab === 'register') {
+        if (!f.terms.checked) { $('auth-err').textContent = T('terms_need'); return; } // ô đồng ý không tick sẵn
+        msg.name = f.name.value.trim();
+        msg.terms = S.termsV;
+      }
       send(msg);
     };
+
+    // Google: gửi kèm đồng ý điều khoản khi đang ở thẻ Đăng ký và đã tích ô. Máy chủ thấy tài khoản Google chưa có mà không
+    // kèm đồng ý thì báo terms_required → askGoogleTerms hỏi một lần rồi gửi lại cùng thông tin đăng nhập (tài khoản có sẵn: vào thẳng).
+    let googleCred = '';
+    function sendGoogle(credential, agreed) {
+      googleCred = credential;
+      const ok = agreed || (authTab === 'register' && $('auth-form').terms.checked);
+      send({ t: 'google', credential, terms: ok ? S.termsV : undefined });
+    }
+    async function askGoogleTerms() {
+      const cred = googleCred;
+      googleCred = '';
+      if (cred && await window.CaroConfirm.ask(T('terms_google'))) sendGoogle(cred, true);
+    }
 
     // Thư viện Google chỉ được tải khi máy chủ bật đăng nhập Google.
     let gisPromise = null;
@@ -116,7 +135,7 @@
           s.onload = () => {
             window.google.accounts.id.initialize({
               client_id: S.googleClientId,
-              callback: (r) => send({ t: 'google', credential: r.credential }),
+              callback: (r) => sendGoogle(r.credential),
             });
             resolve(window.google);
           };
@@ -144,7 +163,7 @@
         b.disabled = true;
         try {
           const credential = await window.CaroNative.google.signIn(S.googleClientId);
-          send({ t: 'google', credential });
+          sendGoogle(credential);
         } catch (e) {
           // Người dùng tự huỷ thì im lặng; lỗi khác thì báo
           if (!/cancel/i.test(String(e && (e.message || e.code) || e))) toast(T('google_load_fail'));
@@ -155,6 +174,6 @@
     /** Đổi ngôn ngữ: chữ nút gửi của hộp thoại đăng nhập. */
     function authLabel() { if (ctx.isOpen('auth')) $('auth-submit').textContent = T(authTab === 'login' ? 'login' : 'register'); }
 
-    return { renderAccount, openAuth, authLabel };
+    return { renderAccount, openAuth, authLabel, askGoogleTerms };
   };
 })();

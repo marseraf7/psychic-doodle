@@ -1,0 +1,20 @@
+// Tiếng Thổ Nhĩ Kỳ (tr) – bản dịch của caro/i18n-fairplay.js (docs/dich/tr.md, docs/van-phong-4-ngon-ngu.md). Bản dịch AI, chưa có người bản xứ soát.
+window.I18N.extend('tr', {
+  fp_title: 'Adil oyun incelemesi',
+  fp_hint: 'İncelenecek oyunlar. Sayılar yalnızca bilgi içindir: otomatik olarak ceza verilmez, kararı bir yönetici verir.',
+  fp_open_n: 'İnceleme bekleyen: {n} oyun',
+  fp_empty: 'Bu listede oyun yok.',
+  fp_st_open: 'İncelenecek',
+  fp_st_reviewed: 'İncelendi',
+  fp_st_dismissed: 'Reddedildi',
+  fp_st_all: 'Tümü',
+  fp_why_blur: 'Sekmeden sık ayrıldı',
+  fp_why_tour_top: 'Turnuvanın ilk tahtası',
+  fp_why_report: 'Hile nedeniyle şikâyet edildi',
+  fp_blur: 'sekmeden {n} kez ayrıldı, {s} sn',
+  fp_stats: 'motorla eşleşme %{m} · ortalama düşüş %{l} · doğruluk %{a} ({n} hamle)',
+  fp_analyze: 'Motorla karşılaştır',
+  fp_running: 'Analiz ediliyor…',
+  fp_mark_reviewed: 'İncelendi',
+  fp_mark_dismissed: 'Reddet',
+});

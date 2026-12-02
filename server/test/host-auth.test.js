@@ -3,6 +3,7 @@
 // vector VK chính thức (github.com/VKCOM/vk-apps-launch-params/examples/node.js).
 // Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
@@ -316,7 +317,7 @@ let seq = 0;
 async function account(name) {
   const c = await Client.open();
   const username = name || 'hl_' + (++seq) + '_' + crypto.randomBytes(2).toString('hex');
-  await c.req({ t: 'register', username, password: 'caro-pass1', name: 'Hl' + seq }, 'welcome');
+  await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name: 'Hl' + seq }, 'welcome');
   return { c, username };
 }
 const tg = (id, more) => tgData(tgFields(id, more));

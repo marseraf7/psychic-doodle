@@ -1,0 +1,21 @@
+// Italian (it) – bản dịch của caro/i18n-look.js (docs/dich/it.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('it', {
+  board_style: 'Scacchiera',
+  board_color: 'Colore della scacchiera',
+  board_paper: 'Carta (segue il tema)',
+  board_wood: 'Legno',
+  board_green: 'Verde',
+  board_blue: 'Blu',
+  board_night: 'Notte',
+  piece_style: 'Pedine',
+  pieces_classic: 'X/O sottili',
+  pieces_bold: 'X/O in grassetto',
+  pieces_stones: 'Pietre nere / bianche',
+  sound_style: 'Stile dei suoni',
+  sound_classic: 'Predefinito',
+  sound_wood: 'Colpo sul legno',
+  sound_soft: 'Morbido',
+  set_g_game: 'Partita',
+  set_g_display: 'Schermo',
+  set_g_sound: 'Suoni e comandi',
+});

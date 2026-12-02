@@ -1,0 +1,22 @@
+// Italian (it) – bản dịch của caro/i18n-tour-adv.js (docs/dich/it.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('it', {
+  tadv_settings: 'Impostazioni avanzate',
+  tadv_title: 'Impostazioni avanzate',
+  tadv_back_quick: 'Modulo rapido',
+  tadv_tab_basic: 'Informazioni',
+  tadv_tab_format: 'Formato',
+  tadv_tab_games: 'Partite',
+  tadv_tab_reg: 'Iscrizione e check-in',
+  tadv_tab_access: 'Visibilità e accesso',
+  tadv_help_basic: 'Il nome e la descrizione compaiono nell\'elenco dei tornei e nella pagina del torneo.',
+  tadv_help_format: 'Scegli un modello oppure combina fino a 3 fasi. In fondo, il numero di incontri e il tempo stimato si aggiornano in tempo reale.',
+  tadv_help_games: 'Vale per tutte le partite del torneo.',
+  tadv_help_reg: 'Orario di inizio, limite di giocatori, check-in prima dell\'inizio e teste di serie.',
+  tadv_help_access: 'Chi vede il torneo nell\'elenco e chi può partecipare.',
+  draft_reset: 'Ripristina',
+  tour_name_required: 'Dai un nome al torneo.',
+  tour_bad_max: 'Il limite di giocatori deve essere tra {lo} e {hi}.',
+  est_line: '≈ {m} incontri · {w} turni · circa {t} (con {n} giocatori)',
+  est_arena: 'Arena · {t} · fino a {n} giocatori',
+  est_hm: '{h} h e {m} minuti',
+});

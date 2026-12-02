@@ -87,7 +87,7 @@
         t.innerHTML = T('turn', { p: glyph(state.turn) }) + who +
           (state.thinking ? ` <span class="thinking">${esc(T('thinking'))}</span>` : '');
       }
-      $('score').innerHTML = ruleChip(state.rule) + `<span class="x">X</span> ${state.score[X]} : ${state.score[O]} <span class="o">O</span>`;
+      $('score').innerHTML = ruleChip(state.rule) + `<span class="x">X</span> ${Number(state.score[X]) || 0} : ${Number(state.score[O]) || 0} <span class="o">O</span>`;
       $('btn-undo').hidden = !state.allowUndo;
       $('btn-undo').disabled = !state.board.moves.length || state.thinking;
       $('btn-analyze').disabled = state.board.moves.length < 2 || state.thinking;

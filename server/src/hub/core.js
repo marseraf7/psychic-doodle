@@ -2,6 +2,7 @@
 'use strict';
 const { E, fmt } = require('../msg.js');
 const R = require('../rating.js');
+const { TERMS_VERSION, termsOk } = require('../terms.js');
 const { DRAW } = require('../room.js');
 const { OFFLINE_FORFEIT_MS, NEXT_GAME_MS, INVITE_TTL_MS, ROOM_IDLE_MS, SEAT_IDLE_MS, FAIL_WINDOW_MS, DRAW_COOLDOWN_MS, userPid, uidOf } = require('./shared.js');
 
@@ -252,6 +253,7 @@ class Hub {
       admin: this.isAdmin(uid),
       histVis: this.histVisOf(u), // ai xem được Lịch sử đấu (history.js)
       playban: this.playbanLeft(pid), // ms còn lại của lệnh cấm tìm trận (bỏ ván nhiều)
+      terms: termsOk(u), // đã đồng ý Điều khoản dịch vụ bản hiện hành (false → app hỏi một lần, hub/terms.js)
     };
   }
 
@@ -264,6 +266,7 @@ class Hub {
       googleClientId: this.googleClientId,
       hostAuth: this.hostProviders(), // nền tảng Mini App bật đăng nhập (host-login.js)
       resetEnabled: !!this.sendMail,
+      termsV: TERMS_VERSION, // phiên bản Điều khoản dịch vụ hiện hành (client gửi lại khi đăng ký / acceptTerms)
       room: room ? this.roomView(room) : null,
     });
     if (this.queue.has(pid)) conn.send(this.queueMsg(pid));
