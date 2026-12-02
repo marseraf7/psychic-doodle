@@ -35,6 +35,11 @@
     { code: 'pt', name: 'Português', html: 'pt', intl: 'pt-BR', google: 'pt', og: 'pt_BR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
     { code: 'fr', name: 'Français', html: 'fr', intl: 'fr-FR', google: 'fr', og: 'fr_FR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
     { code: 'de', name: 'Deutsch', html: 'de', intl: 'de-DE', google: 'de', og: 'de_DE', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'id', name: 'Indonesia', html: 'id', intl: 'id-ID', google: 'id', og: 'id_ID', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'tr', name: 'Türkçe', html: 'tr', intl: 'tr-TR', google: 'tr', og: 'tr_TR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'it', name: 'Italiano', html: 'it', intl: 'it-IT', google: 'it', og: 'it_IT', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'hi', name: 'हिन्दी', html: 'hi', intl: 'hi-IN', google: 'hi', og: 'hi_IN', fallback: 'en', dir: true, script: 'Deva', status: 'hidden' },
+    { code: 'ar', name: 'العربية', html: 'ar', intl: 'ar-AE', google: 'ar', og: 'ar_AE', fallback: 'en', dir: true, script: 'Arab', rtl: true, status: 'hidden' },
     // @new-lang – server/scripts/new-lang.js chèn ngôn ngữ mới ngay trên dòng này (giữ nguyên dòng)
   ];
   for (const x of LIST) x.hreflang = x.hreflang || x.html;

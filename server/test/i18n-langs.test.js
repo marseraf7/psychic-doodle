@@ -237,7 +237,7 @@ test('Ngôn ngữ thư mục: không sót chữ Việt / chữ Anh chưa dịch;
   // Chữ riêng của tiếng Việt. Ngôn ngữ chữ Latin có â ê ô hợp lệ (fr: être, même, côté; pt: você, tênis, avô) chỉ bắt ă đ ơ ư và
   // chữ có dấu thanh (khối U+1EA0–1EF9 – đặc trưng tiếng Việt: ế ầ ộ…); các ngôn ngữ khác bắt cả â ê ô.
   const VI_FULL = /[ăâđêôơưĂÂĐÊÔƠƯ\u1ea0-\u1ef9]/, VI_NARROW = /[ăđơưĂĐƠƯ\u1ea0-\u1ef9]/;
-  const CIRC = new Set(['fr', 'pt', 'es', 'de']);
+  const CIRC = new Set(['fr', 'pt', 'es', 'de', 'tr']); // tr: â î û (kâr, hâlâ)
   const bad = [];
   for (const d of DIRS) {
     for (const [k, s0] of Object.entries(d.merged)) {
