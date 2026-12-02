@@ -16,18 +16,47 @@ Tạo bằng `node server/scripts/new-lang.js add tr` (dữ liệu CLDR qua ICU 
 
 | Tiếng Anh | Türkçe | Ghi chú |
 | --- | --- | --- |
-| Caro | Caro | giữ chữ Latin; lần đầu giải thích "Caro (cờ năm quân kiểu Việt Nam)" |
-| Gomoku / Renju | | |
+| Caro | Caro | giữ chữ Latin; lần đầu giải thích "Caro (Vietnam usulü beş taşlı oyun)" |
+| Gomoku / Renju | Gomoku / Renju | giữ nguyên, không phiên âm |
 | X / O (quân) | X / O | giữ nguyên |
-| five in a row | | |
-| undo | | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại" |
-| resign | | |
-| draw | | |
-| rematch | | |
-| tournament / bracket / round | | |
-| rating (Elo) | | |
-| puzzle | | |
-| room / room code | | |
+| stone / piece | taş | "X taşı", "O taşı" |
+| move (nước đi) | hamle | "{n}. hamle" |
+| five in a row | arka arkaya beş taş / beşli dizi | |
+| open three / open four | açık üçlü / açık dörtlü | hai đầu còn trống |
+| double three / double four | 3-3 / 4-4 (çifte üçlü / çifte dörtlü) | |
+| forbidden move (Renju) | yasak hamle | |
+| overline | uzun dizi (altı veya daha fazla taş) | |
+| undo | geri al | nghĩa "hoàn tác nước vừa đi" (nút: "Geri al"; "Hamleyi geri al") |
+| resign | pes et | nút: "Pes et" |
+| draw | berabere / beraberlik | |
+| rematch | rövanş | |
+| new game | yeni oyun | |
+| game / match | oyun / maç | maç = trận thể thao / giải; oyun = ván cờ |
+| tournament / bracket / round | turnuva / eşleşme ağacı / tur | matchday = hafta (lig) |
+| stage / group | aşama / grup | |
+| seed / bye | seri başı / bay | |
+| tie-breaker | eşitlik bozma ölçütü | Buchholz, Sonneborn–Berger giữ nguyên |
+| standings | puan durumu | bảng xếp hạng kỳ thủ: "sıralama" |
+| round robin | herkes herkesle (lig usulü) | |
+| single / double elimination | tek eleme / çift eleme | |
+| grand final | büyük final | |
+| Swiss | İsviçre sistemi | |
+| check-in | katılım onayı | |
+| walkover / forfeit | hükmen galibiyet / hükmen mağlubiyet | |
+| organizer | organizatör | |
+| rating (Elo) | Elo puanı / reyting | |
+| puzzle | bulmaca | Puzzle Storm: "Bulmaca Fırtınası" |
+| room / room code | oda / oda kodu | |
+| time per move / clock / increment | hamle başına süre / saat / ek süre | |
+| engine / computer opponent | motor / bilgisayar | |
+| replay / analysis | tekrar / analiz | |
+| opening | açılış | 26 khai cuộc Renju giữ tên như bản tiếng Anh |
+| club / friend | kulüp / arkadaş | |
+| sign in / account | giriş yap / hesap | |
+| easy / medium / hard | kolay / orta / zor | |
+
+Xưng hô: "sen" (thân mật); nút / nhãn dùng danh từ hoặc mệnh lệnh ngắn. Chữ hoa Thổ: i → İ, ı → I (dùng `toLocaleUpperCase('tr')`
+nếu cần). Biến / tên riêng đứng trước hậu tố: viết dạng "Nhãn: {n}" để khỏi chia hậu tố hoà hợp nguyên âm.
 
 ## Số nhiều
 

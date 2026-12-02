@@ -1,0 +1,23 @@
+// Tiếng Thổ Nhĩ Kỳ (tr) – bản dịch của caro/i18n-recap.js (docs/dich/tr.md, docs/van-phong-4-ngon-ngu.md). Bản dịch AI, chưa có người bản xứ soát.
+window.I18N.extend('tr', {
+  rc_title: 'Özet',
+  rc_t_month: 'Ay',
+  rc_t_year: 'Yıl',
+  rc_year: 'Yıl {y}',
+  rc_prev: 'Önceki dönem',
+  rc_next: 'Sonraki dönem',
+  rc_empty: 'Bu dönemde henüz oyun yok.',
+  rc_dl: 'Berabere / kaybedilen',
+  rc_streak: 'En uzun galibiyet serisi',
+  rc_days: 'Oynanan gün',
+  rc_pz: 'Çözülen bulmaca',
+  rc_storm: 'Fırtına rekoru',
+  rc_fav_rule: 'Favori kural: {rule} ({n} oyun)',
+  rc_fav_pool: 'Favori süre ayarı: {pool} ({n} oyun)',
+  rc_best: 'En iyi galibiyet: {name} karşısında ({r} puan)',
+  rc_best_anon: 'En iyi galibiyet: {r} puanlı bir rakibe karşı',
+  rc_opp: 'En çok oynanan rakip: {name} ({n} oyun)',
+  rc_note: 'Hesabında kayıtlı oyunlara dayanır. Bulmacalar ve Fırtına bu cihazdan gelir. Rakip adları yalnızca ikiniz de oyun geçmişinizi herkese açık paylaşıyorsanız gösterilir. Aylar, yıllar ve oynanan günler cihazının saat dilimine göre hesaplanır.',
+  rc_note_local: 'Bu cihazda kayıtlı oyunlara dayanır. Aylar, yıllar ve oynanan günler cihazının saat dilimine göre hesaplanır.',
+  rc_share: 'Özet görselini paylaş',
+});
