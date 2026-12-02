@@ -1,6 +1,6 @@
 # Sinh caro/api.html (tài liệu API công khai v1, 4 ngôn ngữ – C4) từ một bảng để 4 bản luôn khớp nhau.
 # Dùng: python3 server/scripts/gen-api-html.py caro/api.html   (thêm đường dẫn mới: sửa PATHS + eps của cả 4 ngôn ngữ, và api-v1-openapi.js)
-# Ngôn ngữ thư mục (ja, ko, cs, zh-Hant – caro/langs.js): mỗi ngôn ngữ một file server/scripts/api-html/<mã>.json, cùng khoá
+# Ngôn ngữ thư mục (ja, ko, cs, zh-Hant, es, pt, fr, de – caro/langs.js): mỗi ngôn ngữ một file server/scripts/api-html/<mã>.json, cùng khoá
 # như một mục của L dưới đây + "host" (chữ thay cho tên miền trong ví dụ) + "label" (tên trên thanh ngôn ngữ). Chưa có file
 # thì trang để một dòng chỗ trống "@lang-slot <mã>" (các nhánh dịch song song mỗi nhánh thay đúng dòng của mình).
 import html, json, os, sys
@@ -43,7 +43,7 @@ EX = '''curl https://&lt;HOST&gt;/api/v1/player/an_nguyen
 curl https://&lt;HOST&gt;/api/v1/game/AbCdEf12.txt
 curl -H 'If-None-Match: W/"…"' 'https://&lt;HOST&gt;/api/v1/leaderboard?pool=blitz\''''
 HOST = {'vi': 'tên-miền', 'en': 'your-domain', 'ru': 'домен', 'zh': '域名'}
-DIR_LANGS = [('ja', 'ja'), ('ko', 'ko'), ('cs', 'cs'), ('zh-Hant', 'zh-Hant')]  # (mã, <html lang>) – thứ tự chỗ trống trên trang
+DIR_LANGS = [('ja', 'ja'), ('ko', 'ko'), ('cs', 'cs'), ('zh-Hant', 'zh-Hant'), ('es', 'es'), ('pt', 'pt'), ('fr', 'fr'), ('de', 'de')]  # (mã, <html lang>) – thứ tự chỗ trống trên trang
 EXTRA = {}
 for code, _ in DIR_LANGS:
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'api-html', code + '.json')
@@ -61,6 +61,7 @@ out = ['''<!doctype html>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="style-extras.css">
+  <script src="migrate-in.js"></script>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="policy-page.css">
   <link rel="stylesheet" href="api-page.css">

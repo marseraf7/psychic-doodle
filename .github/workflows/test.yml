@@ -7,7 +7,24 @@ on:
   # PR nào cũng chạy (kể cả PR chỉ sửa tài liệu): nhánh chính bắt buộc các check này xanh mới cho merge
   pull_request:
 
+# Quyền tối thiểu cho mã thử nghiệm (đợt 1 chuỗi cung ứng): chỉ đọc nội dung repo; artifact / cache không cần quyền ghi repo
+permissions:
+  contents: read
+
 jobs:
+  # Lỗ hổng đã biết trong thư viện chạy thật (server/, app/): báo mức high trở lên. Không thuộc check bắt buộc – thư viện bị công bố lỗi
+  # sau khi PR xanh không được làm PR đỏ oan; Dependabot mở PR nâng bản. Cần mạng tới registry.npmjs.org.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: server
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: app
   test:
     runs-on: ubuntu-latest
     steps:

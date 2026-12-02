@@ -1,0 +1,21 @@
+// Deutsch (de) – bản dịch của caro/i18n-look.js (docs/dich/de.md; bản dịch máy / AI, chưa có người bản xứ soát).
+window.I18N.extend('de', {
+  board_style: 'Brett',
+  board_color: 'Brettfarbe',
+  board_paper: 'Papier (je nach Design)',
+  board_wood: 'Holz',
+  board_green: 'Grün',
+  board_blue: 'Blau',
+  board_night: 'Nacht',
+  piece_style: 'Spielsteine',
+  pieces_classic: 'X/O dünn',
+  pieces_bold: 'X/O fett',
+  pieces_stones: 'Schwarze / weiße Steine',
+  sound_style: 'Klangstil',
+  sound_classic: 'Standard',
+  sound_wood: 'Holzklopfen',
+  sound_soft: 'Sanft',
+  set_g_game: 'Spiel',
+  set_g_display: 'Anzeige',
+  set_g_sound: 'Ton & Bedienung',
+});
