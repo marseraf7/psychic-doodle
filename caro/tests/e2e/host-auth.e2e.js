@@ -140,7 +140,7 @@ const vkStub = ({ embedded = true, otherId = '' } = {}) => `(function () {
   const init2 = tgInit(515151, 'Olga');
   const c = await open(tgUrl(init2), { init: init2 });
   await waitFor(c, () => window.CaroHostAuth.state === 'unlinked');
-  await c.evaluate(() => window.CaroOnline.send({ t: 'register', username: 'olga_caro', password: 'caro-pass1', name: 'Olga' }));
+  await c.evaluate(() => window.CaroOnline.send({ t: 'register', terms: window.CaroOnline.state.termsV, username: 'olga_caro', password: 'caro-pass1', name: 'Olga' }));
   ok(await waitFor(c, () => window.CaroOnline.state.me && !window.CaroOnline.state.me.guest), 'đăng ký tài khoản Caro trong Mini App');
   await toMore(c);
   ok(await waitFor(c, () => document.getElementById('host-auth-link')), 'tài khoản chưa liên kết: nút "Link Telegram"');

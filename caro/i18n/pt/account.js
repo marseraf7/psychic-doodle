@@ -74,6 +74,12 @@ window.I18N.extend('pt', {
   account_deleted: 'Sua conta foi excluída. Agora você está jogando como convidado.',
   deleted_player: 'Jogador excluído',
   privacy: 'Política de privacidade',
+  terms: 'Termos de serviço',
+  terms_agree: 'Concordo com os Termos de serviço e a Política de privacidade',
+  terms_need: 'Marque a caixa para concordar com os termos e criar sua conta',
+  terms_google: 'Ao criar uma conta nova com o Google, você concorda com os Termos de serviço e a Política de privacidade (os dois links estão na janela de login). Concordar e continuar?',
+  terms_update: 'Leia e concorde com os Termos de serviço e a Política de privacidade (na aba Mais) para continuar usando sua conta. Você concorda?',
+  srv_terms_required: 'É preciso concordar com os Termos de serviço para criar uma conta',
   srv_bad_name: 'Esse nome contém palavras impróprias',
   srv_weak_password: 'Essa senha é fácil demais de adivinhar – escolha outra',
 });

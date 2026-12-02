@@ -1,4 +1,5 @@
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 // C4: câu trả lời thật của /api/v1/* khớp lược đồ trong OpenAPI (api-v1-openapi.js) – kiểm bằng một bộ đọc lược đồ nhỏ
 // (type / properties / required / items / enum / allOf / additionalProperties / $ref tới components.responses).
 // Mỗi đường dẫn mô tả có ít nhất một mẫu thật được kiểm; lỗi (404 / 405 / 429) khớp lược đồ Error.
@@ -51,7 +52,7 @@ test('API v1: mọi câu trả lời mẫu khớp lược đồ OpenAPI (kiểu,
   // Giải công khai (quản trị viên tạo – không chờ duyệt) để có giải + bảng xếp hạng + tường thuật
   for (const k of [...hub.fails.keys()]) if (k.startsWith('reg:')) hub.fails.delete(k);
   const boss = await Client.open();
-  await boss.req({ t: 'register', username: 'boss', password: 'caro-pass1', name: 'Boss' }, 'welcome', undefined, 15000);
+  await boss.req({ t: 'register', terms: TERMS_V, username: 'boss', password: 'caro-pass1', name: 'Boss' }, 'welcome', undefined, 15000);
   const { id: tid } = await boss.req({ t: 'tourCreate', name: 'Schema Cup', format: 'bracket', startsAt: Date.now() + 5 * 60000, timeLimit: 30, offline: true,
     stages: [{ type: 'roundrobin', groups: 1, bestOf: 1, points: { w: 3, d: 1, l: 0 } }] }, 'tourCreated');
   await boss.req({ t: 'tourAddPlayers', id: tid, names: ['An', 'Bình', 'Chi'] }, 'tourAddResult');

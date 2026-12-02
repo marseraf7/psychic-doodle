@@ -74,6 +74,12 @@ window.I18N.extend('fr', {
   account_deleted: 'Votre compte a été supprimé. Vous jouez désormais en tant qu’invité.',
   deleted_player: 'Joueur supprimé',
   privacy: 'Politique de confidentialité',
+  terms: 'Conditions d’utilisation',
+  terms_agree: 'J’accepte les Conditions d’utilisation et la Politique de confidentialité',
+  terms_need: 'Cochez la case pour accepter les conditions et créer votre compte',
+  terms_google: 'En créant un nouveau compte avec Google, vous acceptez les Conditions d’utilisation et la Politique de confidentialité (les deux liens se trouvent dans la fenêtre de connexion). Accepter et continuer ?',
+  terms_update: 'Lisez et acceptez les Conditions d’utilisation et la Politique de confidentialité (dans l’onglet Plus) pour continuer à utiliser votre compte. Acceptez-vous ?',
+  srv_terms_required: 'Vous devez accepter les Conditions d’utilisation pour créer un compte',
   srv_bad_name: 'Ce nom contient des mots inappropriés',
   srv_weak_password: 'Ce mot de passe est trop facile à deviner – veuillez en choisir un autre',
 });

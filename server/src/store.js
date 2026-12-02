@@ -216,12 +216,13 @@ class Store {
     this.db.close();
   }
 
-  createUser({ username, name, pass = null, google = null }) {
+  createUser({ username, name, pass = null, google = null, terms = null }) {
     const u = this.upgrade({
       id: crypto.randomBytes(8).toString('hex'),
       username, name, pass, google,
       created: Date.now(),
     });
+    if (terms) u.terms = terms; // đã đồng ý Điều khoản dịch vụ khi tạo (terms.js): { v: phiên bản, at: ms }
     this.index(u);
     this.q.upsertUser.run(u.id, u.username, JSON.stringify(u)); // ghi ngay: không mất tài khoản mới
     return u;

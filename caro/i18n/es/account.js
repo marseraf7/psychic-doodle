@@ -74,6 +74,12 @@ window.I18N.extend('es', {
   account_deleted: 'Tu cuenta se ha eliminado. Ahora juegas como invitado.',
   deleted_player: 'Jugador eliminado',
   privacy: 'Política de privacidad',
+  terms: 'Condiciones del servicio',
+  terms_agree: 'Acepto las Condiciones del servicio y la Política de privacidad',
+  terms_need: 'Marca la casilla para aceptar las condiciones y crear tu cuenta',
+  terms_google: 'Al crear una cuenta nueva con Google aceptas las Condiciones del servicio y la Política de privacidad (ambos enlaces están en el cuadro de inicio de sesión). ¿Aceptas y continúas?',
+  terms_update: 'Lee y acepta las Condiciones del servicio y la Política de privacidad (en la pestaña Más) para seguir usando tu cuenta. ¿Aceptas?',
+  srv_terms_required: 'Debes aceptar las Condiciones del servicio para crear una cuenta',
   srv_bad_name: 'Ese nombre contiene palabras inapropiadas',
   srv_weak_password: 'Esa contraseña es demasiado fácil de adivinar: elige otra',
 });

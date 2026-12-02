@@ -6,6 +6,7 @@
 //       ghế vẫn của X, X bị xử thua khi offline; Y không cướp được ván.
 // Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -70,7 +71,7 @@ async function account() {
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
   const username = 'id_' + (++seq) + '_' + crypto.randomBytes(3).toString('hex');
-  const w = await c.req({ t: 'register', username, password: PW, name: 'Id' + seq }, 'welcome');
+  const w = await c.req({ t: 'register', terms: TERMS_V, username, password: PW, name: 'Id' + seq }, 'welcome');
   return { c, username, pid: w.me.id };
 }
 

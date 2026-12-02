@@ -1,6 +1,7 @@
 // Kiểm thử băm mật khẩu bất đồng bộ (scrypt chạy ở luồng phụ): không chặn máy chủ, không lọt giới hạn số lần thử.
 // Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -58,7 +59,7 @@ async function account() {
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
   const username = 'au_' + (++seq) + '_' + crypto.randomBytes(3).toString('hex');
-  await c.req({ t: 'register', username, password: 'caro-pass1', name: 'Au' + seq }, 'welcome');
+  await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name: 'Au' + seq }, 'welcome');
   return { c, username };
 }
 

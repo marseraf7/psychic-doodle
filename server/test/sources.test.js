@@ -1,6 +1,7 @@
 // Nguồn người chơi (hub/sources.js, store-sources.js): src / ref trong hello, lần đầu thấy, khách → tài khoản, ván,
 // D1 / D7, bảng chỉ cho quản trị viên, không lưu IP / UA. Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
@@ -102,7 +103,7 @@ test('sources: hello mang src / ref; khách đăng ký giữ nguồn; ván onlin
     const a = await hello({ src: 'vk', ref: 'VK_Wall' });
     assert.deepStrictEqual(app.store.srcFirst(a.me.id), { day: dayOf(Date.now()), src: 'vk', ref: 'vk_wall' });
     const w = a.next((m) => m.t === 'auth');
-    a.send({ t: 'register', username: 'src_a', password: PASS, name: 'src_a' });
+    a.send({ t: 'register', terms: TERMS_V, username: 'src_a', password: PASS, name: 'src_a' });
     await w;
     const uid = app.store.byUsername.get('src_a').id;
     assert.strictEqual(app.store.srcFirst('u_' + uid).src, 'vk', 'tài khoản mới nhận nguồn của khách');
@@ -117,7 +118,7 @@ test('sources: hello mang src / ref; khách đăng ký giữ nguồn; ván onlin
     assert.strictEqual(denied.t, 'error');
     const boss = await hello({ src: 'web' });
     const wb = boss.next((m) => m.t === 'auth');
-    boss.send({ t: 'register', username: 'boss', password: PASS, name: 'boss' });
+    boss.send({ t: 'register', terms: TERMS_V, username: 'boss', password: PASS, name: 'boss' });
     await wb;
     const rep = await boss.req({ t: 'srcStats', days: 7 }, 'srcStats');
     assert.strictEqual(rep.t, 'srcStats');

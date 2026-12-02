@@ -74,6 +74,12 @@ window.I18N.extend('cs', {
   account_deleted: 'Tvůj účet byl smazán. Teď hraješ jako host.',
   deleted_player: 'Smazaný hráč',
   privacy: 'Zásady ochrany osobních údajů',
+  terms: 'Podmínky služby',
+  terms_agree: 'Souhlasím s Podmínkami služby a se Zásadami ochrany osobních údajů',
+  terms_need: 'Pro vytvoření účtu zaškrtněte souhlas s podmínkami',
+  terms_google: 'Vytvořením nového účtu přes Google souhlasíte s Podmínkami služby a se Zásadami ochrany osobních údajů (oba odkazy najdete v přihlašovacím okně). Souhlasit a pokračovat?',
+  terms_update: 'Chcete-li účet dál používat, přečtěte si Podmínky služby a Zásady ochrany osobních údajů (na kartě Další) a souhlaste s nimi. Souhlasíte?',
+  srv_terms_required: 'K vytvoření účtu je třeba souhlasit s Podmínkami služby',
   srv_bad_name: 'Toto jméno obsahuje nevhodná slova',
   srv_weak_password: 'Toto heslo se dá snadno uhodnout – zvol prosím jiné',
 });

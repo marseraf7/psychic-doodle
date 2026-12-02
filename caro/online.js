@@ -138,6 +138,7 @@
       S.status = 'online';
       S.me = m.me;
       S.googleClientId = m.googleClientId || '';
+      S.termsV = m.termsV || ''; // phiên bản Điều khoản dịch vụ hiện hành (gửi kèm khi đăng ký / acceptTerms)
       S.resetEnabled = !!m.resetEnabled;
       S.hostAuth = Array.isArray(m.hostAuth) ? m.hostAuth : []; // nền tảng bật đăng nhập (host-auth.js, portal-crazygames-full.js)
       if (m.me.guest) S.friends = { friends: [], incoming: [], outgoing: [] };
@@ -145,6 +146,7 @@
       render();
       checkJoinLink();
       setTimeout(ping, 300); // số liệu sảnh, PING có ngay (không chờ 10 giây)
+      askTerms();
     },
     auth(m) {
       LS.set('caro.token', m.token);
@@ -212,6 +214,7 @@
         return;
       }
       if (m.code === 'too_fast' && ['watch', 'profile'].includes(m.ctx)) return; // bấm dồn: bỏ qua lần thừa
+      if (m.code === 'terms_required' && m.ctx === 'google') return ctx.askGoogleTerms(); // tạo tài khoản bằng Google: hỏi đồng ý rồi gửi lại
       if (m.ctx === 'evalGet' || m.ctx === 'evalPut') return; // bộ nhớ điểm dùng chung (eval-cloud.js) chạy ngầm: không báo
       // Mở bằng link mời: phòng công khai vào thẳng, phòng riêng (sai/thiếu mật khẩu) thì hỏi mật khẩu
       if (m.ctx === 'joinRoom' && probing) {
@@ -364,6 +367,19 @@
   // Chính sách quyền riêng tư: trong app mở trang trên máy chủ (trình duyệt), trên web mở trang cùng thư mục
   const privacyUrl = window.CaroNative && base ? base + '/privacy.html' : 'privacy.html';
   document.querySelectorAll('.privacy-link').forEach((a) => { a.href = privacyUrl; });
+  /**
+   * Tài khoản chưa đồng ý Điều khoản dịch vụ bản hiện hành (tài khoản cũ, tạo qua Telegram / VK, hoặc điều khoản vừa đổi):
+   * hỏi MỘT lần mỗi lần mở trang. Đồng ý → acceptTerms (máy chủ ghi phiên bản + thời điểm). Huỷ → vẫn dùng bình thường, lần mở sau hỏi lại.
+   */
+  let termsAsked = false;
+  function askTerms() {
+    const me = S.me;
+    if (termsAsked || !me || me.guest || me.terms !== false || !S.termsV || !window.CaroConfirm) return;
+    termsAsked = true;
+    window.CaroConfirm.ask(T('terms_update')).then((ok) => { if (ok) send({ t: 'acceptTerms', v: S.termsV }); });
+  }
+  // Điều khoản dịch vụ (terms.html): cùng chỗ với chính sách quyền riêng tư
+  document.querySelectorAll('.terms-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'terms.html'); });
   // Trang giấy phép mã nguồn mở (Rapfi GPL-3 …): như trang quyền riêng tư, app mở bản trên máy chủ
   document.querySelectorAll('.licenses-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'licenses.html'); });
   document.querySelectorAll('.api-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'api.html'); }); // tài liệu API (C4)

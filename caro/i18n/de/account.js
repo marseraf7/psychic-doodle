@@ -74,6 +74,12 @@ window.I18N.extend('de', {
   account_deleted: 'Dein Konto wurde gelöscht. Du spielst jetzt als Gast.',
   deleted_player: 'Gelöschter Spieler',
   privacy: 'Datenschutzerklärung',
+  terms: 'Nutzungsbedingungen',
+  terms_agree: 'Ich stimme den Nutzungsbedingungen und der Datenschutzerklärung zu',
+  terms_need: 'Setze den Haken bei den Bedingungen, um ein Konto zu erstellen',
+  terms_google: 'Wenn du mit Google ein neues Konto erstellst, stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu (beide Links findest du im Anmeldefenster). Zustimmen und fortfahren?',
+  terms_update: 'Lies bitte die Nutzungsbedingungen und die Datenschutzerklärung (im Tab Mehr) und stimme ihnen zu, um dein Konto weiter zu nutzen. Stimmst du zu?',
+  srv_terms_required: 'Zum Erstellen eines Kontos musst du den Nutzungsbedingungen zustimmen',
   srv_bad_name: 'Dieser Name enthält unangemessene Wörter',
   srv_weak_password: 'Dieses Passwort ist zu leicht zu erraten – bitte wähle ein anderes',
 });

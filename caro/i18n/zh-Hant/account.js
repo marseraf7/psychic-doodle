@@ -74,6 +74,12 @@ window.I18N.extend('zh-Hant', {
   account_deleted: '帳號已刪除，你現在以訪客身份遊戲。',
   deleted_player: '已刪除的玩家',
   privacy: '隱私政策',
+  terms: '服務條款',
+  terms_agree: '我同意服務條款與隱私政策',
+  terms_need: '請勾選同意條款，才能建立帳號',
+  terms_google: '使用 Google 建立新帳號，即表示你同意服務條款與隱私政策（兩個連結都在登入視窗中）。要同意並繼續嗎？',
+  terms_update: '要繼續使用帳號，請閱讀並同意服務條款與隱私政策（在「更多」分頁）。你同意嗎？',
+  srv_terms_required: '建立帳號必須先同意服務條款',
   srv_bad_name: '名稱包含不當用語',
   srv_weak_password: '密碼太容易被猜到，請換一個',
 });

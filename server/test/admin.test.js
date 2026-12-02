@@ -6,6 +6,7 @@
 //  cấu hình chưa có tài khoản — kèm cảnh báo/ghi log); tài khoản quản trị bị chặn tự xoá.
 // Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -59,7 +60,7 @@ test('H-S4: đăng ký trúng tên quản trị → quyền gắn theo ID; tài 
   const { app, url } = await boot({});
   const hub = app.hub;
   const c = await guest(url);
-  c.send({ t: 'register', username: 'boss', password: PASS, name: 'Sếp' });
+  c.send({ t: 'register', terms: TERMS_V, username: 'boss', password: PASS, name: 'Sếp' });
   const auth = await c.wait((m) => m.t === 'auth');
   const uid = hub.store.byUsername.get('boss').id;
   assert.ok(hub.adminIds.has(uid), 'quyền gắn theo ID tài khoản');
@@ -68,7 +69,7 @@ test('H-S4: đăng ký trúng tên quản trị → quyền gắn theo ID; tài 
 
   // Người thường đăng ký tên khác: không có quyền
   const c2 = await guest(url);
-  c2.send({ t: 'register', username: 'thuong', password: PASS, name: 'Thường' });
+  c2.send({ t: 'register', terms: TERMS_V, username: 'thuong', password: PASS, name: 'Thường' });
   await c2.wait((m) => m.t === 'auth');
   const uid2 = hub.store.byUsername.get('thuong').id;
   assert.ok(!hub.isAdmin(uid2), 'tài khoản thường không có quyền');
@@ -90,7 +91,7 @@ test('H-S4: tài khoản có sẵn từ trước được gắn quyền lúc kh�
   // Lần 1: chưa cấu hình quản trị — đăng ký tài khoản thường
   const b1 = await boot({ dataFile: db, admins: [] });
   const c = await guest(b1.url);
-  c.send({ t: 'register', username: 'boss', password: PASS, name: 'Sếp' });
+  c.send({ t: 'register', terms: TERMS_V, username: 'boss', password: PASS, name: 'Sếp' });
   await c.wait((m) => m.t === 'auth');
   const uid = b1.app.hub.store.byUsername.get('boss').id;
   assert.ok(!b1.app.hub.isAdmin(uid), 'chưa cấu hình: chưa có quyền');

@@ -15,6 +15,7 @@ const VI = {
   bad_username: 'Tên đăng nhập 3–20 ký tự: chữ thường không dấu, số, dấu _ hoặc .',
   short_password: 'Mật khẩu cần ít nhất 6 ký tự',
   username_taken: 'Tên đăng nhập đã có người dùng',
+  terms_required: 'Cần đồng ý Điều khoản dịch vụ để tạo tài khoản',
   bad_login: 'Sai tên đăng nhập hoặc mật khẩu',
   google_disabled: 'Máy chủ chưa bật đăng nhập Google',
   google_failed: 'Không xác minh được tài khoản Google',
