@@ -1,0 +1,20 @@
+// Tiếng Indonesia – bản dịch máy / AI của caro/i18n-fairplay.js (docs/dich/id.md; docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('id', {
+  fp_title: 'Tinjauan fair play',
+  fp_hint: 'Permainan yang perlu ditinjau. Angkanya hanya sebagai acuan: tidak ada hukuman otomatis, admin yang memutuskan.',
+  fp_open_n: 'Menunggu tinjauan: {n} permainan',
+  fp_empty: 'Tidak ada permainan di daftar ini.',
+  fp_st_open: 'Perlu ditinjau',
+  fp_st_reviewed: 'Sudah ditinjau',
+  fp_st_dismissed: 'Diabaikan',
+  fp_st_all: 'Semua',
+  fp_why_blur: 'Sering meninggalkan tab',
+  fp_why_tour_top: 'Papan teratas turnamen',
+  fp_why_report: 'Dilaporkan curang',
+  fp_blur: 'meninggalkan tab {n} kali, {s} dtk',
+  fp_stats: 'kecocokan engine {m}% · rata-rata penurunan {l}% · akurasi {a}% ({n} langkah)',
+  fp_analyze: 'Bandingkan dengan engine',
+  fp_running: 'Menganalisis…',
+  fp_mark_reviewed: 'Sudah ditinjau',
+  fp_mark_dismissed: 'Abaikan',
+});

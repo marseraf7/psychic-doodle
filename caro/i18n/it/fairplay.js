@@ -1,0 +1,21 @@
+// Italian (it) – bản dịch của caro/i18n-fairplay.js (docs/dich/it.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('it', {
+  fp_title: 'Controllo del fair play',
+  fp_hint: 'Partite da controllare. I numeri sono solo indicativi: nulla viene punito automaticamente, decide un amministratore.',
+  fp_open_n: 'In attesa di controllo: {n} partite',
+  'fp_open_n|one': 'In attesa di controllo: {n} partita',
+  fp_empty: 'Nessuna partita in questo elenco.',
+  fp_st_open: 'Da controllare',
+  fp_st_reviewed: 'Controllate',
+  fp_st_dismissed: 'Archiviate',
+  fp_st_all: 'Tutte',
+  fp_why_blur: 'Ha lasciato spesso la scheda',
+  fp_why_tour_top: 'Prima scacchiera del torneo',
+  fp_why_report: 'Segnalata per imbrogli',
+  fp_blur: 'ha lasciato la scheda {n} volte, {s} s',
+  fp_stats: 'corrispondenza col motore {m}% · calo medio {l}% · precisione {a}% ({n} mosse)',
+  fp_analyze: 'Confronta con il motore',
+  fp_running: 'Analisi in corso…',
+  fp_mark_reviewed: 'Controllata',
+  fp_mark_dismissed: 'Archivia',
+});

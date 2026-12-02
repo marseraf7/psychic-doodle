@@ -1,0 +1,21 @@
+// Tiếng Ả Rập (ar) – bản dịch của caro/i18n-look.js (docs/dich/ar.md).
+window.I18N.extend('ar', {
+  board_style: 'اللوحة',
+  board_color: 'لون اللوحة',
+  board_paper: 'ورقي (يتبع المظهر)',
+  board_wood: 'خشبي',
+  board_green: 'أخضر',
+  board_blue: 'أزرق',
+  board_night: 'ليلي',
+  piece_style: 'الرموز',
+  pieces_classic: 'X/O رفيعة',
+  pieces_bold: 'X/O عريضة',
+  pieces_stones: 'أحجار سوداء / بيضاء',
+  sound_style: 'نمط الصوت',
+  sound_classic: 'الافتراضي',
+  sound_wood: 'طَرْق الخشب',
+  sound_soft: 'ناعم',
+  set_g_game: 'اللعبة',
+  set_g_display: 'العرض',
+  set_g_sound: 'الصوت والتحكم',
+});

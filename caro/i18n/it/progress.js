@@ -1,0 +1,21 @@
+// Italian (it) – bản dịch của caro/i18n-progress.js (docs/dich/it.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('it', {
+  sb_title: 'Puzzle Storm: classifica settimanale',
+  sb_week: 'Settimana {w}. Una nuova classifica inizia alle 0:00 del lunedì (ora del Vietnam)',
+  sb_empty: 'Ancora nessuno questa settimana. Gioca a Storm per entrare in classifica!',
+  sb_score: '{n} problemi',
+  'sb_score|one': '{n} problema',
+  sb_me: 'Tu: {n} problemi, posizione {rank}',
+  'sb_me|one': 'Tu: {n} problema, posizione {rank}',
+  sb_me_none: 'Questa settimana non hai partite a Storm',
+  sb_guest: 'Accedi per partecipare alla classifica',
+  storm_rank: 'Aggiunto alla classifica settimanale: posizione {rank} ({n} problemi)',
+  'storm_rank|one': 'Aggiunto alla classifica settimanale: posizione {rank} ({n} problema)',
+  storm_rejected: 'Questa partita non è stata aggiunta alla classifica',
+  storm_old_ver: 'I problemi su questo dispositivo sono diversi da quelli del server: questa partita non conterà per la classifica. Ricarica la pagina per aggiornare.',
+  srv_storm_limit: 'Oggi hai giocato {n} partite a Storm. Torna domani!',
+  'srv_storm_limit|one': 'Oggi hai giocato {n} partita a Storm. Torna domani!',
+  pf_progress: 'Traguardi',
+  pf_streak: 'giorni di fila · record {n}',
+  pf_storm: 'Miglior Storm · questa settimana {n}',
+});

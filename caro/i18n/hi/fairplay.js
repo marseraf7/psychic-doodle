@@ -1,0 +1,20 @@
+// Tiếng Hindi (hi) – bản dịch của caro/i18n-fairplay.js (docs/dich/hi.md).
+window.I18N.extend('hi', {
+  fp_title: 'फ़ेयर प्ले समीक्षा',
+  fp_hint: 'समीक्षा के लिए गेम। आँकड़े सिर्फ़ संदर्भ के लिए हैं: किसी को अपने आप सज़ा नहीं मिलती, एडमिन फ़ैसला करता है।',
+  fp_open_n: 'समीक्षा का इंतज़ार: {n} गेम',
+  fp_empty: 'इस सूची में कोई गेम नहीं है।',
+  fp_st_open: 'समीक्षा बाकी',
+  fp_st_reviewed: 'समीक्षा हो चुकी',
+  fp_st_dismissed: 'खारिज',
+  fp_st_all: 'सभी',
+  fp_why_blur: 'अक्सर टैब छोड़ा',
+  fp_why_tour_top: 'टूर्नामेंट का शीर्ष बोर्ड',
+  fp_why_report: 'चीटिंग की रिपोर्ट की गई',
+  fp_blur: 'टैब {n} बार छोड़ा, {s} सेकंड',
+  fp_stats: 'इंजन से मेल {m}% · औसत गिरावट {l}% · सटीकता {a}% ({n} चालें)',
+  fp_analyze: 'इंजन से तुलना करें',
+  fp_running: 'विश्लेषण हो रहा है…',
+  fp_mark_reviewed: 'समीक्षा हो गई',
+  fp_mark_dismissed: 'खारिज करें',
+});
