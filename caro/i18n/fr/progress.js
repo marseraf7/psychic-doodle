@@ -1,7 +1,7 @@
 // Français (fr) – bản dịch của caro/i18n-progress.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
 window.I18N.extend('fr', {
   sb_title: 'Puzzle Storm : classement de la semaine',
-  sb_week: 'Semaine {w}. Un nouveau classement démarre le lundi à 0 h (heure du Vietnam)',
+  sb_week: 'Semaine {w}. Un nouveau classement démarre le lundi à 0 h (heure du Vietnam)',
   sb_empty: 'Personne pour l’instant cette semaine. Jouez à Storm pour entrer au classement !',
   sb_score: '{n} problèmes',
   'sb_score|one': '{n} problème',

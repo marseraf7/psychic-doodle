@@ -14,7 +14,7 @@ window.I18N.extend('fr', {
   vid_making: 'Création en cours {p} %',
   vid_keep_open: 'La vidéo est enregistrée en temps réel. Gardez l’écran allumé jusqu’à la fin.',
   vid_hidden_warn: 'L’écran était masqué pendant l’enregistrement : la vidéo peut saccader. Refaites-la en gardant l’écran allumé.',
-  vid_done: 'Terminé : vidéo de {s} secondes, {mb} Mo, format {ext}.',
+  vid_done: 'Terminé : vidéo de {s} secondes, {mb} Mo, format {ext}.',
   vid_download: 'Télécharger',
   vid_share: 'Partager',
   vid_unsupported: 'Ce navigateur ne peut pas enregistrer de vidéo. Ouvrez le jeu dans une version récente de Chrome ou de Safari.',

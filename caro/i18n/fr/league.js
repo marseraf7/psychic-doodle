@@ -10,7 +10,7 @@ window.I18N.extend('fr', {
   lg_div_diamond: 'Diamant',
   lg_div_master: 'Maître',
   lg_week: 'Semaine {w}',
-  lg_ends: 'Il reste {d} j {h} h',
+  lg_ends: 'Il reste {d} j {h} h',
   lg_best: 'Meilleure division : {div}',
   lg_games: '{n} parties',
   'lg_games|one': '{n} partie',

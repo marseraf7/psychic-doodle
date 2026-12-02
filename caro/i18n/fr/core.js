@@ -1,6 +1,6 @@
 // Français (fr) – bản dịch của caro/i18n.js (chuỗi lõi); cùng khoá, cùng biến {x} (docs/dich/fr.md).
 window.I18N.extend('fr', {
-  i18n_files: 'a11y analysis api attention bots-old broadcast chat class club-battle club-talk coach corr devices fairplay history host hostauth insights install ladder langpick league live look online-msg otour-next otour-playoff otour-race2b otour-sched otour-special perf progress puzzles rapfi recap replay share src study tc topbar tour-fun tour-more tour-rules tour-view video weekly',
+  i18n_files: 'all',
   app_title: 'Caro x Gomoku',
   board_aria: 'Plateau de Caro',
   score_title: 'Score',
@@ -23,7 +23,7 @@ window.I18N.extend('fr', {
   level_3: 'Difficile',
   time_limit: 'Temps par coup',
   time_off: 'Sans limite',
-  seconds: '{n} s',
+  seconds: '{n} s',
   time_hint: 'Si le temps est écoulé avant que vous ayez joué, vous perdez.',
   allow_undo: 'Autoriser l’annulation',
   sound: 'Son',

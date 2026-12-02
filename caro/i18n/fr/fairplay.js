@@ -12,7 +12,7 @@ window.I18N.extend('fr', {
   fp_why_blur: 'A souvent quitté l’onglet',
   fp_why_tour_top: 'Première table du tournoi',
   fp_why_report: 'Signalée pour triche',
-  fp_blur: 'a quitté l’onglet {n} fois, {s} s',
+  fp_blur: 'a quitté l’onglet {n} fois, {s} s',
   fp_stats: 'concordance avec le moteur {m} % · perte moyenne {l} % · précision {a} % ({n} coups)',
   fp_analyze: 'Comparer avec le moteur',
   fp_running: 'Analyse en cours…',

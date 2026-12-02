@@ -21,7 +21,7 @@ window.I18N.extend('fr', {
   storm_title: 'Puzzle Storm',
   storm_d: 'Trouvez le gain dans un maximum de problèmes en 3 minutes. Une erreur coûte 10 secondes ; en résoudre plusieurs de suite ajoute du temps.',
   storm_rec: 'Meilleur {best} · dernier {last}',
-  storm_combo: 'combo {n}',
+  storm_combo: 'combo de {n}',
   storm_quit: 'Arrêter',
   storm_over: 'Temps écoulé ! {n} résolus, {w} erreurs, meilleur combo {c}.',
   pz_diff: 'Difficulté (problèmes classés)',

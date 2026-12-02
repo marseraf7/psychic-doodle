@@ -13,7 +13,7 @@
 const fs = require('fs');
 const { loadAll, loadDir, DIR_LANGS } = require('./i18n-load.js');
 
-const CODE = { en: 'en-US', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', cs: 'cs-CZ' };
+const CODE = { en: 'en-US', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', cs: 'cs-CZ', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de-DE' };
 // Bỏ các quy tắc không hợp với chuỗi giao diện ngắn (nhãn nút không cần viết hoa đầu câu / dấu chấm cuối…)
 const OFF = ['UPPERCASE_SENTENCE_START', 'PUNCTUATION_PARAGRAPH_END', 'WHITESPACE_RULE', 'DASH_RULE', 'EN_QUOTES', 'COMMA_PARENTHESIS_WHITESPACE',
   'ARROWS', 'MULTIPLICATION_SIGN', 'PLUS_MINUS', 'DOUBLE_PUNCTUATION', 'EN_UNPAIRED_BRACKETS', 'UNPAIRED_BRACKETS', 'RU_UNPAIRED_BRACKETS',

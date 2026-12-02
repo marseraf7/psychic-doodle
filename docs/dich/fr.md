@@ -63,6 +63,9 @@ trong « » (U+00A0); nháy kép « … », số thập phân dùng dấu phẩy
 | sign in / sign up / log out | se connecter / créer un compte / se déconnecter | |
 | settings | paramètres | |
 | club / friend | club / ami | |
+| Team Battle | bataille d'équipes | |
+| rubber (tennis) | rubber | giữ như thuật ngữ quần vợt |
+| Fearless, Armageddon, Swap2, Berserk, PKO… | giữ nguyên | tên luật / định dạng |
 
 ## Số nhiều
 
@@ -72,10 +75,10 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 
 ## Danh sách việc
 
-- [ ] Điền bảng thuật ngữ ở trên.
-- [ ] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/fr/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
-- [ ] Đủ hết thì `i18n_files: 'all'`.
-- [ ] Chữ phía máy chủ `server/src/i18n/fr.js` (mẫu `server/src/i18n/ja.js`).
+- [x] Điền bảng thuật ngữ ở trên.
+- [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/fr/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
+- [x] Đủ hết thì `i18n_files: 'all'`.
+- [x] Chữ phía máy chủ `server/src/i18n/fr.js` (mẫu `server/src/i18n/ja.js`).
 - [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
 - [ ] Phông theo chữ viết nếu chữ Latn thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
 - [ ] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.

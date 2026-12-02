@@ -4,7 +4,7 @@ window.I18N.extend('fr', {
   opt_placement: 'Matchs de classement pour chaque place (5–8, 9–16…)',
   opt_gf: 'Grandes finales',
   gf_2: '1–2 matchs (le joueur du tableau des vainqueurs doit perdre deux fois)',
-  gf_1: '1 match',
+  gf_1: '1 match',
   gf_none: 'Aucune (le champion du tableau des vainqueurs gagne)',
   opt_split: 'Scission : la moitié basse des têtes de série commence dans le tableau des perdants',
   opt_bo_semi: 'Demi-finales',
@@ -44,6 +44,6 @@ window.I18N.extend('fr', {
   split_note: 'Scission : la moitié basse des têtes de série commence dans le tableau des perdants ; la moitié haute passe directement au 2e tour des vainqueurs.',
   no_gf_note: 'Pas de grande finale : le champion du tableau des vainqueurs gagne, celui du tableau des perdants est deuxième.',
   noshow: 'Attendre un joueur absent',
-  noshow_default: 'Par défaut (2 min)',
-  noshow_info: 'Si vous êtes absent plus de {n} min quand votre match est prêt, vous le perdez.',
+  noshow_default: 'Par défaut (2 min)',
+  noshow_info: 'Si vous êtes absent plus de {n} min quand votre match est prêt, vous le perdez.',
 });
