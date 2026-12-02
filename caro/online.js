@@ -74,7 +74,7 @@
       try { m = JSON.parse(e.data); } catch (err) { return; }
       // Tên loại tin do máy chủ gửi: chỉ nhận khoá của chính đối tượng (không 'constructor', '__proto__'… thừa kế từ Object.prototype)
       if (Object.prototype.hasOwnProperty.call(handlers, m.t)) handlers[m.t](m);
-      if (Object.prototype.hasOwnProperty.call(hooks, m.t)) for (const fn of hooks[m.t]) fn(m); // phần mở rộng (social.js)
+      for (const fn of hooks.get(m.t) || []) fn(m); // phần mở rộng (social.js)
     };
     ws.onclose = () => dropped(0);
   }
@@ -87,7 +87,7 @@
     old.onopen = old.onmessage = old.onclose = old.onerror = null;
     try { old.close(); } catch (e) { /* đã đóng */ }
     S.status = 'offline';
-    for (const fn of hooks.close || []) fn();
+    for (const fn of hooks.get('close') || []) fn();
     render();
     if (delay === 0) scheduleRetry();
     else { retry = 0; clearTimeout(retryTimer); retryTimer = setTimeout(connect, delay); }
@@ -130,8 +130,8 @@
   window.addEventListener('online', () => { retry = 0; connect(); });
 
   // ------------------------------------------------------------ Tin nhắn từ máy chủ
-  const hooks = {};
-  const on = (t, fn) => { (hooks[t] = hooks[t] || []).push(fn); };
+  const hooks = new Map(); // loại tin → danh sách hàm (Map: tên loại do máy chủ gửi không thể trỏ tới thuộc tính thừa kế của Object)
+  const on = (t, fn) => { if (!hooks.has(t)) hooks.set(t, []); hooks.get(t).push(fn); };
   const handlers = {
     // Biết kết nối còn sống (lastHeard); kèm PING (rtt) và số liệu máy chủ cho Cài đặt nhanh / số người online (topbar.js)
     pong(m) { m.rtt = pingOut ? Date.now() - pingOut : S.net && S.net.rtt; pingOut = 0; S.net = m; },

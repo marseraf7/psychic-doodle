@@ -78,7 +78,7 @@
 
   function html(stages, adv, ctx = {}) {
     const st = stages || [];
-    const num = (i, k, v, min, max) => `<input type="number" data-i="${i}" data-k="${k}" value="${v}" min="${min}" max="${max}">`;
+    const num = (i, k, v, min, max, step = '') => `<input type="number" data-i="${i}" data-k="${k}" value="${v}" min="${min}" max="${max}"${step ? ` step="${step}"` : ''}>`;
     // Lựa chọn dài: trong hộp chỉ hiện phần trước ngoặc, phần giải thích hiện dưới hộp (tour-stage-fold.js – FD.short)
     const short = FD.short;
     const sel = (i, k, items, v) => {
@@ -235,7 +235,7 @@
         if (adv) {
           more.push(`<div class="field inline"><span>${esc(T('opt_pts_game'))}</span><span class="pts3">${num(i, 'pgw', c.points.gw || 0, 0, 10)}${num(i, 'pgt', c.points.gt || 0, 0, 10)}</span></div>`);
           // Giải offline: điểm thắng / thua ở set quyết định / sau hiệp phụ – luân lưu (bóng chuyền 3–2, khúc côn cầu)
-          if (ctx.ext) more.push(`<div class="field inline"><span>${esc(T('opt_pts_ext'))}</span><span class="pts3">${num(i, 'pwx', c.points.wx != null ? c.points.wx : c.points.w, 0, 10).replace('>', ' step="0.5">')}${num(i, 'plx', c.points.lx != null ? c.points.lx : c.points.l, 0, 10).replace('>', ' step="0.5">')}</span></div>`);
+          if (ctx.ext) more.push(`<div class="field inline"><span>${esc(T('opt_pts_ext'))}</span><span class="pts3">${num(i, 'pwx', c.points.wx != null ? c.points.wx : c.points.w, 0, 10, 0.5)}${num(i, 'plx', c.points.lx != null ? c.points.lx : c.points.l, 0, 10, 0.5)}</span></div>`);
           if (c.type === 'swiss') more.push(field(T('opt_pts_bye'), num(i, 'pbye', c.points.bye != null ? c.points.bye : c.points.w, 0, 10)));
           more.push(tbList(i, c));
           // Trận không đấu (miễn đấu, thắng / thua do vắng mặt): theo FIDE / như bản cũ
