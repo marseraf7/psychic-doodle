@@ -12,22 +12,66 @@ Tạo bằng `node server/scripts/new-lang.js add de` (dữ liệu CLDR qua ICU 
 | Intl (ngày giờ, số) | de-DE |
 | Trạng thái | hidden (chưa hiện ở ô chọn) |
 
-## Thuật ngữ (điền trước khi dịch)
+## Thuật ngữ (đã chốt trước khi dịch)
+
+- Văn phong: xưng **du** (thân mật, chuẩn của game / app; "dein", "dir", viết thường). Nút / nhãn dùng động từ nguyên mẫu hoặc
+  danh từ ("Raum erstellen", "Speichern", "Rangliste"); câu hỏi xác nhận: "…?" ("Partie aufgeben?"); gợi ý và thông báo là câu đầy
+  đủ, ngắn. Viết hoa danh từ đúng chuẩn; dấu ngoặc kép „…“ (hoặc ‚…‘ lồng nhau); dấu ba chấm một ký tự "…"; số + đơn vị có dấu cách
+  ("10 s", "3 Min.", "10 KB"); khoảng số dùng gạch ngang "3–20"; thập phân dùng dấu phẩy khi viết sẵn trong chuỗi.
+- Tránh từ ghép quá dài trong nhãn nút / thanh hẹp (390px): ưu tiên "Verlauf" hơn "Partieverlaufsübersicht"; nhãn cực ngắn
+  dùng viết tắt thông dụng ("Min.", "Std.", "Rd.").
+- Tên game "Caro x Gomoku" giữ nguyên. "Caro" giữ chữ Latin; lần đầu giải thích "Caro (vietnamesisches Fünf-in-einer-Reihe)".
+  Tên nhân vật máy (Chị Bảy, Khá Bảnh…), tên 26 khai cuộc Renju giữ như bản tiếng Anh. X / O giữ nguyên.
+- Số nhiều: de có `one`, `other`. Mặc định "Nhãn: {n}"; chỗ có danh từ ngay sau {n} mà số ít khác số nhiều
+  (Zug / Züge, Partie / Partien, Runde / Runden…) thì thêm `'khoá|one'`.
 
 | Tiếng Anh | Deutsch | Ghi chú |
 | --- | --- | --- |
-| Caro | Caro | giữ chữ Latin; lần đầu giải thích "Caro (cờ năm quân kiểu Việt Nam)" |
-| Gomoku / Renju | | |
-| X / O (quân) | X / O | giữ nguyên |
-| five in a row | | |
-| undo | | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại" |
-| resign | | |
-| draw | | |
-| rematch | | |
-| tournament / bracket / round | | |
-| rating (Elo) | | |
-| puzzle | | |
-| room / room code | | |
+| Caro | Caro | giữ chữ Latin; lần đầu: "Caro (vietnamesisches Fünf-in-einer-Reihe)" |
+| Gomoku / Renju | Gomoku / Renju | giữ nguyên (không dịch) |
+| Freestyle / standard Gomoku | Freestyle-Gomoku / Standard-Gomoku | |
+| X / O (quân) | X / O | giữ nguyên; "stone" = Stein |
+| five in a row | fünf in einer Reihe | |
+| open three / open four | offene Drei / offene Vier | |
+| double threat | Doppeldrohung | |
+| forbidden move (Renju) | verbotener Zug; ô cấm: Verbotsfeld | |
+| overline | Überlänge | |
+| move (a stone placed) | Zug | "Zug {n}" cho nước thứ n |
+| first / second player | Anziehender / Nachziehender; "zieht zuerst / zuletzt" | |
+| undo / takeback | Rückgängig (nút) / Zug zurücknehmen | hoàn tác nước vừa đi, không phải "chơi lại" |
+| resign | Aufgeben | |
+| draw | Remis | |
+| rematch | Revanche | |
+| game (một ván) / match (cả loạt) | Partie / Match | |
+| time control / increment / byo-yomi | Bedenkzeit / Zeitbonus / Byo-yomi | |
+| time out | Zeitüberschreitung (thua vì hết giờ: "Zeit abgelaufen") | |
+| room / room code / password | Raum / Raumcode / Passwort | |
+| quick match / lobby | Schnellspiel / Lobby (Offene Räume) | |
+| challenge | Herausforderung; "herausfordern" | |
+| spectate / spectator | zuschauen / Zuschauer | |
+| rating (Elo) | Wertung (Elo) | provisional: vorläufig |
+| leaderboard / standings | Rangliste / Tabelle (bảng điểm giải) | |
+| puzzle | Aufgabe (Puzzle Storm: Aufgaben-Sturm) | |
+| replay / review / analysis | Wiedergabe / Partieanalyse / Analyse | |
+| engine (AI) | Engine | |
+| computer opponent (bot character) | Computergegner | |
+| tournament | Turnier | |
+| bracket (nhánh đấu) | Turnierbaum (Gewinner- / Verliererrunde) | |
+| round / matchday | Runde / Spieltag | |
+| stage / group | Phase / Gruppe | |
+| seed | Setzplatz (gesetzt) | |
+| bye | Freilos | |
+| tie-breaker | Feinwertung | Buchholz, Sonneborn-Berger giữ nguyên |
+| round robin | Jeder gegen jeden | |
+| single / double elimination | K.-o.-System / Doppel-K.-o. | |
+| grand final | Grand Final | |
+| Swiss | Schweizer System | |
+| check-in | Check-in | |
+| walkover / forfeit | kampflos / kampflose Niederlage | |
+| organizer / co-organizer | Veranstalter / Mitveranstalter | |
+| club | Verein | |
+| friends / follow | Freunde / folgen | |
+| settings | Einstellungen | |
 
 ## Số nhiều
 
@@ -37,7 +81,7 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 
 ## Danh sách việc
 
-- [ ] Điền bảng thuật ngữ ở trên.
+- [x] Điền bảng thuật ngữ ở trên.
 - [ ] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/de/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
 - [ ] Đủ hết thì `i18n_files: 'all'`.
 - [ ] Chữ phía máy chủ `server/src/i18n/de.js` (mẫu `server/src/i18n/ja.js`).

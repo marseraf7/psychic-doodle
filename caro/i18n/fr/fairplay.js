@@ -1,0 +1,21 @@
+// Français (fr) – bản dịch của caro/i18n-fairplay.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
+window.I18N.extend('fr', {
+  fp_title: 'Contrôle du fair-play',
+  fp_hint: 'Parties à examiner. Les chiffres sont donnés à titre indicatif : aucune sanction n’est automatique, c’est un administrateur qui décide.',
+  fp_open_n: 'En attente d’examen : {n} parties',
+  'fp_open_n|one': 'En attente d’examen : {n} partie',
+  fp_empty: 'Aucune partie dans cette liste.',
+  fp_st_open: 'À examiner',
+  fp_st_reviewed: 'Examinées',
+  fp_st_dismissed: 'Écartées',
+  fp_st_all: 'Toutes',
+  fp_why_blur: 'A souvent quitté l’onglet',
+  fp_why_tour_top: 'Première table du tournoi',
+  fp_why_report: 'Signalée pour triche',
+  fp_blur: 'a quitté l’onglet {n} fois, {s} s',
+  fp_stats: 'concordance avec le moteur {m} % · perte moyenne {l} % · précision {a} % ({n} coups)',
+  fp_analyze: 'Comparer avec le moteur',
+  fp_running: 'Analyse en cours…',
+  fp_mark_reviewed: 'Examinée',
+  fp_mark_dismissed: 'Écarter',
+});

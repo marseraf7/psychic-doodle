@@ -1,0 +1,21 @@
+// Français (fr) – bản dịch của caro/i18n-progress.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
+window.I18N.extend('fr', {
+  sb_title: 'Puzzle Storm : classement de la semaine',
+  sb_week: 'Semaine {w}. Un nouveau classement démarre le lundi à 0 h (heure du Vietnam)',
+  sb_empty: 'Personne pour l’instant cette semaine. Jouez à Storm pour entrer au classement !',
+  sb_score: '{n} problèmes',
+  'sb_score|one': '{n} problème',
+  sb_me: 'Vous : {n} problèmes, rang {rank}',
+  'sb_me|one': 'Vous : {n} problème, rang {rank}',
+  sb_me_none: 'Vous n’avez aucune série Storm cette semaine',
+  sb_guest: 'Connectez-vous pour participer au classement',
+  storm_rank: 'Ajouté au classement de la semaine : rang {rank} ({n} problèmes)',
+  'storm_rank|one': 'Ajouté au classement de la semaine : rang {rank} ({n} problème)',
+  storm_rejected: 'Cette série n’a pas été ajoutée au classement',
+  storm_old_ver: 'Les problèmes de cet appareil diffèrent de ceux du serveur : cette série ne comptera pas pour le classement. Rechargez la page pour mettre à jour.',
+  srv_storm_limit: 'Vous avez joué {n} séries Storm aujourd’hui. Revenez demain !',
+  'srv_storm_limit|one': 'Vous avez joué {n} série Storm aujourd’hui. Revenez demain !',
+  pf_progress: 'Succès',
+  pf_streak: 'jours d’affilée · record {n}',
+  pf_storm: 'Meilleur Storm · cette semaine {n}',
+});

@@ -1,0 +1,21 @@
+// Português (pt-BR) – bản dịch của caro/i18n-look.js (docs/dich/pt.md).
+window.I18N.extend('pt', {
+  board_style: 'Tabuleiro',
+  board_color: 'Cor do tabuleiro',
+  board_paper: 'Papel (segue o tema)',
+  board_wood: 'Madeira',
+  board_green: 'Verde',
+  board_blue: 'Azul',
+  board_night: 'Noite',
+  piece_style: 'Peças',
+  pieces_classic: 'X/O finos',
+  pieces_bold: 'X/O em negrito',
+  pieces_stones: 'Pedras pretas / brancas',
+  sound_style: 'Estilo do som',
+  sound_classic: 'Padrão',
+  sound_wood: 'Batida na madeira',
+  sound_soft: 'Suave',
+  set_g_game: 'Jogo',
+  set_g_display: 'Exibição',
+  set_g_sound: 'Som e controles',
+});

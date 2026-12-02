@@ -14,20 +14,55 @@ Tạo bằng `node server/scripts/new-lang.js add fr` (dữ liệu CLDR qua ICU 
 
 ## Thuật ngữ (điền trước khi dịch)
 
+Bản dịch máy / AI (Claude), chưa có người bản xứ soát. Người dùng: **vous** trong gợi ý và thông báo; nút / nhãn dùng động từ nguyên mẫu
+hoặc danh từ ("Créer un tournoi", "Enregistrer"). Dấu câu: dấu cách không ngắt trước `; ! ?` (U+202F) và trước `:` (U+00A0),
+trong « » (U+00A0); nháy kép « … », số thập phân dùng dấu phẩy khi viết lại số trong chữ.
+
 | Tiếng Anh | Français | Ghi chú |
 | --- | --- | --- |
 | Caro | Caro | giữ chữ Latin; lần đầu giải thích "Caro (cờ năm quân kiểu Việt Nam)" |
-| Gomoku / Renju | | |
+| Gomoku / Renju | Gomoku / Renju | giữ nguyên |
 | X / O (quân) | X / O | giữ nguyên |
-| five in a row | | |
-| undo | | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại" |
-| resign | | |
-| draw | | |
-| rematch | | |
-| tournament / bracket / round | | |
-| rating (Elo) | | |
-| puzzle | | |
-| room / room code | | |
+| stone / piece | pion | không dùng "pierre" (của cờ vây) |
+| move | coup | |
+| five in a row | cinq pions alignés / aligner cinq | |
+| open three / open four | trois ouvert / quatre ouvert | hai đầu còn trống |
+| double threat | double menace | |
+| forbidden move / overline | coup interdit / ligne de six ou plus | Renju |
+| undo | annuler le coup | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại" |
+| takeback | annulation de coup | |
+| premove | coup anticipé | |
+| resign | abandonner | |
+| draw | partie nulle / nulle | |
+| rematch | revanche | |
+| game (ván) / match (trận) | partie / match | |
+| tournament | tournoi | |
+| round | ronde | |
+| stage / group | phase / groupe | |
+| bracket | tableau | |
+| seed | tête de série | |
+| bye | exempt | |
+| tie-breaker | critère de départage | |
+| standings / ladder | classement | |
+| round robin | toutes rondes | |
+| single / double elimination | élimination directe / double élimination | |
+| grand final / bracket reset | grande finale / match supplémentaire | |
+| Swiss | système suisse | |
+| league phase | phase de ligue | |
+| placement match | match de classement | |
+| check-in | confirmer sa présence | |
+| walkover / forfeit | victoire par forfait / forfait | |
+| organizer | organisateur | |
+| preview / copy | aperçu / copier | |
+| rating (Elo) | cote Elo | |
+| puzzle | problème | "Problème du jour" |
+| room / room code | salon / code du salon | |
+| engine / bot | moteur / bot | |
+| time control / clock | cadence / pendule | |
+| hot-seat | 2 joueurs sur le même appareil | |
+| sign in / sign up / log out | se connecter / créer un compte / se déconnecter | |
+| settings | paramètres | |
+| club / friend | club / ami | |
 
 ## Số nhiều
 
