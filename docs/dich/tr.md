@@ -66,12 +66,20 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 
 ## Danh sách việc
 
-- [ ] Điền bảng thuật ngữ ở trên.
-- [ ] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/tr/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
-- [ ] Đủ hết thì `i18n_files: 'all'`.
-- [ ] Chữ phía máy chủ `server/src/i18n/tr.js` (mẫu `server/src/i18n/ja.js`).
+- [x] Điền bảng thuật ngữ ở trên.
+- [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/tr/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
+- [x] Đủ hết thì `i18n_files: 'all'`.
+- [x] Chữ phía máy chủ `server/src/i18n/tr.js` (mẫu `server/src/i18n/ja.js`).
 - [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
 - [ ] Phông theo chữ viết nếu chữ Latn thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
-- [ ] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.
-- [ ] Ảnh chụp 390px: Trang chủ, trong ván, Cài đặt → Ngôn ngữ.
+- [x] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.
+- [x] Ảnh chụp 390px (Trang chủ, hộp thiết lập ván): không tràn ngang.
 - [ ] Claude đổi status: `node server/scripts/new-lang.js status tr mt-draft`; có người bản xứ soát trong game thì `reviewed`.
+
+## Ghi chú dịch (AI, chưa có người bản xứ soát)
+
+- Dịch AI; LanguageTool chưa hỗ trợ tiếng Thổ → soát bằng bài thử + đọc tay. Cần người bản xứ xem: văn phong "sen" trong thông báo
+  máy chủ, tên môn thể thao / thuật ngữ giải đấu (Gauntlet, Play-In, Split, bounty, Shoot Out… giữ nguyên tiếng Anh theo cách
+  gọi quen của người chơi), "Yüz yüze turnuvalar" (= giải ngoài đời), "Bulmaca Fırtınası" (Puzzle Storm), "Haftalık Kupa".
+- Không chia hậu tố sau `{biến}`: viết "Nhãn: {n}" hoặc đặt biến ở cuối câu ("Katıldın: {name}").
+- Số nhiều: sau số đếm tiếng Thổ dùng danh từ số ít ("{n} hamle"), nên không cần khoá `|one`.

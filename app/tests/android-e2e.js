@@ -219,6 +219,7 @@ async function step(name, ms) {
   await app.fill('#auth-form input[name=name]', 'Android');
   await app.fill('#auth-form input[name=username]', APP_USER);
   await app.fill('#auth-form input[name=password]', 'caro-pass1');
+  await app.check('#auth-terms'); // ô đồng ý Điều khoản dịch vụ (không tick sẵn)
   await app.click('#auth-submit');
   const appMe = await until(() => app.evaluate(() => { const m = window.CaroOnline.state.me; return m && !m.guest && m; }));
   check('app đăng ký tài khoản', !!appMe && appMe.username === APP_USER);
@@ -230,6 +231,7 @@ async function step(name, ms) {
   await web.click('#go-register');
   await web.fill('#auth-form input[name=username]', WEB_USER);
   await web.fill('#auth-form input[name=password]', 'caro-pass1');
+  await web.check('#auth-terms');
   await web.click('#auth-submit');
   await until(() => web.evaluate(() => { const m = window.CaroOnline.state.me; return m && !m.guest; }));
   await web.fill('#add-friend input', APP_USER);

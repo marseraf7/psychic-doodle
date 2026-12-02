@@ -120,6 +120,10 @@ const vkStub = ({ embedded = true, otherId = '' } = {}) => `(function () {
   const init1b = tgInit(424242, 'Masha');
   const b = await open(tgUrl(init1b), { init: init1b });
   ok(await waitFor(b, (uid) => window.CaroOnline.state.me && window.CaroOnline.state.me.uid === uid, m1.uid), 'mở lại (mất dữ liệu trình duyệt): đăng nhập im lặng đúng tài khoản');
+  // Tài khoản tạo qua Telegram chưa đồng ý Điều khoản dịch vụ: app hỏi một lần (hub/terms.js) – đồng ý rồi đi tiếp
+  ok(await waitFor(b, () => document.getElementById('confirm-dlg').open && /Terms of service/.test(document.getElementById('confirm-q').textContent)), 'tài khoản tạo qua Telegram: app hỏi đồng ý Điều khoản dịch vụ');
+  await b.click('#confirm-ok');
+  ok(await waitFor(b, () => window.CaroOnline.state.me.terms === true), 'đồng ý: me.terms = true');
   await toMore(b);
   ok(!(await b.$('#host-auth-save')), 'đã đăng nhập: không còn nút Lưu tiến độ');
   // Huỷ liên kết (tài khoản chỉ có Telegram): cảnh báo rõ, bấm Huỷ thì giữ nguyên
