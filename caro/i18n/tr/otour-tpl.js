@@ -22,6 +22,7 @@ window.I18N.extend('tr', {
   ot_ai_apply: 'Bu kurulumu kullan',
   ot_ai_left: 'Bugün {n} istek hakkı kaldı',
   ot_ai_note: 'Yapay zekâ hata yapabilir – oluşturmadan önce kontrol et',
+  ot_ai_privacy: 'Yazdıkların yukarıda adı geçen yapay zekâ sağlayıcısına gönderilir. Kendine veya başkalarına ait kişisel veri girme.',
   srv_ot_ai_off: 'Yapay zekâ asistanı bu sunucuda etkin değil',
   srv_ot_ai_busy: 'Yapay zekâ asistanı hâlâ yanıt veriyor – biraz bekle',
   srv_ot_ai_limit: 'Bugün yapay zekâ isteği hakkın kalmadı – yarın tekrar dene',

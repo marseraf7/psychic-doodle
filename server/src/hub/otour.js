@@ -156,6 +156,7 @@ class OTour {
     if (parent) this.otSave(parent);
     else if (t.multi) { this.otMultiGames(t, me, o.multi.games); this.otSave(t); }
     commit();
+    this.moneyFlag('otour', t.id, t.owner, t.name, t.desc);
     conn.send({ t: 'otCreated', id: t.id });
   }
 
@@ -164,6 +165,7 @@ class OTour {
     const { t, me } = this.otManaged(conn, o.id);
     // Kiểm hết rồi mới ghi: cấu hình sai thì KHÔNG trường nào được đổi (trước đây báo lỗi nhưng quyền xem đã thành công khai)
     const f = this.otFields(o, t.id);
+    if (t.removed) f.access = 'private'; // giải bị quản trị gỡ (reports-admin.js): không đưa lại công khai được
     let sp = null;
     if (o.spec && t.status === 'draft') {
       sp = specGuard(() => Spec.normalizeSpec(o.spec));
@@ -172,6 +174,7 @@ class OTour {
     Object.assign(t, f, sp || {});
     this.otLog(t, me.id, 'edited');
     this.otSave(t);
+    this.moneyFlag('otour', t.id, t.owner, t.name, t.desc);
     conn.send({ t: 'otEdited', id: t.id });
   }
 

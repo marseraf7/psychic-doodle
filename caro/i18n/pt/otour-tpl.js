@@ -22,6 +22,7 @@ window.I18N.extend('pt', {
   ot_ai_apply: 'Usar esta configuração',
   ot_ai_left: 'Pedidos restantes hoje: {n}',
   ot_ai_note: 'A IA pode cometer erros – confira antes de criar',
+  ot_ai_privacy: 'O que você digita é enviado ao provedor de IA indicado acima. Não insira dados pessoais seus nem de outras pessoas.',
   srv_ot_ai_off: 'O assistente de IA não está ativado neste servidor',
   srv_ot_ai_busy: 'O assistente de IA ainda está respondendo – aguarde um instante',
   srv_ot_ai_limit: 'Não há mais pedidos de IA hoje – tente de novo amanhã',

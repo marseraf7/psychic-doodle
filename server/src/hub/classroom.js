@@ -47,7 +47,7 @@ class Classroom {
   clsCanView(s, uid) {
     if (uid && s.owner === uid) return true;
     if (s.vis === 'public' || s.vis === 'unlisted') return true;
-    if (s.vis === 'club') { const c = s.club && this.clubs.get(s.club); return !!(uid && c && (c.members[uid] || c.owner === uid)); }
+    if (s.vis === 'club') { const c = s.club && this.clubs.get(s.club); return !!(uid && c && c.status !== 'removed' && (c.members[uid] || c.owner === uid)); }
     return false;
   }
   clsMine(conn, id) {
@@ -159,8 +159,9 @@ class Classroom {
     this.throttle(conn, 'clsMeta', 500);
     if (title != null) { const t = cleanPublicName(title, 80); if (t.length >= 3) s.title = t; }
     if (desc != null) s.desc = cleanRich(desc, MAX_DESC);
-    if (vis != null && VIS.includes(vis) && (vis !== 'club' || s.club)) s.vis = vis;
+    if (vis != null && VIS.includes(vis) && (vis !== 'club' || s.club) && !s.removed) s.vis = vis; // bài bị quản trị gỡ (reports-admin.js) giữ riêng tư
     this.clsSave(s, { k: 'meta', title: s.title, desc: s.desc, vis: s.vis });
+    this.moneyFlag('study', s.id, s.owner, s.title, s.desc);
   }
 
   on_clsChapter(conn, { id, idx, chapter } = {}) {

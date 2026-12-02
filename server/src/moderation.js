@@ -3,6 +3,7 @@
  *  - weakPassword: chặn mật khẩu phổ biến và mật khẩu trùng tên đăng nhập.
  *  - badWords / mask / isOffensiveName: lọc từ tục tiếng Việt, Anh, Nga, Trung; chống viết lách (@→a, 0→o, chữ Kirin
  *    giả chữ Latin, chèn dấu chấm / gạch giữa các chữ).
+ *  - moneyHits: từ khoá cá cược / tiền thật (chỉ gắn cờ cho quản trị viên, không chặn).
  *  - Flood: tin nhắn dồn dập (5 tin trong 10 giây) hoặc lặp lại gần giống 2 tin trước thì bị từ chối.
  * Không gọi dịch vụ ngoài.
  */
@@ -91,6 +92,32 @@ function mask(text) {
 /** Tên (người chơi, câu lạc bộ, giải đấu) có từ tục không. */
 const isOffensiveName = (name) => badWords(name, false).length > 0;
 
+// ---------------------------------------------------------------- Từ khoá cá cược / tiền thật (A10)
+// Điều khoản cấm cá cược và tiền thật (caro/terms.html). Chỉ DÙNG ĐỂ GẮN CỜ cho quản trị viên xem (hub/money-flag.js): không chặn lưu,
+// vì từ khoá dễ khớp nhầm ("kèo thơm", "bet" trong "better"…). Chỉ lấy cụm đặc trưng; KHÔNG đưa chữ "giải thưởng / prize / buy-in /
+// bounty" vào (giải đấu hợp lệ vẫn có điểm thưởng, tiền thưởng nằm trong mẫu giải của app).
+const MONEY_VI = ['cá cược', 'cá độ', 'đánh bạc', 'cờ bạc', 'nhà cái', 'tiền thật', 'nạp tiền', 'rút tiền', 'lô đề', 'tài xỉu', 'xóc đĩa', 'ăn tiền', 'đặt cược'];
+// Không dấu (người viết lách bỏ dấu): so trên chữ đã bỏ dấu
+const MONEY_VI_ASCII = ['ca cuoc', 'danh bac', 'co bac', 'nha cai', 'dat cuoc', 'tai xiu', 'xoc dia'];
+const MONEY_EN = ['gambling', 'gamble', 'gambler', 'betting', 'bet on', 'place a bet', 'place bets', 'wager', 'wagering', 'casino', 'sportsbook', 'bookmaker', 'bookie',
+  'real money', 'real-money', 'cash prize', 'cash out', 'cashout', 'deposit bonus', 'poker room', 'slot machine', 'jackpot'];
+const MONEY_RU = ['ставки на', 'ставку на', 'казино', 'азартн', 'букмекер', 'на деньги', 'реальные деньги', 'реальных денег', 'игра на деньги', 'пополни'];
+const MONEY_ZH = ['赌博', '博彩', '赌钱', '赌球', '下注', '押注', '真钱', '赌场', '彩金', '投注', '赌注', '博弈平台'];
+const MONEY_LATIN_RE = new RegExp(`(?<!${L})(?:${[...MONEY_VI_ASCII, ...MONEY_EN].map(esc).join('|')})(?!${L})`, 'giu');
+const MONEY_VI_RE = wordRe(MONEY_VI);
+const MONEY_RU_RE = new RegExp(`(?<!${L})(?:${MONEY_RU.map(esc).join('|')})`, 'giu'); // gốc từ: khớp đầu từ
+const MONEY_ZH_RE = new RegExp(MONEY_ZH.map(esc).join('|'), 'giu');
+const stripMarks = (s) => s.normalize('NFD').replace(/\p{M}+/gu, '').replace(/đ/g, 'd');
+
+/** Cụm từ khoá cá cược / tiền thật tìm thấy (rỗng = không có). Chỉ để gắn cờ, xem chú thích ở trên. */
+function moneyHits(...texts) {
+  const raw = texts.map((t) => String(t || '')).join('\n').slice(0, 12000).toLowerCase().normalize('NFC').replace(/[ \t\r\n]+/g, ' ');
+  const found = new Set();
+  for (const re of [MONEY_VI_RE, MONEY_RU_RE, MONEY_ZH_RE]) for (const m of raw.matchAll(re)) found.add(m[0]);
+  for (const m of stripMarks(raw).matchAll(MONEY_LATIN_RE)) found.add(m[0]);
+  return [...found].slice(0, 8);
+}
+
 // ---------------------------------------------------------------- Chống tin nhắn dồn / lặp
 /** Khoảng cách Levenshtein có giới hạn (dừng sớm khi vượt max). */
 function levenshteinBelow(a, b, max) {
@@ -137,4 +164,4 @@ class Flood {
   }
 }
 
-module.exports = { weakPassword, badWords, mask, isOffensiveName, Flood, levenshteinBelow, COMMON_PASSWORDS };
+module.exports = { weakPassword, badWords, mask, isOffensiveName, moneyHits, Flood, levenshteinBelow, COMMON_PASSWORDS };

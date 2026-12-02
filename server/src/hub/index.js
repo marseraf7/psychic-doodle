@@ -2,7 +2,7 @@
  * Trung tâm xử lý tin nhắn realtime, chia theo chủ đề:
  *   core.js        – trạng thái chung, kết nối, phiên, giới hạn tần suất, dọn dẹp
  *   auth.js        – tài khoản, mật khẩu, email, xoá tài khoản
- *   social.js      – bạn bè, chặn/báo cáo, tin nhắn
+ *   social.js      – bạn bè, chặn, tin nhắn (báo cáo: reports.js)
  *   history.js     – Lịch sử đấu: xem của mình / người khác theo quyền riêng tư (Công khai · Bạn bè · Chỉ mình tôi)
  *   devices.js     – Thiết bị: tài khoản đang đăng nhập ở đâu, đăng xuất từ xa
  *   profile.js     – bảng xếp hạng (chung + theo loại thời gian), trang hồ sơ người chơi
@@ -19,6 +19,9 @@
  *   tour-manage.js – khu quản trị: nhật ký, thông báo, hạt giống thủ công, lịch, sửa cài đặt, tạm dừng, đặt lại, xoá, nháp
  *   tourpush.js    – gửi cập nhật trang giải cho người đang xem (gom, chỉ gửi phần đổi)
  *   admin.js       – quản trị viên duyệt câu lạc bộ / giải đấu
+ *   reports.js     – báo cáo người + NỘI DUNG (ảnh đại diện, giới thiệu, CLB, giải, ảnh, bài nghiên cứu), bằng chứng cho lý do nghiêm trọng (A4)
+ *   money-flag.js  – gắn cờ từ khoá cá cược / tiền thật vào hàng đợi báo cáo (không chặn; A10)
+ *   reports-admin.js – quản trị viên xử lý báo cáo: bỏ qua / gỡ nội dung / khoá tài khoản, nhật ký, thông báo lý do cho người bị xử lý (A4)
  *   watch.js       – xem trực tiếp ván đang đấu, danh sách ván hay
  *   disputes.js    – ván giải đấu mất kết nối: ban tổ chức công nhận / huỷ kết quả / cho đấu lại
  *   playban.js     – chống bỏ ván: ghi cư xử, cấm tìm trận tạm thời
@@ -86,6 +89,9 @@ const { TourScore } = require('./tour-score.js');
 const { TourManage } = require('./tour-manage.js');
 const { TourPush } = require('./tourpush.js');
 const { Admin } = require('./admin.js');
+const { Reports } = require('./reports.js'); // báo cáo người + nội dung (A4)
+const { ReportsAdmin } = require('./reports-admin.js'); // xử lý báo cáo của quản trị viên (A4)
+const { MoneyFlag } = require('./money-flag.js'); // gắn cờ từ khoá cá cược / tiền thật cho quản trị viên (A10)
 const { Watch } = require('./watch.js');
 const { Profile } = require('./profile.js');
 const { Playban } = require('./playban.js');
@@ -111,7 +117,7 @@ const { Terms } = require('./terms.js'); // đồng ý Điều khoản dịch v�
 const { DataExport } = require('./data-export.js'); // xuất dữ liệu cá nhân (gói tuân thủ)
 const { compareVersions, verifyGoogleToken } = require('./shared.js');
 
-for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin, Terms, DataExport]) {
+for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Reports, ReportsAdmin, MoneyFlag, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin, Terms, DataExport]) {
   for (const name of Object.getOwnPropertyNames(part.prototype)) {
     if (name === 'constructor') continue;
     if (Object.prototype.hasOwnProperty.call(Hub.prototype, name)) throw new Error('Hub: trùng phương thức ' + name);

@@ -23,6 +23,7 @@ window.I18N.extend('fr', {
   ot_ai_left: '{n} requêtes restantes aujourd’hui',
   'ot_ai_left|one': '{n} requête restante aujourd’hui',
   ot_ai_note: 'L’IA peut se tromper – vérifiez avant de créer',
+  ot_ai_privacy: 'Ce que vous saisissez est envoyé au fournisseur d’IA indiqué ci-dessus. Ne saisissez pas de données personnelles, les vôtres ou celles d’autres personnes.',
   srv_ot_ai_off: 'L’assistant IA n’est pas activé sur ce serveur',
   srv_ot_ai_busy: 'L’assistant IA est encore en train de répondre – patientez un instant',
   srv_ot_ai_limit: 'Plus de requêtes IA aujourd’hui – réessayez demain',

@@ -69,7 +69,7 @@ const EXPORT_EXCLUDED = {
 const NOTES = [
   'Password hash, login-session hashes and password-reset codes are never exported (secrets).',
   'Private messages: only the messages YOU sent are exported. Messages written by other people are not included.',
-  'Reports filed by OTHER people about you are kept for administrators and are not included. For reports you filed, the attached conversation snapshot is not exported because it contains the other person\'s messages.',
+  'Reports filed by OTHER people about you are kept for administrators and are not included. For reports you filed, the attached conversation snapshot and any content evidence captured for serious reports are not exported because they contain other people\'s data. Evidence and the moderation log are retained for legal compliance (evidence 180 days, log 12 months) and are not deleted with an account.',
   'Other people appear only by display name (and username for friends). Their ids, e-mail addresses and IP addresses are not included.',
   'Fair-play review queue entries and internal anti-abuse flags are kept for administrators and are not included.',
   'Games are kept for the most recent 300 per account; older games no longer exist on the server.',
