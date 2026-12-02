@@ -5,4 +5,4 @@ cảnh báo thật → sửa (PR nào); cảnh báo sai (false positive) → lý
 
 | Ngày | Quy tắc / file:dòng | Kết luận | Lý do / PR |
 | --- | --- | --- | --- |
-| – | (chưa có lần chạy đầu) | – | – |
+| 02/12/2026 | js/incomplete-url-substring-sanitization – `server/scripts/i18n-lt.js:34` (high) | **Sửa** (cảnh báo gần như vô hại: script phát triển chỉ chạy tay, nhưng sửa rẻ) | So `new URL(SERVER).hostname === 'api.languagetool.org'` thay vì `SERVER.includes(…)`; PR #243 |

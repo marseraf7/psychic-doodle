@@ -31,7 +31,7 @@ const langs = (args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1
 const SERVER = opt('--server', 'https://api.languagetool.org').replace(/\/+$/, '');
 const OUT = opt('--out', null);
 const LIMIT = 15000; // byte mỗi lần (dưới 20 KB)
-const WAIT = SERVER.includes('api.languagetool.org') ? 4000 : 0;
+const WAIT = new URL(SERVER).hostname === 'api.languagetool.org' ? 4000 : 0; // so tên máy chủ chính xác (CodeQL: không so chuỗi con của URL)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Gom chuỗi thành từng khối ≤ LIMIT, nhớ vị trí bắt đầu của mỗi khoá. */
