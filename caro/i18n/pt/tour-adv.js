@@ -18,5 +18,5 @@ window.I18N.extend('pt', {
   tour_bad_max: 'O limite de jogadores deve estar entre {lo} e {hi}.',
   est_line: '≈ {m} confrontos · {w} rodadas · cerca de {t} (com {n} jogadores)',
   est_arena: 'Arena · {t} · até {n} jogadores',
-  est_hm: '{h} h {m} min',
+  est_hm: '{h} h {m}\u00a0min',
 });

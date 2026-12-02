@@ -1,0 +1,23 @@
+// Deutsch (de) – bản dịch của caro/i18n-recap.js (docs/dich/de.md; bản dịch máy / AI, chưa có người bản xứ soát).
+window.I18N.extend('de', {
+  rc_title: 'Rückblick',
+  rc_t_month: 'Monat',
+  rc_t_year: 'Jahr',
+  rc_year: 'Jahr {y}',
+  rc_prev: 'Voriger Zeitraum',
+  rc_next: 'Nächster Zeitraum',
+  rc_empty: 'In diesem Zeitraum noch keine Partien.',
+  rc_dl: 'Remis / verloren',
+  rc_streak: 'Längste Siegesserie',
+  rc_days: 'Gespielte Tage',
+  rc_pz: 'Gelöste Aufgaben',
+  rc_storm: 'Sturm-Rekord',
+  rc_fav_rule: 'Lieblingsregel: {rule} ({n} Partien)',
+  rc_fav_pool: 'Lieblings-Bedenkzeit: {pool} ({n} Partien)',
+  rc_best: 'Bester Sieg: gegen {name} ({r} Punkte)',
+  rc_best_anon: 'Bester Sieg: gegen einen Gegner mit Wertung {r}',
+  rc_opp: 'Am häufigsten gespielter Gegner: {name} ({n} Partien)',
+  rc_note: 'Basiert auf den in deinem Konto gespeicherten Partien. Aufgaben und Sturm stammen von diesem Gerät. Gegnernamen werden nur angezeigt, wenn ihr beide euren Partieverlauf öffentlich teilt. Monate, Jahre und gespielte Tage folgen der Zeitzone deines Geräts.',
+  rc_note_local: 'Basiert auf den auf diesem Gerät gespeicherten Partien. Monate, Jahre und gespielte Tage folgen der Zeitzone deines Geräts.',
+  rc_share: 'Rückblick-Bild teilen',
+});

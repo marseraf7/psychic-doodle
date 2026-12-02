@@ -11,7 +11,7 @@ window.I18N.extend('pt', {
   room_info_hint_tour: 'Partida de torneio. Sair antes do fim do confronto conta como derrota.',
   tour_next_auto: 'A próxima partida será definida automaticamente',
   cd_days: '{d}d {h}h',
-  minutes_n: '{n} min',
+  minutes_n: '{n}\u00a0min',
   unrated_short: 'Sem rating',
   players_n: '{n}/{max} jogadores',
   st_checkin: 'Check-in aberto',

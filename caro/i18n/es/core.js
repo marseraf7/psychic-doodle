@@ -1,7 +1,7 @@
 // Spanish (es) – chuỗi lõi của caro/i18n.js. Mỗi file trong thư mục này soi gương một file caro/i18n-<chủ đề>.js
 // (cùng khoá, cùng biến {x}); văn phong + thuật ngữ: docs/dich/es.md và docs/van-phong-4-ngon-ngu.md.
 window.I18N.extend('es', {
-  i18n_files: 'look online online-msg play replay account social tour tour-stages tour-adv tour-rules tour-reg', // các chủ đề đã dịch, cách nhau dấu cách (đang dịch dở) – i18n.js, bài thử i18n-langs
+  i18n_files: 'all', // đủ mọi file chủ đề – i18n.js, bài thử i18n-langs
   app_title: 'Caro x Gomoku',
   board_aria: 'Tablero de Caro',
   score_title: 'Marcador',

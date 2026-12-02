@@ -43,7 +43,7 @@ window.I18N.extend('pt', {
   adv_per_group: 'Avançam por grupo',
   adv_total: 'Jogadores que avançam',
   stage_n: 'Fase {n}',
-  stage_final: '(final)',
+  stage_final: '(fase final)',
   stage_add: 'Adicionar uma fase antes',
   stage_remove: 'Remover esta fase',
   stage_draw_at_start: 'O sorteio é feito quando o torneio começa.',

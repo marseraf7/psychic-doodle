@@ -1,6 +1,6 @@
 // Português (pt-BR) – bản dịch của caro/i18n.js (docs/dich/pt.md).
 window.I18N.extend('pt', {
-  i18n_files: '', // các chủ đề đã dịch, cách nhau dấu cách; đủ hết thì 'all',
+  i18n_files: 'all', // các chủ đề đã dịch, cách nhau dấu cách; đủ hết thì 'all',
   app_title: 'Caro x Gomoku',
   board_aria: 'Tabuleiro de Caro',
   score_title: 'Placar',

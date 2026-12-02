@@ -1,6 +1,7 @@
 // Spanish (es) – bản dịch của caro/i18n-tour-reg.js (docs/dich/es.md, docs/van-phong-4-ngon-ngu.md).
 window.I18N.extend('es', {
   days_n: '{n} días',
+  'days_n|one': '{n} día',
   hours_n: '{n} h',
   seed_list: 'Orden de la lista',
   tag_offline: 'Presencial',
@@ -38,6 +39,7 @@ window.I18N.extend('es', {
   reg_chip_min: 'Puntuación ≥ {n}',
   reg_chip_max: 'Puntuación ≤ {n}',
   reg_chip_games: '≥ {n} partidas puntuables',
+  'reg_chip_games|one': '≥ {n} partida puntuable',
   reg_chip_days: 'Cuenta de ≥ {n} días',
   reg_chip_code: 'Código de acceso obligatorio',
   reg_chip_approval: 'Aprobación de los organizadores',
@@ -89,6 +91,7 @@ window.I18N.extend('es', {
   score_override_tag: 'por los organizadores',
   sheet_print: 'Imprimir acta',
   sheet_waiting: 'Imprimir actas de {n} enfrentamientos pendientes',
+  'sheet_waiting|one': 'Imprimir el acta de {n} enfrentamiento pendiente',
   sheet_blank: 'Imprimir acta en blanco',
   sheet_title: 'ACTA DEL ENFRENTAMIENTO',
   sheet_time: 'Hora',

@@ -61,7 +61,7 @@ window.I18N.extend('pt', {
   confirm_accept_busy: 'Ao aceitar, você sai da partida atual e perde por desistência. Aceitar mesmo assim?',
   per_move: '{n} s/jogada',
   join_title: 'Entrar na sala',
-  join_private_hint: 'Sala privada – é preciso uma senha para entrar',
+  join_private_hint: 'Sala privada – é necessária uma senha para entrar',
   room_code_label: 'Código da sala',
   room_title: 'Sala de jogo',
   series_title: 'Desafio Bo{n}',
