@@ -72,8 +72,9 @@
       lastHeard = Date.now();
       let m;
       try { m = JSON.parse(e.data); } catch (err) { return; }
-      // Tên loại tin do máy chủ gửi: chỉ nhận khoá của chính đối tượng (không 'constructor', '__proto__'… thừa kế từ Object.prototype)
-      if (Object.prototype.hasOwnProperty.call(handlers, m.t)) handlers[m.t](m);
+      // Tên loại tin do máy chủ gửi: tra bằng Map (không thể trỏ tới 'constructor', '__proto__'… thừa kế từ Object.prototype)
+      const handle = handlerMap().get(m.t);
+      if (handle) handle(m);
       for (const fn of hooks.get(m.t) || []) fn(m); // phần mở rộng (social.js)
     };
     ws.onclose = () => dropped(0);
@@ -130,6 +131,8 @@
   window.addEventListener('online', () => { retry = 0; connect(); });
 
   // ------------------------------------------------------------ Tin nhắn từ máy chủ
+  let handlerByType = null;
+  const handlerMap = () => handlerByType || (handlerByType = new Map(Object.entries(handlers))); // dựng lần đầu khi có tin (handlers khai báo bên dưới)
   const hooks = new Map(); // loại tin → danh sách hàm (Map: tên loại do máy chủ gửi không thể trỏ tới thuộc tính thừa kế của Object)
   const on = (t, fn) => { if (!hooks.has(t)) hooks.set(t, []); hooks.get(t).push(fn); };
   const handlers = {
