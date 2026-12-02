@@ -74,7 +74,7 @@
       try { m = JSON.parse(e.data); } catch (err) { return; }
       // Tên loại tin do máy chủ gửi: tra bằng Map (không thể trỏ tới 'constructor', '__proto__'… thừa kế từ Object.prototype)
       const handle = handlerMap().get(m.t);
-      if (handle) handle(m);
+      if (typeof handle === 'function') handle(m);
       for (const fn of hooks.get(m.t) || []) fn(m); // phần mở rộng (social.js)
     };
     ws.onclose = () => dropped(0);
