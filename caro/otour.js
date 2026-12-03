@@ -210,6 +210,8 @@
       const acts = [`<button type="button" class="primary" data-act="otShare">${icon('link')}${esc(T('share'))}</button>`];
       if (t.canManage && t.status === 'draft' && !t.multi) acts.push(`<button type="button" class="primary" data-act="otStart" ${t.players.length < 2 ? 'disabled' : ''}>${icon('play')}${esc(T('ot_start'))}</button>`);
       if (t.canManage) acts.push(`<button type="button" class="ghost danger" data-act="otDelete">${icon('trash')}${esc(T('ot_delete'))}</button>`);
+      // Báo cáo giải (report.js): giải công khai / có link, không phải người tổ chức
+      if (window.CaroReport && !t.canManage && t.status !== 'draft' && ['public', 'link'].includes(t.access)) acts.push(window.CaroReport.btn({ kind: 'otour', ref: t.id, label: t.name }));
       html += `<div class="row tactions">${acts.join('')}</div>`;
       if (K.otShareHtml) html += K.otShareHtml(t); // ảnh chia sẻ (otour-share.js)
       if (t.multi) return html + (K.otMultiHtml ? K.otMultiHtml(t) : ''); // trang tổng: bảng điểm câu lạc bộ, giải con, lịch gộp

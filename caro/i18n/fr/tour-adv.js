@@ -1,0 +1,22 @@
+// Français (fr) – bản dịch của caro/i18n-tour-adv.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
+window.I18N.extend('fr', {
+  tadv_settings: 'Paramètres avancés',
+  tadv_title: 'Paramètres avancés',
+  tadv_back_quick: 'Formulaire rapide',
+  tadv_tab_basic: 'Informations de base',
+  tadv_tab_format: 'Format',
+  tadv_tab_games: 'Parties',
+  tadv_tab_reg: 'Inscription et confirmation de présence',
+  tadv_tab_access: 'Visibilité et accès',
+  tadv_help_basic: 'Le nom et la description apparaissent dans la liste des tournois et sur la page du tournoi.',
+  tadv_help_format: 'Choisissez un préréglage ou combinez jusqu’à 3 phases. Le nombre de matchs et la durée estimée se mettent à jour en direct en bas.',
+  tadv_help_games: 'S’applique à chaque partie du tournoi.',
+  tadv_help_reg: 'Heure de début, nombre maximal de joueurs, confirmation de présence avant le début et têtes de série.',
+  tadv_help_access: 'Qui voit le tournoi dans la liste et qui peut y participer.',
+  draft_reset: 'Réinitialiser',
+  tour_name_required: 'Veuillez donner un nom au tournoi.',
+  tour_bad_max: 'Le nombre maximal de joueurs doit être compris entre {lo} et {hi}.',
+  est_line: '≈ {m} matchs · {w} rondes · environ {t} (avec {n} joueurs)',
+  est_arena: 'Arène · {t} · jusqu’à {n} joueurs',
+  est_hm: '{h} h {m} min',
+});

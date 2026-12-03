@@ -138,7 +138,8 @@ test('new-lang.js: dữ liệu CLDR, chèn vào langs.js (hidden), đổi status
   assert.strictEqual(NL.cldrInfo('fil').rtl, false);
   assert.throws(() => NL.cldrInfo('xx'), /không có tên tự gọi/);
   assert.throws(() => NL.cldrInfo('EN'), /không đúng dạng/);
-  const src0 = fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8');
+  // bản thử không có ar (ar có thể đã nằm trong langs.js – hidden hoặc đã hiện)
+  const src0 = fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8').replace(/^    \{ code: 'ar',.*\n/m, '');
   const src1 = NL.addToLangs(src0, ar);
   assert.throws(() => NL.addToLangs(src1, ar), /đã có/);
   // Chạy được, ar hidden: không vào SHOWN / fromTag

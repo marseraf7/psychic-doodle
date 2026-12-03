@@ -177,17 +177,8 @@
   N.on('inviteGone', () => { if (chat.peer && N.isOpen('chat')) renderChat(); });
 
   // ------------------------------------------------------------ Báo cáo
-  let reportTarget = null;
-  function openReport(id, name) {
-    reportTarget = id;
-    $('report-title').textContent = T('report_title', { name });
-    $('report-form').reset();
-    N.openDlg('report');
-  }
-  $('report-form').onsubmit = (e) => {
-    e.preventDefault();
-    if (reportTarget && N.send({ t: 'report', id: reportTarget, reason: e.target.reason.value })) N.closeDlg('report');
-  };
+  // Hộp báo cáo dùng chung (người chơi, ảnh, giới thiệu, CLB, giải, bài…): report.js
+  function openReport(id, name) { if (window.CaroReport) window.CaroReport.open({ kind: 'user', ref: id, label: name }); }
 
   // ------------------------------------------------------------ Tài khoản
   function openAccount() {

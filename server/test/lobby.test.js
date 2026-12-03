@@ -1,5 +1,6 @@
 // Kiểm thử Sảnh (hub/lobby.js): pong kèm độ trễ máy chủ và số thật người online / ván đang đấu; tìm kỳ thủ theo tên.
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -77,7 +78,7 @@ test('tìm kỳ thủ: theo đầu tên đăng nhập / tên hiển thị, bỏ 
   const users = [];
   for (const [username, name] of [['tuan_anh', 'Tuấn Anh'], ['tuan99', 'Tú'], ['minh', 'Tuấn Minh'], ['lan', 'Lan']]) {
     const c = await Client.open();
-    await c.req({ t: 'register', username, password: 'caro-pass1', name }, 'welcome');
+    await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name }, 'welcome');
     users.push(c);
   }
   const [, t99, minh, lan] = users;
@@ -100,7 +101,7 @@ test('tìm kỳ thủ: theo đầu tên đăng nhập / tên hiển thị, bỏ 
   const g = await Client.open({ guestName: 'Khách' });
   for (let i = 0; i < 9; i++) {
     const c = await Client.open();
-    await c.req({ t: 'register', username: 'zz' + i, password: 'caro-pass1' }, 'welcome');
+    await c.req({ t: 'register', terms: TERMS_V, username: 'zz' + i, password: 'caro-pass1' }, 'welcome');
     c.close();
   }
   await new Promise((r2) => setTimeout(r2, 50));
@@ -125,9 +126,9 @@ test('tìm kỳ thủ: gọi dồn thì lặng lẽ bỏ qua (đang gõ, không 
 test('trạng thái cho bạn bè: hoạt động trên máy (chỉ giá trị hợp lệ), ván đang đấu, online lần cuối khi offline', async () => {
   app.hub.T.THROTTLE_SCALE = 0;
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'pr_a', password: 'caro-pass1', name: 'A' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'pr_a', password: 'caro-pass1', name: 'A' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'pr_b', password: 'caro-pass1', name: 'B' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'pr_b', password: 'caro-pass1', name: 'B' }, 'welcome');
   await a.req({ t: 'friendAdd', username: 'pr_b' }, 'friends');
   await b.req({ t: 'friendAdd', username: 'pr_a' }, 'friends', (m) => m.friends.length === 1);
   const fa = (m) => m.friends.find((f) => f.username === 'pr_a');

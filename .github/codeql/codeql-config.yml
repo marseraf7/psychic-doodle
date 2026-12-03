@@ -1,0 +1,7 @@
+# Cấu hình CodeQL (workflow .github/workflows/codeql.yml): bỏ mã bài thử khỏi quét.
+# Bài thử gọi máy chủ thử cục bộ bằng địa chỉ + tham số do chính bài thử đặt (js/request-forgery báo "SSRF" ở server/test/*.test.js)
+# – không chạy ở môi trường thật, không nhận dữ liệu người dùng. Quyết định ghi ở docs/codeql-quyet-dinh.md.
+name: Caro CodeQL
+paths-ignore:
+  - server/test
+  - caro/tests

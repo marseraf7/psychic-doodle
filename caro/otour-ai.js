@@ -38,7 +38,8 @@
       ${A.specError ? `<p class="err">${esc(T(A.specError))}</p>` : ''}<p class="err">${esc(A.err)}</p>
       <textarea id="otai-in" rows="2" maxlength="2000" placeholder="${esc(T('ot_ai_ph'))}" ${A.pending ? 'disabled' : ''}></textarea>
       <div class="row"><button type="button" class="primary sm" data-act="otAiSend" ${canSend() ? '' : 'disabled'}>${esc(T('ot_ai_send'))}</button>
-        <small class="muted">${esc(using)} · ${esc(T('ot_ai_note'))}</small></div>`;
+        <small class="muted">${esc(using)} · ${esc(T('ot_ai_note'))}</small></div>
+      <p class="hint ot-ai-priv">${esc(T('ot_ai_privacy'))}</p>`;
   }
 
   /**

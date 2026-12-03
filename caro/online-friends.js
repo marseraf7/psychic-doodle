@@ -65,7 +65,7 @@
       const list = [...f.friends].sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name));
       const person = (p, extra) => {
         const h = p.h2h && p.h2h.wins + p.h2h.losses + p.h2h.draws
-          ? ` · <span title="${esc(T('h2h_title'))}">${p.h2h.wins}–${p.h2h.losses}–${p.h2h.draws}</span>` : '';
+          ? ` · <span title="${esc(T('h2h_title'))}">${Number(p.h2h.wins) || 0}–${Number(p.h2h.losses) || 0}–${Number(p.h2h.draws) || 0}</span>` : '';
         return `
         <li><span class="av-st">${window.CaroAvatar.html(p, 'sm')}<span class="st ${esc(p.status)}" title="${esc(statusText(p.status))}"></span></span>
           <div class="pn"><b><a href="#" class="plink" data-profile="${esc(p.id)}">${esc(p.name)}</a>${p.rating ? ` <span class="rating">${esc(String(p.rating))}</span>` : ''}</b><small>@${esc(p.username)} · ${esc(window.CaroPresence ? window.CaroPresence.text(p) : statusText(p.status))}${h}</small></div>${extra}</li>`;
@@ -80,7 +80,7 @@
         ${f.incoming.length ? `<h4>${esc(T('friend_requests'))}</h4><ul class="people">${f.incoming.map((p) => person(p,
           `<button type="button" class="ghost sm" data-deny="${esc(p.id)}">${esc(T('decline'))}</button><button type="button" class="primary sm" data-accept="${esc(p.id)}">${esc(T('accept'))}</button>`)).join('')}</ul>` : ''}
         <ul class="people">${list.map((p) => person(p,
-          `<button type="button" class="ghost sm icon chat-btn" data-chat="${esc(p.id)}" title="${esc(T('chat'))}" aria-label="${esc(T('chat'))}">💬${p.unread ? `<i class="count">${p.unread > 99 ? '99+' : p.unread}</i>` : ''}</button>
+          `<button type="button" class="ghost sm icon chat-btn" data-chat="${esc(p.id)}" title="${esc(T('chat'))}" aria-label="${esc(T('chat'))}">💬${p.unread ? `<i class="count">${p.unread > 99 ? '99+' : Number(p.unread) || 0}</i>` : ''}</button>
            ${p.status === 'playing' ? `<button type="button" class="ghost sm" data-watch-uid="${esc(p.id)}">${esc(T('watch'))}</button>` : `<button type="button" class="primary sm" data-challenge="${esc(p.id)}" ${p.status === 'online' ? '' : 'disabled'}>${esc(T('challenge'))}</button>`}
            <button type="button" class="ghost sm icon" data-remove="${esc(p.id)}" title="${esc(T('unfriend'))}">✕</button>`)).join('') ||
           `<li class="empty">${esc(T('no_friends'))}</li>`}</ul>

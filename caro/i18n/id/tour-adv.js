@@ -1,0 +1,22 @@
+// Tiếng Indonesia – bản dịch máy / AI của caro/i18n-tour-adv.js (docs/dich/id.md; docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('id', {
+  tadv_settings: 'Pengaturan lanjutan',
+  tadv_title: 'Pengaturan lanjutan',
+  tadv_back_quick: 'Formulir cepat',
+  tadv_tab_basic: 'Info dasar',
+  tadv_tab_format: 'Format',
+  tadv_tab_games: 'Permainan',
+  tadv_tab_reg: 'Pendaftaran & check-in',
+  tadv_tab_access: 'Izin & visibilitas',
+  tadv_help_basic: 'Nama dan deskripsi muncul di daftar turnamen dan di halaman turnamen.',
+  tadv_help_format: 'Pilih preset atau gabungkan hingga 3 tahap. Jumlah pertandingan dan perkiraan waktu diperbarui langsung di bagian bawah.',
+  tadv_help_games: 'Berlaku untuk setiap permainan di turnamen.',
+  tadv_help_reg: 'Waktu mulai, batas pemain, check-in sebelum mulai, dan pemeringkatan unggulan.',
+  tadv_help_access: 'Siapa yang melihat turnamen di daftar dan siapa yang bisa ikut.',
+  draft_reset: 'Atur ulang',
+  tour_name_required: 'Beri nama turnamennya dulu.',
+  tour_bad_max: 'Batas pemain harus antara {lo} dan {hi}.',
+  est_line: '≈ {m} pertandingan · {w} babak · sekitar {t} (dengan {n} pemain)',
+  est_arena: 'Arena · {t} · hingga {n} pemain',
+  est_hm: '{h} j {m} mnt',
+});

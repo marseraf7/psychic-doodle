@@ -64,3 +64,16 @@ Nguồn: docs.crazygames.com, đọc ngày 27/11/2026 (SDK → Video ads, User, 
 - Tỉ lệ chia doanh thu quảng cáo (CrazyGames không công bố).
 - Có được ở lại Basic lâu dài khi đã được mời Full không.
 - Tài liệu chỉ có ví dụ mã cho `requestAd` ở HTML5 (dùng callback), không có khai báo hàm chính thức. Mã viết theo đúng ví dụ.
+
+## 6. Checklist pháp lý trước khi bật bản Full (02/12/2026, `docs/phap-ly-tuan-thu-02-12-2026.md` mục A11)
+
+Bản Basic (tắt đăng nhập, tắt chat tự do, không quảng cáo) là cách giảm rủi ro hiệu quả nhất – giữ nguyên. Chỉ bật Full sau khi làm hết:
+
+- [ ] **Chính sách quyền riêng tư**: bản Full hiện quảng cáo và đăng nhập CrazyGames. Sửa `caro/privacy.html` (cả 12 ngôn ngữ): chữ "Không quảng cáo" / "Without ads" → mô tả đúng (quảng cáo do CrazyGames phục vụ, CrazyGames nhận mã quảng cáo / dữ liệu thiết bị theo chính sách của họ, Caro không kiểm soát), thêm dòng "chia sẻ dữ liệu" cho CrazyGames; giữ "Không bán dữ liệu" nếu vẫn đúng.
+- [ ] **Chip và câu giới thiệu** trang chủ: bài thử `portal-build.test.js` đã bắt chữ "ad-free" trong gói Full – kiểm lại bằng mắt mọi ngôn ngữ.
+- [ ] **Điều khoản dịch vụ** (`terms.html`) áp dụng cho tài khoản tạo qua CrazyGames: hộp hỏi đồng ý hiện ngay sau khi tạo tài khoản (đã có, e2e `portal-cg-full`). Luật sư xem có cần hỏi **trước** khi tạo hay không.
+- [ ] **Tuổi**: CrazyGames từ chối game nhắm trẻ em / dưới PEGI-12 (FAQ của họ). Cổng tuổi (mục A2) chưa làm – quyết định cùng luật sư trước khi bật Full.
+- [ ] **Báo cáo và kiểm duyệt**: CrazyGames bắt buộc kiểm duyệt chat (lọc từ tục là tối thiểu) và buộc tắt chat nếu bị khiếu nại; kiểm bản Full vẫn giữ chat tự do tắt hoặc có cài đặt tắt. Báo cáo nội dung (mục A4) đã làm.
+- [ ] **Liên hệ**: trang `contact.html` đã có địa chỉ web cho yêu cầu xoá tài khoản; hòm thư riêng cho sản phẩm (mục B5) chưa có – nên có trước khi bật.
+- [ ] **Doanh thu quảng cáo**: nhận tiền → luật sư thuế / pháp nhân (mục B1, B11 của báo cáo pháp lý) trước.
+

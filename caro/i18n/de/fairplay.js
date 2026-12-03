@@ -1,0 +1,21 @@
+// Deutsch (de) – bản dịch của caro/i18n-fairplay.js (docs/dich/de.md; bản dịch máy / AI, chưa có người bản xứ soát).
+window.I18N.extend('de', {
+  fp_title: 'Fairplay-Prüfung',
+  fp_hint: 'Partien zur Prüfung. Die Zahlen dienen nur als Orientierung: Es wird nichts automatisch bestraft, ein Admin entscheidet.',
+  fp_open_n: 'Warten auf Prüfung: {n} Partien',
+  'fp_open_n|one': 'Warten auf Prüfung: {n} Partie',
+  fp_empty: 'Keine Partien in dieser Liste.',
+  fp_st_open: 'Zu prüfen',
+  fp_st_reviewed: 'Geprüft',
+  fp_st_dismissed: 'Verworfen',
+  fp_st_all: 'Alle',
+  fp_why_blur: 'Hat den Tab oft verlassen',
+  fp_why_tour_top: 'Spitzenbrett im Turnier',
+  fp_why_report: 'Wegen Betrugs gemeldet',
+  fp_blur: 'hat den Tab {n}-mal verlassen, {s} s',
+  fp_stats: 'Engine-Übereinstimmung {m} % · durchschnittlicher Abfall {l} % · Genauigkeit {a} % ({n} Züge)',
+  fp_analyze: 'Mit der Engine vergleichen',
+  fp_running: 'Analyse läuft…',
+  fp_mark_reviewed: 'Geprüft',
+  fp_mark_dismissed: 'Verwerfen',
+});

@@ -57,9 +57,9 @@ class Admin {
     return me;
   }
 
-  /** Số mục đang chờ duyệt. */
+  /** Số mục đang chờ duyệt: CLB / giải chờ duyệt + báo cáo đang mở (reports-admin.js). */
   pendingCount() {
-    let n = 0;
+    let n = this.store.modOpenCount();
     for (const c of this.clubs.values()) if (c.status === 'pending') n++;
     for (const t of this.tours.values()) if (t.status === 'pending') n++;
     return n;

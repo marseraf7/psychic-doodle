@@ -16,6 +16,10 @@ concurrency:
   group: app-${{ github.ref }}
   cancel-in-progress: true
 
+# Quyền tối thiểu cho mã thử nghiệm (đợt 1 chuỗi cung ứng): chỉ đọc nội dung repo; artifact / cache không cần quyền ghi repo
+permissions:
+  contents: read
+
 jobs:
   android:
     name: Android – dựng APK / AAB

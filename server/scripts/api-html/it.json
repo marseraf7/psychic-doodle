@@ -1,0 +1,36 @@
+{
+  "label": "Italiano",
+  "host": "tuo-dominio",
+  "title": "Caro x Gomoku – API pubblica",
+  "back": "Torna al gioco",
+  "h1": "API pubblica (v1)",
+  "meta": "Dati JSON di sola lettura per siti web, bot Discord / Telegram e strumenti di statistica.",
+  "chips": ["Sola lettura", "Nessuna chiave", "CORS aperto", "OpenAPI 3.1"],
+  "rules_h": "Regole generali",
+  "rules": [
+    "URL di base: <code>/api/v1</code> (lo stesso dominio di questa pagina).",
+    "Ogni IP può fare <strong>120 richieste al minuto</strong>; oltre questo limite ricevi <code>429</code> con <code>Retry-After</code> (secondi).",
+    "Ogni risposta include un <code>ETag</code>: rimandalo in <code>If-None-Match</code> per ricevere <code>304</code> (senza scaricare di nuovo).",
+    "Gli errori hanno sempre questo aspetto: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Nessun dato privato: email, amici, giocatori bloccati, dispositivi. Le partite recenti vengono restituite solo quando la cronologia delle partite del giocatore è pubblica; i tornei privati, di club o in bozza non sono disponibili."
+  ],
+  "nota_h": "Notazione delle caselle",
+  "nota": "La scacchiera è illimitata. Le caselle sono nominate su una cornice 15×15 attorno al centro: colonne a…o da sinistra a destra, righe 1…15 dal basso verso l’alto, e il centro è <code>h8</code>; fuori dalla cornice il conteggio prosegue (colonne p, q…, righe 16…, righe 0, -1…). In JSON una mossa è <code>[x, y]</code>: x cresce verso destra, y cresce verso il basso, e <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpoint",
+  "col": ["Percorso", "Restituisce"],
+  "ex_h": "Esempi",
+  "spec": "Descrizione completa (OpenAPI 3.1):",
+  "eps": [
+    "Profilo pubblico: rating per tempo di gioco, vittorie / sconfitte / patte, risultati dei tornei",
+    "Cronologia del rating: <code>[tempo in ms, rating]</code> per categoria",
+    "Partite recenti (<code>?max=1…50</code>); cronologia delle partite non pubblica → <code>\"hidden\": true</code>",
+    "Una partita tramite il suo ID di condivisione (come un link di replay)",
+    "Partita in formato testo tipo PGN con la notazione di Caro",
+    "Informazioni su un torneo pubblico",
+    "Classifica del torneo",
+    "I primi 50 giocatori (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Diretta del torneo: partite in corso, classifica, ultimi risultati (<code>key</code> = ID del torneo; offline: <code>o.</code> + ID)",
+    "Problema del giorno (cambia alle 0:00 ora del Vietnam; <code>?date=YYYY-MM-DD</code>)",
+    "Documento OpenAPI 3.1"
+  ]
+}

@@ -3,6 +3,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const IO = require('../../caro/otour-spec-io.js');
+const fs = require('fs');
+const path = require('path');
 const TP = require('../../caro/otour-templates.js');
 const { SPORTS, RESULTS } = require('../../caro/otour-sports.js');
 const ST = require('../src/hub/stages.js');
@@ -73,4 +75,20 @@ test('describeSpec: mọi mẫu giải mô tả được bằng lời (đủ chu
   assert.strictEqual(IO.parseSpec('{"stages":[]}').error, 'srv_ot_spec_stages');
   assert.strictEqual(IO.parseSpec('{"stages":[{"type":"ladder"}]}').error, 'ds_err_type');
   assert.strictEqual(IO.parseSpec('{"sport":"quidditch","stages":[{"type":"single"}]}').spec.sport, 'other');
+});
+
+// Biome (noDuplicateObjectKeys, 02/12/2026) bắt 3 khoá khai báo hai lần trong lược đồ công khai: khoá sau đè khoá trước nên
+// chatbot nhận lược đồ thiếu: points (vòng tròn / Thụy Sĩ w,d,l… và golf alb,eagle… – gộp một), groups (1–64 và Race 0–8), split
+// (double: boolean; vòng tròn: { top }). Mỗi khoá phải xuất hiện đủ cả hai dạng.
+test('Lược đồ công khai: points / groups / split gộp đủ mọi dạng, không khai báo hai lần', () => {
+  const IO = require('../../caro/otour-spec-io.js');
+  const st = IO.SCHEMA.properties.stages.items.properties;
+  for (const k of ['w', 'd', 'l', 'bye', 'alb', 'eagle', 'birdie', 'par', 'bogey', 'dbl']) assert.ok(st.points.properties[k], 'points.' + k);
+  assert.strictEqual(st.points.properties.alb.minimum, -20);
+  assert.strictEqual(st.points.properties.w.maximum, 10);
+  assert.deepStrictEqual([st.groups.minimum, st.groups.maximum], [0, 64]);
+  assert.deepStrictEqual(st.split.anyOf.map((x) => x.type), ['boolean', 'object']);
+  assert.strictEqual(st.split.anyOf[1].properties.top.maximum, 64);
+  const src = fs.readFileSync(path.join(__dirname, '..', '..', 'caro', 'otour-spec-io.js'), 'utf8');
+  for (const k of ['points', 'groups', 'split']) assert.strictEqual((src.match(new RegExp(`^\\s+${k}: `, 'gm')) || []).length, 1, `khoá ${k} khai báo đúng một lần trong lược đồ`);
 });

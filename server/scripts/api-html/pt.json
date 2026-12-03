@@ -1,0 +1,36 @@
+{
+  "label": "Português",
+  "host": "seu-domínio",
+  "title": "Caro x Gomoku – API pública",
+  "back": "Voltar ao jogo",
+  "h1": "API pública (v1)",
+  "meta": "Dados JSON somente leitura para sites, bots do Discord / Telegram e ferramentas de estatísticas.",
+  "chips": ["Somente leitura", "Sem chave", "CORS aberto", "OpenAPI 3.1"],
+  "rules_h": "Regras gerais",
+  "rules": [
+    "URL base: <code>/api/v1</code> (o mesmo domínio desta página).",
+    "Cada IP pode fazer <strong>120 requisições por minuto</strong>; acima disso você recebe <code>429</code> com <code>Retry-After</code> (segundos).",
+    "Toda resposta traz um <code>ETag</code>: envie-o de volta em <code>If-None-Match</code> para receber <code>304</code> (sem baixar de novo).",
+    "Os erros sempre têm este formato: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Sem dados privados: e-mail, amigos, jogadores bloqueados, dispositivos. As partidas recentes só são retornadas quando o histórico de partidas do jogador é público; torneios privados, de clube ou em rascunho não estão disponíveis."
+  ],
+  "nota_h": "Notação das casas",
+  "nota": "O tabuleiro é ilimitado. As casas são nomeadas em uma moldura de 15×15 ao redor do centro: colunas a…o da esquerda para a direita, linhas 1…15 de baixo para cima, e o centro é <code>h8</code>; fora da moldura a contagem continua (colunas p, q…, linhas 16…, linhas 0, -1…). No JSON, uma jogada é <code>[x, y]</code>: x cresce para a direita, y cresce para baixo, e <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpoints",
+  "col": ["Caminho", "Retorna"],
+  "ex_h": "Exemplos",
+  "spec": "Descrição completa (OpenAPI 3.1):",
+  "eps": [
+    "Perfil público: rating por controle de tempo, vitórias / derrotas / empates, resultados em torneios",
+    "Histórico de rating: <code>[tempo em ms, rating]</code> por categoria",
+    "Partidas recentes (<code>?max=1…50</code>); histórico de partidas não público → <code>\"hidden\": true</code>",
+    "Uma partida pelo ID de compartilhamento (como um link de replay)",
+    "Partida em texto no estilo PGN, com a notação do Caro",
+    "Informações de um torneio público",
+    "Classificação do torneio",
+    "Os 50 melhores jogadores (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Transmissão do torneio: partidas em andamento, classificação, resultados recentes (<code>key</code> = ID do torneio; presencial: <code>o.</code> + ID)",
+    "Quebra-cabeça do dia (muda à 0h no horário do Vietnã; <code>?date=YYYY-MM-DD</code>)",
+    "Documento OpenAPI 3.1"
+  ]
+}

@@ -1,0 +1,20 @@
+// Português (pt-BR) – bản dịch của caro/i18n-fairplay.js (docs/dich/pt.md).
+window.I18N.extend('pt', {
+  fp_title: 'Revisão de fair play',
+  fp_hint: 'Partidas para revisar. Os números servem apenas de referência: nada é punido automaticamente, quem decide é um administrador.',
+  fp_open_n: 'Aguardando revisão: {n} partidas',
+  fp_empty: 'Nenhuma partida nesta lista.',
+  fp_st_open: 'Para revisar',
+  fp_st_reviewed: 'Revisadas',
+  fp_st_dismissed: 'Dispensadas',
+  fp_st_all: 'Todas',
+  fp_why_blur: 'Saiu da aba com frequência',
+  fp_why_tour_top: 'Primeiro tabuleiro do torneio',
+  fp_why_report: 'Denunciada por trapaça',
+  fp_blur: 'saiu da aba {n} vezes, {s} s',
+  fp_stats: 'coincidência com a engine {m}% · queda média {l}% · precisão {a}% ({n} jogadas)',
+  fp_analyze: 'Comparar com a engine',
+  fp_running: 'Analisando…',
+  fp_mark_reviewed: 'Revisada',
+  fp_mark_dismissed: 'Dispensar',
+});

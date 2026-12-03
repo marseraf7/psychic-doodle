@@ -1,0 +1,36 @@
+{
+  "label": "Bahasa Indonesia",
+  "host": "domain-kamu",
+  "title": "Caro x Gomoku – API publik",
+  "back": "Kembali ke game",
+  "h1": "API publik (v1)",
+  "meta": "Data JSON hanya-baca untuk situs web, bot Discord / Telegram, dan alat statistik.",
+  "chips": ["Hanya baca", "Tanpa kunci", "CORS terbuka", "OpenAPI 3.1"],
+  "rules_h": "Aturan umum",
+  "rules": [
+    "URL dasar: <code>/api/v1</code> (domain yang sama dengan halaman ini).",
+    "Setiap IP boleh membuat <strong>120 permintaan per menit</strong>; kalau melebihinya, kamu mendapat <code>429</code> beserta <code>Retry-After</code> (dalam detik).",
+    "Setiap respons membawa <code>ETag</code>: kirim kembali di <code>If-None-Match</code> untuk mendapat <code>304</code> (tanpa mengunduh ulang).",
+    "Galat selalu berbentuk <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Tanpa data pribadi: email, teman, pemain yang diblokir, perangkat. Permainan terbaru hanya dikembalikan kalau riwayat permainan si pemain bersifat Publik; turnamen privat / klub / draf tidak tersedia."
+  ],
+  "nota_h": "Notasi petak",
+  "nota": "Papan tidak terbatas. Petak dinamai pada bingkai 15×15 di sekitar pusat: kolom a…o dari kiri ke kanan, baris 1…15 dari bawah ke atas, dan pusatnya adalah <code>h8</code>; di luar bingkai penghitungan berlanjut (kolom p, q…, baris 16…, baris 0, -1…). Dalam JSON, sebuah langkah berbentuk <code>[x, y]</code>: x bertambah ke kanan, y bertambah ke bawah, <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpoint",
+  "col": ["Path", "Hasil"],
+  "ex_h": "Contoh",
+  "spec": "Deskripsi lengkap (OpenAPI 3.1):",
+  "eps": [
+    "Profil publik: rating per kontrol waktu, menang / kalah / seri, hasil turnamen",
+    "Riwayat rating: <code>[waktu ms, rating]</code> per kelompok",
+    "Permainan terbaru (<code>?max=1…50</code>); riwayat permainan tidak publik → <code>\"hidden\": true</code>",
+    "Satu permainan menurut ID berbagi (seperti tautan putar ulang)",
+    "Permainan sebagai teks mirip PGN dalam notasi Caro",
+    "Info turnamen publik",
+    "Klasemen turnamen",
+    "50 pemain teratas (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Siaran turnamen: permainan yang sedang berlangsung, klasemen, hasil terbaru (<code>key</code> = ID turnamen; offline: <code>o.</code> + ID)",
+    "Puzzle hari ini (berganti pukul 0:00 waktu Vietnam; <code>?date=YYYY-MM-DD</code>)",
+    "Dokumen OpenAPI 3.1"
+  ]
+}
