@@ -1,5 +1,5 @@
 /*
- * Giải đấu – trang Duyệt của quản trị viên: hàng chờ giải / câu lạc bộ cần duyệt, số liệu máy chủ
+ * Giải đấu – trang Duyệt của quản trị viên: báo cáo nội dung (admin-reports.js), hàng chờ giải / câu lạc bộ cần duyệt, số liệu máy chủ
  * (kết nối, phòng, RAM, lệnh chậm, số lệnh theo loại). Nạp sau tour.js, cắm trang 'admin' vào window.CaroTourKit.
  */
 (function () {
@@ -31,14 +31,15 @@
   function pageAdmin() {
     setTitle('review_title');
     const q = D.queue;
-    if (!q) return statsHtml() + `<p class="hint">…</p>`;
-    if (!q.clubs.length && !q.tours.length) return statsHtml() + `<p class="hint">${esc(T('review_empty'))}</p>`;
+    const rp = K.reportsHtml ? K.reportsHtml() : ''; // báo cáo nội dung cần xử lý (admin-reports.js) – lên đầu
+    if (!q) return rp + statsHtml() + `<p class="hint">…</p>`;
+    if (!q.clubs.length && !q.tours.length) return rp + statsHtml() + `<p class="hint">${esc(T('review_empty'))}</p>`;
     const item = (kind, x, body) => `<li class="rv"><div class="pn"><b>${esc(x.name)}</b><small>${esc(T('by_user', { name: x.owner.name, u: x.owner.username }))} · ${esc(when(x.created))}</small>${body}${x.desc ? `<p class="tdesc">${esc(x.desc)}</p>` : ''}</div>
       <div class="row"><button type="button" class="ghost sm danger" data-act="review" data-kind="${kind}" data-id="${esc(x.id)}" data-v="0">${esc(T('reject'))}</button>
       <button type="button" class="primary sm" data-act="review" data-kind="${kind}" data-id="${esc(x.id)}" data-v="1">${esc(T('approve'))}</button></div></li>`;
     let html = '';
     if (q.tours.length) html += `<h4>${esc(T('tours_title'))}</h4><ul class="tlist">${q.tours.map((t) => item('tour', t, `<small>${fmtIcon(t.format)} ${metaHtml(t)}</small><small>${esc(when(t.startsAt))}${t.club ? ' · ' + esc(t.club.name) : ''} · ${esc(T('acc_' + t.access))}</small>`)).join('')}</ul>`;
-    html = statsHtml() + html;
+    html = rp + statsHtml() + html;
     if (q.clubs.length) html += `<h4>${esc(T('clubs_title'))}</h4><ul class="tlist">${q.clubs.map((c) => item('club', c, `<small>${esc(T('join_' + c.join))}</small>`)).join('')}</ul>`;
     return html;
   }
