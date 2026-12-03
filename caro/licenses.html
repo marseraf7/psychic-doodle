@@ -627,6 +627,221 @@
     </div>
   </section>
 
+  <section id="id" lang="id" data-label="Bahasa Indonesia" data-title="Caro x Gomoku – Lisensi sumber terbuka" data-back="Kembali ke game" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Lisensi sumber terbuka</h1>
+      <p class="meta">Komponen pihak ketiga di Caro x Gomoku (web dan aplikasi Android / iOS) beserta lisensinya.</p>
+    </header>
+    <div class="card">
+      <h2>Rapfi – otak BOAT</h2>
+      <p>Bos terakhir <b>BOAT</b> bermain dengan <b>Rapfi</b> – engine Gomoku / Renju juara Gomocup – yang dikompilasi ke WebAssembly dan berjalan di perangkatmu: Rapfi asli untuk aturan bebas, standar, dan Renju, serta untuk aturan Vietnam <b>Rapfi-CARO</b> – Rapfi ditambah tambalan dari Caro yang menambahkan aturan kedua ujung tertutup (juga GPL-3). Rapfi © para pengembang Rapfi (Haobin Duan dkk.), dirilis di bawah <b>GNU General Public License versi 3 (GPL-3)</b>. Bagian Rapfi dari game ini (folder <code>rapfi/</code>) juga berlisensi GPL-3: kamu boleh memakai, menyalin, mengubah, dan mendistribusikannya kembali sesuai ketentuan lisensi itu. Tidak ada jaminan apa pun.</p>
+      <ul class="list">
+        <li><a href="rapfi/COPYING.txt">Teks lengkap GPL-3</a></li>
+        <li><a href="rapfi/build/rapfi-src-3c94c2a.tar.gz">Kode sumber Rapfi untuk versi yang persis dipakai (commit 3c94c2a)</a></li>
+        <li><a href="rapfi/build/build.sh">Cara membangun ulang build WebAssembly</a></li>
+        <li><a href="rapfi/build/rapfi-caro.patch">Tambalan Rapfi-CARO (menambahkan aturan Vietnam)</a></li>
+        <li><a href="rapfi/build/rapfi-mt.patch">Tambalan untuk build multi-thread (Chrome / Edge desktop)</a></li>
+        <li><a href="rapfi/build/expose-fs.js">Tambahan saat build (dijalankan sebelum Rapfi mulai)</a></li>
+        <li><a href="https://github.com/dhbloo/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">Repositori asli di GitHub</a></li>
+        <li><a href="https://github.com/marseraf7/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">Fork cadangan Caro di GitHub</a></li>
+        <li><a href="rapfi/AUTHORS.txt">Para pembuat Rapfi</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Jaringan saraf Rapfi</h2>
+      <p>Jaringan NNUE "mix9svq" dan model klasik Rapfi diserahkan oleh para pembuatnya ke domain publik di bawah <b>CC0 1.0</b>. Jaringan hanya diunduh saat kamu bermain melawan BOAT (sekitar 10 MB untuk aturan bebas atau standar, 20 MB untuk Renju) dan disimpan di perangkatmu agar tidak diunduh lagi. Aturan Vietnam tidak memakai jaringan: Rapfi-CARO memakai model klasik ditambah tabel evaluasi untuk aturan Vietnam yang dilatih Caro dari permainan self-play Rapfi-CARO (disertakan bersama game, juga CC0 1.0).</p>
+      <p><a href="https://github.com/dhbloo/rapfi-networks" target="_blank" rel="noopener">github.com/dhbloo/rapfi-networks</a> · <a href="https://github.com/marseraf7/rapfi-networks" target="_blank" rel="noopener">github.com/marseraf7/rapfi-networks</a> (fork cadangan)</p>
+    </div>
+    <div class="card">
+      <h2>Engine milik Caro x Gomoku sendiri</h2>
+      <p>Bot lainnya, analisis permainan cepat, dan BOAT di browser yang tidak bisa menjalankan Rapfi memakai engine milik Caro x Gomoku sendiri – engine ini tidak berisi kode Rapfi.</p>
+    </div>
+    <div class="card">
+      <h2>VK Bridge</h2>
+      <p>Konektor VK Mini App <code>@vkontakte/vk-bridge</code> (folder <code>vendor/</code>, hanya dimuat saat game berjalan di dalam VK) – © V Kontakte, LLC, <a href="vendor/vk-bridge-LICENSE.txt">Lisensi MIT</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Discord Embedded App SDK</h2>
+      <p>Konektor Discord Activity <code>@discord/embedded-app-sdk</code> dan pustaka yang dibundel bersamanya (zod, uuid, eventemitter3, decimal.js-light, lodash.transform – MIT; big-integer – Unlicense; tslib – 0BSD; folder <code>vendor/</code>, hanya dimuat saat game berjalan di dalam Discord) – © Discord Inc., <a href="vendor/discord-sdk-LICENSE.txt">Lisensi MIT dan lisensi tiap pustaka</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Font</h2>
+      <p>Noto Sans – SIL Open Font License 1.1. <a href="fonts/OFL-LICENSE.txt">Teks lengkap OFL</a></p>
+    </div>
+  </section>
+
+  <section id="tr" lang="tr" data-label="Türkçe" data-title="Caro x Gomoku – Açık kaynak lisansları" data-back="Oyuna dön" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Açık kaynak lisansları</h1>
+      <p class="meta">Caro x Gomoku'daki (web ve Android / iOS uygulamaları) üçüncü taraf bileşenler ve lisansları.</p>
+    </header>
+    <div class="card">
+      <h2>Rapfi – BOAT'ın beyni</h2>
+      <p>Son boss <b>BOAT</b>, <b>Rapfi</b> ile oynar – Gomocup şampiyonu Gomoku / Renju motoru; WebAssembly'ye derlenmiş olarak cihazında çalışır: serbest, standart ve Renju kuralları için özgün Rapfi, Vietnam kuralı için ise <b>Rapfi-CARO</b> – Rapfi artı Caro'nun iki ucu kapalı kuralını ekleyen bir yama (o da GPL-3). Rapfi © Rapfi geliştiricileri (Haobin Duan ve diğerleri), <b>GNU Genel Kamu Lisansı sürüm 3 (GPL-3)</b> ile yayımlanmıştır. Oyunun Rapfi kısmı (<code>rapfi/</code> klasörü) da GPL-3 altındadır: o lisansın şartlarına göre kullanabilir, kopyalayabilir, değiştirebilir ve yeniden dağıtabilirsin. Hiçbir türlü garanti verilmez.</p>
+      <ul class="list">
+        <li><a href="rapfi/COPYING.txt">GPL-3'ün tam metni</a></li>
+        <li><a href="rapfi/build/rapfi-src-3c94c2a.tar.gz">Kullanılan sürümün Rapfi kaynak kodu (commit 3c94c2a)</a></li>
+        <li><a href="rapfi/build/build.sh">WebAssembly sürümü nasıl yeniden derlenir</a></li>
+        <li><a href="rapfi/build/rapfi-caro.patch">Rapfi-CARO yaması (Vietnam kuralını ekler)</a></li>
+        <li><a href="rapfi/build/rapfi-mt.patch">Çok iş parçacıklı sürümün yaması (masaüstü Chrome / Edge)</a></li>
+        <li><a href="rapfi/build/expose-fs.js">Derleme sırasında eklenen kısım (Rapfi başlamadan önce çalışır)</a></li>
+        <li><a href="https://github.com/dhbloo/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">GitHub'da ana depo</a></li>
+        <li><a href="https://github.com/marseraf7/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">Caro'nun GitHub'daki yedek çatalı</a></li>
+        <li><a href="rapfi/AUTHORS.txt">Rapfi yazarları</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Rapfi sinir ağları</h2>
+      <p>Rapfi'nin “mix9svq” NNUE ağları ve klasik modeli, yazarları tarafından <b>CC0 1.0</b> ile kamu malı olarak bırakılmıştır. Bir ağ yalnızca BOAT ile oynadığında indirilir (serbest veya standart için yaklaşık 10 MB, Renju için 20 MB) ve yeniden indirilmesin diye cihazında saklanır. Vietnam kuralı ağ kullanmaz: Rapfi-CARO, klasik modeli ve Caro'nun Rapfi-CARO kendi kendine oynadığı oyunlardan eğittiği Vietnam kuralı değerlendirme tablosunu kullanır (oyunla birlikte gelir, o da CC0 1.0).</p>
+      <p><a href="https://github.com/dhbloo/rapfi-networks" target="_blank" rel="noopener">github.com/dhbloo/rapfi-networks</a> · <a href="https://github.com/marseraf7/rapfi-networks" target="_blank" rel="noopener">github.com/marseraf7/rapfi-networks</a> (yedek çatal)</p>
+    </div>
+    <div class="card">
+      <h2>Caro x Gomoku'nun kendi motoru</h2>
+      <p>Diğer botlar, hızlı oyun analizi ve Rapfi'yi çalıştıramayan tarayıcılardaki BOAT, Caro x Gomoku'nun kendi motorunu kullanır – içinde Rapfi kodu yoktur.</p>
+    </div>
+    <div class="card">
+      <h2>VK Bridge</h2>
+      <p>VK Mini App bağlayıcısı <code>@vkontakte/vk-bridge</code> (<code>vendor/</code> klasörü, yalnızca oyun VK içinde çalışırken yüklenir) – © V Kontakte, LLC, <a href="vendor/vk-bridge-LICENSE.txt">MIT Lisansı</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Discord Embedded App SDK</h2>
+      <p>Discord Activity bağlayıcısı <code>@discord/embedded-app-sdk</code> ve onunla birlikte paketlenen kitaplıklar (zod, uuid, eventemitter3, decimal.js-light, lodash.transform – MIT; big-integer – Unlicense; tslib – 0BSD; <code>vendor/</code> klasörü, yalnızca oyun Discord içinde çalışırken yüklenir) – © Discord Inc., <a href="vendor/discord-sdk-LICENSE.txt">MIT Lisansı ve her kitaplığın lisansı</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Yazı tipleri</h2>
+      <p>Noto Sans – SIL Open Font License 1.1. <a href="fonts/OFL-LICENSE.txt">OFL'nin tam metni</a></p>
+    </div>
+  </section>
+
+  <section id="it" lang="it" data-label="Italiano" data-title="Caro x Gomoku – Licenze open source" data-back="Torna al gioco" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Licenze open source</h1>
+      <p class="meta">Componenti di terze parti di Caro x Gomoku (web e app Android / iOS) e relative licenze.</p>
+    </header>
+    <div class="card">
+      <h2>Rapfi, il cervello di BOAT</h2>
+      <p>Il boss finale <b>BOAT</b> gioca con <b>Rapfi</b>, il motore di Gomoku / Renju campione di Gomocup, compilato in WebAssembly ed eseguito sul tuo dispositivo: il Rapfi originale per le regole libera, standard e Renju, e per la regola vietnamita <b>Rapfi-CARO</b>, cioè Rapfi più una patch di Caro che aggiunge la regola dei due estremi bloccati (anch’essa GPL-3). Rapfi © Rapfi developers (Haobin Duan e altri), rilasciato sotto la <b>GNU General Public License versione 3 (GPL-3)</b>. Anche la parte di Rapfi del gioco (la cartella <code>rapfi/</code>) è sotto GPL-3: puoi usarla, copiarla, modificarla e ridistribuirla secondo i termini di quella licenza. È fornita senza alcuna garanzia.</p>
+      <ul class="list">
+        <li><a href="rapfi/COPYING.txt">Testo completo della GPL-3</a></li>
+        <li><a href="rapfi/build/rapfi-src-3c94c2a.tar.gz">Codice sorgente di Rapfi della versione esatta in uso (commit 3c94c2a)</a></li>
+        <li><a href="rapfi/build/build.sh">Come ricompilare la build WebAssembly</a></li>
+        <li><a href="rapfi/build/rapfi-caro.patch">La patch Rapfi-CARO (aggiunge la regola vietnamita)</a></li>
+        <li><a href="rapfi/build/rapfi-mt.patch">La patch per la build multithread (Chrome / Edge su desktop)</a></li>
+        <li><a href="rapfi/build/expose-fs.js">Aggiunta in fase di compilazione (viene eseguita prima dell’avvio di Rapfi)</a></li>
+        <li><a href="https://github.com/dhbloo/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">Repository originale su GitHub</a></li>
+        <li><a href="https://github.com/marseraf7/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">Fork di backup di Caro su GitHub</a></li>
+        <li><a href="rapfi/AUTHORS.txt">Autori di Rapfi</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Reti neurali di Rapfi</h2>
+      <p>Le reti NNUE «mix9svq» di Rapfi e il modello classico sono stati dedicati al pubblico dominio dai loro autori con <b>CC0 1.0</b>. Una rete viene scaricata solo quando giochi contro BOAT (circa 10 MB per la regola libera o standard, 20 MB per Renju) e resta sul tuo dispositivo per non essere scaricata di nuovo. La regola vietnamita non usa nessuna rete: Rapfi-CARO usa il modello classico più una tabella di valutazione per la regola vietnamita che Caro ha addestrato con partite di Rapfi-CARO contro sé stesso (inclusa nel gioco, anch’essa CC0 1.0).</p>
+      <p><a href="https://github.com/dhbloo/rapfi-networks" target="_blank" rel="noopener">github.com/dhbloo/rapfi-networks</a> · <a href="https://github.com/marseraf7/rapfi-networks" target="_blank" rel="noopener">github.com/marseraf7/rapfi-networks</a> (fork di backup)</p>
+    </div>
+    <div class="card">
+      <h2>Il motore proprio di Caro x Gomoku</h2>
+      <p>Gli altri avversari del computer, l’analisi rapida delle partite e BOAT sui browser che non riescono a eseguire Rapfi usano il motore proprio di Caro x Gomoku, che non contiene codice di Rapfi.</p>
+    </div>
+    <div class="card">
+      <h2>VK Bridge</h2>
+      <p>Il connettore per le Mini App di VK <code>@vkontakte/vk-bridge</code> (la cartella <code>vendor/</code>, caricata solo quando il gioco gira dentro VK) – © V Kontakte, LLC, <a href="vendor/vk-bridge-LICENSE.txt">licenza MIT</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Discord Embedded App SDK</h2>
+      <p>Il connettore per le Attività di Discord <code>@discord/embedded-app-sdk</code> e le librerie incluse (zod, uuid, eventemitter3, decimal.js-light, lodash.transform – MIT; big-integer – Unlicense; tslib – 0BSD; la cartella <code>vendor/</code>, caricata solo quando il gioco gira dentro Discord) – © Discord Inc., <a href="vendor/discord-sdk-LICENSE.txt">licenza MIT e la licenza di ciascuna libreria</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Font</h2>
+      <p>Noto Sans – SIL Open Font License 1.1. <a href="fonts/OFL-LICENSE.txt">Testo completo della OFL</a></p>
+    </div>
+  </section>
+
+  <section id="hi" lang="hi" data-label="हिन्दी" data-title="Caro x Gomoku – ओपन-सोर्स लाइसेंस" data-back="गेम पर लौटें" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>ओपन-सोर्स लाइसेंस</h1>
+      <p class="meta">Caro x Gomoku (वेब और Android / iOS ऐप) में इस्तेमाल हुए तीसरे पक्ष के कंपोनेंट और उनके लाइसेंस।</p>
+    </header>
+    <div class="card">
+      <h2>Rapfi – BOAT का दिमाग़</h2>
+      <p>आख़िरी बॉस <b>BOAT</b> <b>Rapfi</b> से खेलता है – Gomocup में चैंपियन रहा Gomoku / Renju इंजन – जो WebAssembly में कंपाइल होकर आपके डिवाइस पर चलता है: फ़्रीस्टाइल, स्टैंडर्ड और Renju नियमों के लिए मूल Rapfi, और वियतनामी नियम के लिए <b>Rapfi-CARO</b> – यानी Rapfi के साथ Caro का एक पैच, जो दोनों सिरे बंद होने का नियम जोड़ता है (यह भी GPL-3)। Rapfi © Rapfi developers (Haobin Duan व अन्य), <b>GNU General Public License संस्करण 3 (GPL-3)</b> के तहत जारी। गेम का Rapfi वाला हिस्सा (<code>rapfi/</code> फ़ोल्डर) भी GPL-3 के अधीन है: आप उस लाइसेंस की शर्तों के अनुसार उसे इस्तेमाल, कॉपी, संशोधित और फिर से वितरित कर सकते हैं। यह किसी भी तरह की वारंटी के बिना दिया जाता है।</p>
+      <ul class="list">
+        <li><a href="rapfi/COPYING.txt">GPL-3 का पूरा पाठ</a></li>
+        <li><a href="rapfi/build/rapfi-src-3c94c2a.tar.gz">इस्तेमाल हो रहे ठीक उसी संस्करण का Rapfi सोर्स कोड (commit 3c94c2a)</a></li>
+        <li><a href="rapfi/build/build.sh">WebAssembly बिल्ड को दोबारा कैसे बनाएँ</a></li>
+        <li><a href="rapfi/build/rapfi-caro.patch">Rapfi-CARO पैच (वियतनामी नियम जोड़ता है)</a></li>
+        <li><a href="rapfi/build/rapfi-mt.patch">मल्टीथ्रेड बिल्ड का पैच (डेस्कटॉप Chrome / Edge)</a></li>
+        <li><a href="rapfi/build/expose-fs.js">बिल्ड के समय जोड़ा गया हिस्सा (Rapfi के शुरू होने से पहले चलता है)</a></li>
+        <li><a href="https://github.com/dhbloo/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">GitHub पर मूल रिपॉज़िटरी</a></li>
+        <li><a href="https://github.com/marseraf7/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">GitHub पर Caro का बैकअप फ़ोर्क</a></li>
+        <li><a href="rapfi/AUTHORS.txt">Rapfi के लेखक</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Rapfi के न्यूरल नेटवर्क</h2>
+      <p>Rapfi के "mix9svq" NNUE नेटवर्क और क्लासिकल मॉडल को उनके लेखकों ने <b>CC0 1.0</b> के तहत सार्वजनिक डोमेन को समर्पित किया है। नेटवर्क सिर्फ़ तब डाउनलोड होता है जब आप BOAT के साथ खेलते हैं (फ़्रीस्टाइल या स्टैंडर्ड के लिए लगभग 10 MB, Renju के लिए 20 MB) और आपके डिवाइस पर रखा जाता है, ताकि दोबारा डाउनलोड न हो। वियतनामी नियम कोई नेटवर्क इस्तेमाल नहीं करता: Rapfi-CARO क्लासिकल मॉडल के साथ वियतनामी नियम की एक मूल्यांकन तालिका इस्तेमाल करता है, जिसे Caro ने Rapfi-CARO के आपस में खेले गेम से प्रशिक्षित किया (गेम के साथ आती है, वह भी CC0 1.0)।</p>
+      <p><a href="https://github.com/dhbloo/rapfi-networks" target="_blank" rel="noopener">github.com/dhbloo/rapfi-networks</a> · <a href="https://github.com/marseraf7/rapfi-networks" target="_blank" rel="noopener">github.com/marseraf7/rapfi-networks</a> (बैकअप फ़ोर्क)</p>
+    </div>
+    <div class="card">
+      <h2>Caro x Gomoku का अपना इंजन</h2>
+      <p>बाकी बॉट, तेज़ गेम विश्लेषण, और उन ब्राउज़र में BOAT जो Rapfi नहीं चला सकते, Caro x Gomoku का अपना इंजन इस्तेमाल करते हैं – उसमें Rapfi का कोई कोड नहीं है।</p>
+    </div>
+    <div class="card">
+      <h2>VK Bridge</h2>
+      <p>VK मिनी ऐप का कनेक्टर <code>@vkontakte/vk-bridge</code> (<code>vendor/</code> फ़ोल्डर, सिर्फ़ तब लोड होता है जब गेम VK के भीतर चलता है) – © V Kontakte, LLC, <a href="vendor/vk-bridge-LICENSE.txt">MIT लाइसेंस</a>।</p>
+    </div>
+    <div class="card">
+      <h2>Discord Embedded App SDK</h2>
+      <p>Discord एक्टिविटी का कनेक्टर <code>@discord/embedded-app-sdk</code> और उसके साथ बंडल की गई लाइब्रेरियाँ (zod, uuid, eventemitter3, decimal.js-light, lodash.transform – MIT; big-integer – Unlicense; tslib – 0BSD; <code>vendor/</code> फ़ोल्डर, सिर्फ़ तब लोड होता है जब गेम Discord के भीतर चलता है) – © Discord Inc., <a href="vendor/discord-sdk-LICENSE.txt">MIT लाइसेंस और हर लाइब्रेरी का अपना लाइसेंस</a>।</p>
+    </div>
+    <div class="card">
+      <h2>फ़ॉन्ट</h2>
+      <p>Noto Sans – SIL Open Font License 1.1. <a href="fonts/OFL-LICENSE.txt">OFL का पूरा पाठ</a></p>
+    </div>
+  </section>
+
+  <section id="ar" lang="ar" data-label="العربية" data-title="Caro x Gomoku – تراخيص المصدر المفتوح" data-back="العودة إلى اللعبة" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>تراخيص المصدر المفتوح</h1>
+      <p class="meta">المكوّنات الخارجية في Caro x Gomoku (الويب وتطبيقات Android / iOS) وتراخيصها.</p>
+    </header>
+    <div class="card">
+      <h2>Rapfi – عقل BOAT</h2>
+      <p>الزعيم الأخير <b>BOAT</b> يلعب بمحرّك <b>Rapfi</b> – محرّك Gomoku / Renju بطل Gomocup – بعد تصريفه إلى WebAssembly وتشغيله على جهازك: Rapfi الأصلي لقواعد اللعب الحر والقياسي وRenju، ولقاعدة Caro الفيتنامية <b>Rapfi-CARO</b> – وهو Rapfi مع رقعة من Caro تضيف قاعدة إغلاق الطرفين (وهي أيضًا بترخيص GPL-3). Rapfi © Rapfi developers (Haobin Duan وآخرون)، ومنشور بموجب <b>رخصة جنو العمومية الإصدار 3 (GPL-3)</b>. وجزء Rapfi من اللعبة (المجلد <bdi><code>rapfi/</code></bdi>) تحت GPL-3 أيضًا: يحق لك استخدامه ونسخه وتعديله وإعادة توزيعه وفق شروط تلك الرخصة. ويُقدَّم بلا أي ضمان من أي نوع.</p>
+      <ul class="list">
+        <li><a href="rapfi/COPYING.txt">النص الكامل لرخصة GPL-3</a></li>
+        <li><a href="rapfi/build/rapfi-src-3c94c2a.tar.gz">الشيفرة المصدرية لـ Rapfi للإصدار المستخدم بالضبط (commit <bdi>3c94c2a</bdi>)</a></li>
+        <li><a href="rapfi/build/build.sh">كيفية إعادة بناء نسخة WebAssembly</a></li>
+        <li><a href="rapfi/build/rapfi-caro.patch">رقعة Rapfi-CARO (تضيف القاعدة الفيتنامية)</a></li>
+        <li><a href="rapfi/build/rapfi-mt.patch">رقعة النسخة متعددة الخيوط (Chrome / Edge على سطح المكتب)</a></li>
+        <li><a href="rapfi/build/expose-fs.js">إضافة وقت البناء (تعمل قبل تشغيل Rapfi)</a></li>
+        <li><a href="https://github.com/dhbloo/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">المستودع الأصلي على GitHub</a></li>
+        <li><a href="https://github.com/marseraf7/rapfi/tree/3c94c2a976f24a0dd1c5517623e9ab6fffe66bd7" target="_blank" rel="noopener">نسخة Caro الاحتياطية المتفرعة (fork) على GitHub</a></li>
+        <li><a href="rapfi/AUTHORS.txt">مؤلفو Rapfi</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>الشبكات العصبية لـ Rapfi</h2>
+      <p>شبكات NNUE من طراز «<bdi>mix9svq</bdi>» والنموذج التقليدي في Rapfi أهداها مؤلفوها إلى الملك العام بموجب <b><bdi>CC0 1.0</bdi></b>. لا تُنزَّل الشبكة إلا عندما تلعب ضد BOAT (نحو 10 ميغابايت للعب الحر أو القياسي، و20 ميغابايت لـ Renju) وتبقى على جهازك فلا تُنزَّل مرة أخرى. أما القاعدة الفيتنامية فلا تستخدم شبكة: يستخدم Rapfi-CARO النموذج التقليدي مع جدول تقييم للقاعدة الفيتنامية درّبه Caro على مباريات لعبها Rapfi-CARO ضد نفسه (يأتي مع اللعبة، وهو أيضًا بترخيص <bdi>CC0 1.0</bdi>).</p>
+      <p><bdi><a href="https://github.com/dhbloo/rapfi-networks" target="_blank" rel="noopener">github.com/dhbloo/rapfi-networks</a></bdi> · <bdi><a href="https://github.com/marseraf7/rapfi-networks" target="_blank" rel="noopener">github.com/marseraf7/rapfi-networks</a></bdi> (نسخة احتياطية متفرعة)</p>
+    </div>
+    <div class="card">
+      <h2>محرّك Caro x Gomoku الخاص</h2>
+      <p>اللاعبون الآليون الآخرون وتحليل المباريات السريع وBOAT في المتصفحات التي لا تستطيع تشغيل Rapfi تستخدم محرّك Caro x Gomoku الخاص – وهو لا يحتوي على أي شيفرة من Rapfi.</p>
+    </div>
+    <div class="card">
+      <h2>VK Bridge</h2>
+      <p>موصّل تطبيق VK المصغّر <bdi><code>@vkontakte/vk-bridge</code></bdi> (المجلد <bdi><code>vendor/</code></bdi>، ولا يُحمَّل إلا عندما تعمل اللعبة داخل VK) – © V Kontakte, LLC، <a href="vendor/vk-bridge-LICENSE.txt">رخصة MIT</a>.</p>
+    </div>
+    <div class="card">
+      <h2>Discord Embedded App SDK</h2>
+      <p>موصّل نشاط Discord <bdi><code>@discord/embedded-app-sdk</code></bdi> والمكتبات المضمّنة معه (zod وuuid وeventemitter3 وdecimal.js-light وlodash.transform – بترخيص MIT؛ وbig-integer – بترخيص Unlicense؛ وtslib – بترخيص 0BSD؛ والمجلد <bdi><code>vendor/</code></bdi>، ولا يُحمَّل إلا عندما تعمل اللعبة داخل Discord) – © Discord Inc.، <a href="vendor/discord-sdk-LICENSE.txt">رخصة MIT ورخصة كل مكتبة</a>.</p>
+    </div>
+    <div class="card">
+      <h2>الخطوط</h2>
+      <p>Noto Sans – رخصة الخطوط المفتوحة SIL الإصدار 1.1 (<bdi>SIL Open Font License 1.1</bdi>). <a href="fonts/OFL-LICENSE.txt">النص الكامل لرخصة OFL</a></p>
+    </div>
+  </section>
+
   <footer class="foot"><span id="foot-brand">Caro x Gomoku</span><a href="https://github.com/dhbloo/rapfi" target="_blank" rel="noopener">github.com/dhbloo/rapfi</a></footer>
 </main>
 <script src="langs.js"></script>

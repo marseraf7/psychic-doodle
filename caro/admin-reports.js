@@ -52,7 +52,7 @@
       + `<span>${t.ownerId ? esc(T('adm_rp_owner', { name: t.ownerName, u: t.ownerUsername })) : esc(T('adm_rp_no_owner'))}</span>`
       + (t.gone ? `<span>${esc(T('adm_rp_gone'))}</span>` : '') + (t.suspended ? `<span>${esc(T('adm_rp_susp'))}</span>` : '')
       + (r.resolved ? `<span>${esc(T('adm_rp_resolved', { act: T('adm_rp_act_' + r.resolved.action), by: r.resolved.by || '?' }))}</span>` : '') + '</p>';
-    const btn = (act, cls, off) => `<button type="button" class="${cls} sm" data-act="admRp" data-do="${act}" data-id="${esc(String(r.id))}"${off ? ' disabled' : ''}>${esc(T('adm_rp_' + act))}</button>`;
+    const btn = (act, cls, off) => `<button type="button" class="${esc(cls)} sm" data-act="admRp" data-do="${act}" data-id="${esc(String(r.id))}"${off ? ' disabled' : ''}>${esc(T('adm_rp_' + act))}</button>`;
     const acts = [];
     if (open) acts.push(btn('dismiss', 'ghost'));
     if (open) acts.push(btn('hide', 'ghost danger', r.kind === 'user' || t.gone)); // kind người chơi: không có nội dung để gỡ (dùng khoá)

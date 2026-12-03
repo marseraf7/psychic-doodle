@@ -43,7 +43,7 @@ EX = '''curl https://&lt;HOST&gt;/api/v1/player/an_nguyen
 curl https://&lt;HOST&gt;/api/v1/game/AbCdEf12.txt
 curl -H 'If-None-Match: W/"…"' 'https://&lt;HOST&gt;/api/v1/leaderboard?pool=blitz\''''
 HOST = {'vi': 'tên-miền', 'en': 'your-domain', 'ru': 'домен', 'zh': '域名'}
-DIR_LANGS = [('ja', 'ja'), ('ko', 'ko'), ('cs', 'cs'), ('zh-Hant', 'zh-Hant'), ('es', 'es'), ('pt', 'pt'), ('fr', 'fr'), ('de', 'de')]  # (mã, <html lang>) – thứ tự chỗ trống trên trang
+DIR_LANGS = [('ja', 'ja'), ('ko', 'ko'), ('cs', 'cs'), ('zh-Hant', 'zh-Hant'), ('es', 'es'), ('pt', 'pt'), ('fr', 'fr'), ('de', 'de'), ('id', 'id'), ('tr', 'tr'), ('it', 'it'), ('hi', 'hi'), ('ar', 'ar')]  # (mã, <html lang>) – thứ tự chỗ trống trên trang
 EXTRA = {}
 for code, _ in DIR_LANGS:
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'api-html', code + '.json')
