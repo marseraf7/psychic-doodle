@@ -1,0 +1,22 @@
+// Ukrainian (uk) – bản dịch của caro/i18n-tour-adv.js (docs/dich/uk.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('uk', {
+  tadv_settings: 'Розширені налаштування',
+  tadv_title: 'Розширені налаштування',
+  tadv_back_quick: 'Швидка форма',
+  tadv_tab_basic: 'Основне',
+  tadv_tab_format: 'Формат',
+  tadv_tab_games: 'Ігри',
+  tadv_tab_reg: 'Реєстрація й підтвердження',
+  tadv_tab_access: 'Видимість і доступ',
+  tadv_help_basic: 'Назва й опис показуються у списку турнірів і на сторінці турніру.',
+  tadv_help_format: 'Оберіть шаблон або поєднайте до 3 етапів. Кількість матчів і приблизний час оновлюються внизу.',
+  tadv_help_games: 'Стосується кожної гри турніру.',
+  tadv_help_reg: 'Час початку, ліміт гравців, підтвердження участі перед стартом і посів.',
+  tadv_help_access: 'Хто бачить турнір у списку і хто може приєднатися.',
+  draft_reset: 'Скинути',
+  tour_name_required: 'Дайте турніру назву.',
+  tour_bad_max: 'Ліміт гравців має бути від {lo} до {hi}.',
+  est_line: '≈ {m} матчів · {w} раундів · близько {t} (для {n} гравців)',
+  est_arena: 'Арена · {t} · до {n} гравців',
+  est_hm: '{h} год {m} хв',
+});

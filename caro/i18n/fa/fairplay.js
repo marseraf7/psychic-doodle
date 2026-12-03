@@ -1,0 +1,20 @@
+// Persian (fa) – bản dịch của caro/i18n-fairplay.js (docs/dich/fa.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fa', {
+  fp_title: 'بررسی بازی جوانمردانه',
+  fp_hint: 'بازی‌هایی برای بررسی. اعداد فقط برای مرجع‌اند: چیزی به‌طور خودکار مجازات نمی‌شود و مدیر تصمیم می‌گیرد.',
+  fp_open_n: 'در انتظار بررسی: {n} بازی',
+  fp_empty: 'بازی‌ای در این فهرست نیست.',
+  fp_st_open: 'برای بررسی',
+  fp_st_reviewed: 'بررسی‌شده',
+  fp_st_dismissed: 'ردشده',
+  fp_st_all: 'همه',
+  fp_why_blur: 'بارها از زبانه بیرون رفته',
+  fp_why_tour_top: 'صفحهٔ اول مسابقه',
+  fp_why_report: 'گزارش تقلب',
+  fp_blur: '{n} بار از زبانه بیرون رفت، {s} ثانیه',
+  fp_stats: 'تطابق با موتور {m}% · میانگین افت {l}% · دقت {a}% ({n} حرکت)',
+  fp_analyze: 'مقایسه با موتور',
+  fp_running: 'در حال تحلیل…',
+  fp_mark_reviewed: 'بررسی شد',
+  fp_mark_dismissed: 'رد کردن',
+});

@@ -1,0 +1,21 @@
+// Persian (fa) – bản dịch của caro/i18n-look.js (docs/dich/fa.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fa', {
+  board_style: 'صفحه',
+  board_color: 'رنگ صفحه',
+  board_paper: 'کاغذی (هماهنگ با پوسته)',
+  board_wood: 'چوبی',
+  board_green: 'سبز',
+  board_blue: 'آبی',
+  board_night: 'شب',
+  piece_style: 'مهره‌ها',
+  pieces_classic: 'X/O باریک',
+  pieces_bold: 'X/O ضخیم',
+  pieces_stones: 'سنگ‌های سیاه / سفید',
+  sound_style: 'سبک صدا',
+  sound_classic: 'پیش‌فرض',
+  sound_wood: 'تقِ چوب',
+  sound_soft: 'نرم',
+  set_g_game: 'بازی',
+  set_g_display: 'نمایش',
+  set_g_sound: 'صدا و کنترل‌ها',
+});

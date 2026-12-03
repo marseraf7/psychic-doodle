@@ -1,0 +1,22 @@
+// Persian (fa) – bản dịch của caro/i18n-tour-adv.js (docs/dich/fa.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fa', {
+  tadv_settings: 'تنظیمات پیشرفته',
+  tadv_title: 'تنظیمات پیشرفته',
+  tadv_back_quick: 'فرم سریع',
+  tadv_tab_basic: 'اطلاعات پایه',
+  tadv_tab_format: 'قالب',
+  tadv_tab_games: 'بازی‌ها',
+  tadv_tab_reg: 'ثبت‌نام و حضور',
+  tadv_tab_access: 'نمایش و دسترسی',
+  tadv_help_basic: 'نام و توضیحات در فهرست مسابقه‌ها و صفحهٔ مسابقه نمایش داده می‌شود.',
+  tadv_help_format: 'یک الگو انتخاب کنید یا تا ۳ مرحله را ترکیب کنید. تعداد دیدارها و زمان تخمینی پایین صفحه زنده به‌روز می‌شود.',
+  tadv_help_games: 'برای همهٔ بازی‌های مسابقه اعمال می‌شود.',
+  tadv_help_reg: 'زمان شروع، سقف بازیکنان، حضور پیش از شروع و سرگروه‌بندی.',
+  tadv_help_access: 'چه کسانی مسابقه را در فهرست می‌بینند و چه کسانی می‌توانند بپیوندند.',
+  draft_reset: 'بازنشانی',
+  tour_name_required: 'لطفاً برای مسابقه نامی بگذارید.',
+  tour_bad_max: 'سقف بازیکنان باید بین {lo} و {hi} باشد.',
+  est_line: '≈ {m} دیدار · {w} دور · حدود {t} (با {n} بازیکن)',
+  est_arena: 'آرنا · {t} · تا {n} بازیکن',
+  est_hm: '{h} ساعت و {m} دقیقه',
+});
