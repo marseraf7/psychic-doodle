@@ -23,6 +23,7 @@ window.I18N.extend('es', {
   ot_ai_left: 'Quedan {n} solicitudes hoy',
   'ot_ai_left|one': 'Queda {n} solicitud hoy',
   ot_ai_note: 'La IA puede cometer errores: revisa antes de crear',
+  ot_ai_privacy: 'Lo que escribes se envía al proveedor de IA indicado arriba. No introduzcas datos personales tuyos ni de otras personas.',
   srv_ot_ai_off: 'El asistente de IA no está activado en este servidor',
   srv_ot_ai_busy: 'El asistente de IA aún está respondiendo: espera un momento',
   srv_ot_ai_limit: 'No quedan solicitudes de IA hoy: inténtalo mañana',

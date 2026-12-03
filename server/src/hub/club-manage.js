@@ -82,6 +82,7 @@ class ClubManage {
     if (CHAT_MODES.includes(o.chat)) c.chat = o.chat;
     if (FORUM_MODES.includes(o.forum)) c.forum = o.forum;
     this.saveClub(c);
+    this.moneyFlag('club', c.id, c.owner, c.name, c.intro, c.desc);
     this.pushClub(c);
   }
 

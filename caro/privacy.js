@@ -58,6 +58,9 @@
     secs.forEach((s) => { s.hidden = s !== sec; });
     links.forEach((a) => a.setAttribute('aria-current', a.hash === '#' + sec.id ? 'true' : 'false'));
     document.documentElement.lang = sec.lang;
+    // Ngôn ngữ viết từ phải sang trái (ar…: langs.js có rtl): lật chiều cả trang, chữ Latin / mã giữ chiều LTR bằng <bdi>
+    const LG2 = window.CaroLangs;
+    document.documentElement.dir = LG2 && LG2.BY[sec.id] && LG2.BY[sec.id].rtl ? 'rtl' : 'ltr';
     document.title = sec.dataset.title;
     document.getElementById('back-label').textContent = sec.dataset.back;
     document.getElementById('brand-label').textContent = sec.dataset.brand;

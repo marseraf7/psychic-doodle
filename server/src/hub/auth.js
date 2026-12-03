@@ -6,7 +6,7 @@ const Langs = require('../langs.js');
 const { hashPassword, checkPassword, dummyCheckPassword } = require('../store.js');
 const { sessionId } = require('../store-sessions.js');
 const { codeHash, codeMatches } = require('../code-hash.js');
-const { E, note } = require('../msg.js');
+const { E, note, fmt } = require('../msg.js');
 const { validZone } = require('../local-time.js');
 const { weakPassword, isOffensiveName } = require('../moderation.js');
 const { cleanPublicName, USERNAME_RE, EMAIL_RE, RESET_TTL_MS, VERIFY_TTL_MS, VERIFY_MAIL, RESET_MAIL, cleanName, userPid, uidOf, compareVersions } = require('./shared.js');
@@ -30,7 +30,14 @@ class Auth {
     }
     const oldPid = conn.pid; // C1: kết nối đã có danh tính mà gửi lại hello = đổi danh tính (chốt ở cuối hàm)
     conn.token = null;
-    const user = this.store.userByToken(token);
+    let user = this.store.userByToken(token);
+    if (user && user.suspended) {
+      // Phiên cũ của tài khoản bị khoá (khi khoá đã xoá hết phiên – đây là lưới an toàn): bỏ phiên, báo lỗi, vào như khách
+      this.store.dropSession(token);
+      const args = { reason: user.suspended.reason };
+      conn.send({ t: 'error', code: 'account_suspended', args, msg: fmt('account_suspended', args), ctx: 'hello' });
+      user = null;
+    }
     if (user) {
       conn.token = token;
       this.store.touchSession(token, { ip: conn.ip, ua: conn.ua, platform: conn.platform }); // lần hoạt động cuối của thiết bị
@@ -279,6 +286,7 @@ class Auth {
     const u = this.findByLogin(login);
     if (u && weakPassword(password, u.username)) throw E('weak_password');
     if (!u || !this.store.checkReset(u.id, String(code || '').trim())) { this.fail(rules); throw E('reset_bad_code'); }
+    if (u.suspended) throw E('account_suspended', { reason: u.suspended.reason }); // chưa đổi mật khẩu / đăng nhập (loginConn cũng chặn)
     const pass = await hashPassword(password);
     if (this.store.users.get(u.id) !== u) throw E('reset_bad_code'); // tài khoản bị xoá trong lúc băm
     u.pass = pass;

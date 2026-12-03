@@ -167,6 +167,7 @@ class TourManage {
     }
     this.tourLog(t, uid, 'edited');
     this.saveTour(t);
+    this.moneyFlag('tour', t.id, t.creator, t.name, t.desc);
     this.pushTour(t);
     conn.send({ t: 'tourEdited', id: t.id });
   }

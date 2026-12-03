@@ -20,7 +20,7 @@ const HREFLANG = Object.fromEntries(Langs.LIST.map((x) => [x.code, x.hreflang]))
 const HTML_LANG = Object.fromEntries(Langs.LIST.map((x) => [x.code, x.html]));
 const LANGS = Langs.CODES;
 const SHOWN = Langs.SHOWN; // hreflang / sitemap / inLanguage: không đưa ngôn ngữ 'hidden' (đang dịch dở) cho máy tìm kiếm
-const STATIC_PAGES = ['/privacy.html', '/terms.html', '/connector.html', '/api.html'];
+const STATIC_PAGES = ['/privacy.html', '/terms.html', '/contact.html', '/connector.html', '/api.html'];
 // Tham số link chia sẻ (hub/og.js): có mà không xem được (mã sai, riêng tư) → chỉ canonical về trang chủ, không thêm og / JSON-LD
 const LINK_PARAMS = ['replay', 'room', 't', 'o', 'club', 'u', 'cls', 'bc'];
 const MAX_URLS = 2000;

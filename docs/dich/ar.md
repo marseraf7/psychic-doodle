@@ -78,7 +78,7 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 - [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/ar/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
 - [x] Đủ hết thì `i18n_files: 'all'` (85 file, 4545 khoá).
 - [x] Chữ phía máy chủ `server/src/i18n/ar.js` (mẫu `server/src/i18n/ja.js`).
-- [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
+- [x] Trang tĩnh privacy / connector / licenses / api: đã dịch (03/12/2026, dịch AI, chưa người bản xứ soát; neo `claude-<mã>` / `delete-<mã>`).
 - [ ] Kiểm RTL: `E2E_LANG=ar node caro/tests/e2e/rtl-layout.e2e.js` (Claude).
 - [ ] Phông theo chữ viết nếu chữ Arab thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
 - [x] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js test/i18n-quality.test.js test/i18n-vars.test.js test/web-bundle.test.js` xanh phần `ar`.

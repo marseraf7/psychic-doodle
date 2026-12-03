@@ -8,6 +8,7 @@
  *   tour-adv.js    – trang Cài đặt nâng cao khi tạo giải (các nhóm cài đặt theo tab)
  *   club.js        – câu lạc bộ: danh sách, trang CLB, tạo CLB, quản lý
  *   tour-admin.js  – trang Duyệt của quản trị viên (hàng chờ duyệt, số liệu máy chủ)
+ *   admin-reports.js – mục "Báo cáo nội dung" trên trang Duyệt (xử lý báo cáo: bỏ qua / gỡ / khoá tài khoản, nhật ký)
  *   tour-players.js – danh sách người chơi, bảng xếp hạng / ván gần đây của Arena
  * Link mở thẳng: ?t=<mã giải>, ?club=<mã CLB>.
  */
@@ -131,7 +132,7 @@
     else if (V.page === 'tour') { D.tour = D.tour && D.tour.id === V.id ? D.tour : null; O.send({ t: 'tourGet', id: V.id }); }
     else if (V.page === 'clubs' || V.page === 'tourNew' || V.page === 'tourAdv') O.send({ t: 'clubList' });
     else if (V.page === 'club' || V.page === 'clubAdmin') { D.club = D.club && D.club.id === V.id ? D.club : null; O.send({ t: 'clubGet', id: V.id }); }
-    else if (V.page === 'admin') { O.send({ t: 'adminQueue' }); O.send({ t: 'adminStats' }); }
+    else if (V.page === 'admin') { O.send({ t: 'adminQueue' }); O.send({ t: 'adminStats' }); if (K.adminReportsLoad) K.adminReportsLoad(); }
     // Trang của module khác (giải offline – otour.js): tải lại khi kết nối lại (người xem được theo dõi lại trên máy chủ)
     else if (K.reload && K.reload[V.page]) K.reload[V.page]();
   }
@@ -255,6 +256,8 @@
     }
     if (mine && (t.status === 'scheduled' || t.status === 'running')) b.push(`<button type="button" class="ghost" data-act="leave">${esc(T('tour_withdraw'))}</button>`);
     if (t.status !== 'pending' && t.status !== 'rejected') b.push(`<button type="button" class="primary" data-act="share">${icon('link')}${esc(T('share'))}</button>`);
+    // Báo cáo giải (report.js): giải công khai, không phải người tổ chức (canManage) và không phải giải hệ thống
+    if (window.CaroReport && !t.canManage && !t.weekly && ['public', 'link'].includes(t.access) && !['draft', 'pending', 'rejected', 'removed'].includes(t.status)) b.push(window.CaroReport.btn({ kind: 'tour', ref: t.id, label: t.name }));
     if (can(t, 'run') && t.status === 'scheduled') b.push(`<button type="button" class="ghost" data-act="start">${icon('play')}${esc(T('tour_start_now'))}</button>`);
     if (can(t, 'run') && ['draft', 'pending', 'scheduled', 'running'].includes(t.status)) b.push(`<button type="button" class="ghost danger" data-act="cancel">${esc(T('tour_cancel'))}</button>`);
     if (!me() && (t.status === 'scheduled' || t.status === 'running')) b.push(`<span class="hint">${esc(T('tour_login_hint'))}</span>`);
@@ -358,7 +361,7 @@
     V.stack = [{ page: 'tours', id: null }];
     open('tour', m.id, false);
   });
-  O.on('adminQueue', (m) => { D.queue = m; D.adminCount = m.clubs.length + m.tours.length; updateBadge(); if (isOpen() && V.page === 'admin') render(); });
+  O.on('adminQueue', (m) => { D.queue = m; D.adminCount = m.clubs.length + m.tours.length + (K.reportsOpen ? K.reportsOpen() : 0); updateBadge(); if (isOpen() && V.page === 'admin') render(); });
   O.on('adminStats', (m) => { D.stats = m.stats; if (isOpen() && V.page === 'admin') render(); });
   O.on('adminCount', (m) => { D.adminCount = m.n; updateBadge(); if (isOpen()) render(); });
   O.on('welcome', () => { if (isOpen()) { load(); render(); } updateBadge(); checkLink(); });
@@ -416,7 +419,7 @@
   K.pages.tour = pageTour;
   Object.assign(K, {
     O, T, esc, $, S, D, V, secs, me, can, when, cd, logo, tourItem, setTitle, needLogin, isOpen, icon, fmtIcon, metaHtml,
-    open, top, back, render, share, shareLink,
+    open, top, back, render, share, shareLink, updateBadge,
   });
 
   window.CaroTour = {

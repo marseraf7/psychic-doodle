@@ -60,6 +60,8 @@
     if (can('tours') && c.status === 'approved') b.push(`<button type="button" class="ghost" data-act="tourNewClub">${icon('trophy')}${esc(T('club_new_tour'))}</button>`);
     if (c.officer) b.push(`<button type="button" class="ghost" data-act="clubAdmin">${icon('gear')}${esc(T('club_manage'))}${c.requests.length ? ` <i class="count">${c.requests.length}</i>` : ''}</button>`);
     b.push(`<button type="button" class="primary" data-act="clubShare">${icon('link')}${esc(T('share'))}</button>`);
+    // Báo cáo CLB (report.js): CLB đã duyệt, không phải chủ CLB
+    if (c.status === 'approved' && !c.isOwner && window.CaroReport) b.push(window.CaroReport.btn({ kind: 'club', ref: c.id, label: c.name }));
     if (!me()) b.push(`<span class="hint">${esc(T('tour_login_hint'))}</span>`);
     html += `<div class="row tactions">${b.join('')}</div>`;
     // Tin gửi toàn CLB (thành viên): mới nhất trước; tự tắt / bật nhận tin

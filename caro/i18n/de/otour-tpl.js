@@ -22,6 +22,7 @@ window.I18N.extend('de', {
   ot_ai_apply: 'Diesen Aufbau verwenden',
   ot_ai_left: 'Heute noch {n} Anfragen übrig',
   ot_ai_note: 'KI kann Fehler machen – prüfe vor dem Erstellen',
+  ot_ai_privacy: 'Was du eingibst, wird an den oben genannten KI-Anbieter gesendet. Gib keine persönlichen Daten von dir oder anderen ein.',
   srv_ot_ai_off: 'Der KI-Assistent ist auf diesem Server nicht aktiviert',
   srv_ot_ai_busy: 'Der KI-Assistent antwortet noch – warte einen Moment',
   srv_ot_ai_limit: 'Heute sind keine KI-Anfragen mehr übrig – versuche es morgen erneut',

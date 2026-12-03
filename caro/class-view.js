@@ -51,6 +51,8 @@
     if (p.hidden) { p.innerHTML = ''; return; }
     const ch = chap(), n = node();
     const ply0 = ch.setup.length;
+    // Báo cáo bài (report.js): bài công khai / không liệt kê của người khác
+    const report = !owner() && window.CaroReport && ['public', 'unlisted'].includes(s.vis) ? window.CaroReport.btn({ kind: 'study', ref: s.id, label: s.title }) : '';
     const chapters = s.chapters.map((c, i) => `<option value="${i}"${i === st.ci ? ' selected' : ''}>${esc(c.name || String(i + 1))}</option>`).join('');
     const comment = n && n.c ? `<div class="rich cls-c">${window.CaroRich.render(n.c)}</div>` : '';
     const ownerTools = owner() ? `<div class="cls-tools">
@@ -75,7 +77,7 @@
         <button type="button" class="ghost sm" data-a="next" aria-label="▶">▶</button><button type="button" class="ghost sm" data-a="last" aria-label="⏭">⏭</button></div>
       ${s.desc && !st.path.length ? `<div class="rich cls-desc">${window.CaroRich.render(s.desc)}</div>` : ''}
       <div class="cls-tree" aria-label="${esc(T('cls_moves'))}">${treeHtml(ch.root, [], ply0) || `<span class="hint">${esc(T('cls_empty'))}</span>`}</div>
-      ${comment}${ownerTools}`;
+      ${comment}${ownerTools}${report ? `<div class="row cls-report">${report}</div>` : ''}`;
   }
   /** Dựng bàn cờ theo nút đang chọn + dấu / mũi tên của nút đó. */
   function show() {

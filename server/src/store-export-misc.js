@@ -67,11 +67,21 @@ class ExportMisc {
     };
   }
 
-  /** Báo cáo do CHÍNH người này gửi. Đối tượng bị báo cáo chỉ có tên hiển thị; ảnh chụp cuộc trò chuyện đính kèm không xuất (có tin của người kia). */
+  /**
+   * Báo cáo do CHÍNH người này gửi (người hoặc nội dung – store-moderation.js). Đối tượng bị báo cáo chỉ có tên hiển thị của chủ nội dung;
+   * mã nội dung (contentId) chỉ có với CLB / giải / ảnh / bài nghiên cứu (mã công khai), KHÔNG có với ảnh đại diện / giới thiệu (mã người khác).
+   * Ảnh chụp cuộc trò chuyện đính kèm và bằng chứng nội dung không xuất (có dữ liệu của người kia).
+   */
   expReports(uid) {
-    return this.db.prepare('SELECT target, reason, context, created FROM reports WHERE reporter = ? ORDER BY id').all(uid).map((r) => {
+    return this.db.prepare('SELECT target, reason, context, created, kind, ref, note, status, resolved_at FROM reports WHERE reporter = ? ORDER BY id').all(uid).map((r) => {
       const t = this.users.get(r.target);
-      return { reportedAt: iso(r.created), reason: r.reason, about: t ? { displayName: t.name } : null, conversationSnapshotAttached: !!r.context };
+      const kind = r.kind || 'user';
+      return {
+        reportedAt: iso(r.created), kind, reason: r.reason, note: r.note || '', about: t ? { displayName: t.name } : null,
+        ...(r.ref && !['user', 'avatar', 'bio'].includes(kind) ? { contentId: r.ref } : {}),
+        conversationSnapshotAttached: !!r.context,
+        status: r.status || 'open', resolvedAt: r.resolved_at ? iso(r.resolved_at) : null,
+      };
     });
   }
 

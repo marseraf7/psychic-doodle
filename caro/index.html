@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="style-otour-new.css">
   <link rel="stylesheet" href="style-study.css">
   <link rel="stylesheet" href="style-extras.css">
+  <link rel="stylesheet" href="style-report.css">
   <link rel="stylesheet" href="shell.css">
   <link rel="stylesheet" href="setup.css">
   <link rel="stylesheet" href="game.css">
@@ -1021,20 +1022,21 @@
     </div>
   </dialog>
 
+  <!-- Báo cáo người / nội dung (report.js): danh sách lý do dựng theo loại đối tượng -->
   <dialog id="report">
     <form class="dlg" id="report-form">
       <div class="dlg-head">
         <h2 id="report-title" tabindex="-1" autofocus></h2>
         <button type="button" class="x-close" data-close data-i18n-aria="close">✕</button>
       </div>
-      <div class="seg col">
-        <label><input type="radio" name="reason" value="spam" checked> <span data-i18n="reason_spam"></span></label>
-        <label><input type="radio" name="reason" value="abuse"> <span data-i18n="reason_abuse"></span></label>
-        <label><input type="radio" name="reason" value="cheat"> <span data-i18n="reason_cheat"></span></label>
-        <label><input type="radio" name="reason" value="other"> <span data-i18n="reason_other"></span></label>
-      </div>
-      <p class="hint" data-i18n="report_hint"></p>
-      <button class="primary wide" data-i18n="send_report"></button>
+      <div class="seg col" id="report-reasons"></div>
+      <p class="note bad" id="report-urgent" data-i18n="report_urgent" hidden></p>
+      <label class="field"><span data-i18n="report_note"></span>
+        <textarea name="note" rows="3" maxlength="300" data-i18n-ph="report_note_ph"></textarea>
+        <small class="hint rp-count" id="report-count" aria-hidden="true"></small></label>
+      <p class="hint" id="report-hint"></p>
+      <p class="err" id="report-err"></p>
+      <button class="primary wide" id="report-send" data-i18n="send_report"></button>
     </form>
   </dialog>
 
@@ -1110,6 +1112,7 @@
     <div class="dlg">
       <p id="confirm-q"></p>
       <input id="confirm-in" type="text" autocomplete="off" hidden>
+      <a id="confirm-link" class="link" target="_blank" rel="noopener" hidden></a>
       <div class="row">
         <button type="button" class="ghost" id="confirm-no"></button>
         <button type="button" class="primary" id="confirm-ok"></button>
@@ -1290,6 +1293,8 @@
   <script src="progress-merge.js"></script>
   <script src="progress-sync.js"></script>
   <script src="avatar.js"></script>
+  <script src="report.js"></script>
+  <script src="moderated.js"></script>
   <script src="social.js"></script>
   <script src="local-games.js"></script>
   <script src="history.js"></script>
@@ -1381,6 +1386,7 @@
   <script src="tour-fun.js"></script>
   <script src="tour-tpl.js"></script>
   <script src="tour-admin.js"></script>
+  <script src="admin-reports.js"></script>
   <script src="an-pool.js"></script>
   <script src="study-trainer.js"></script>
   <script src="puzzles.js"></script>

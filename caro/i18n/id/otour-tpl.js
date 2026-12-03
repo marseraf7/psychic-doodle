@@ -22,6 +22,7 @@ window.I18N.extend('id', {
   ot_ai_apply: 'Pakai susunan ini',
   ot_ai_left: 'Sisa {n} permintaan hari ini',
   ot_ai_note: 'AI bisa salah – periksa dulu sebelum membuat',
+  ot_ai_privacy: 'Yang kamu ketik dikirim ke penyedia AI yang tertera di atas. Jangan masukkan data pribadi, baik milikmu maupun orang lain.',
   srv_ot_ai_off: 'Asisten AI tidak diaktifkan di server ini',
   srv_ot_ai_busy: 'Asisten AI masih menjawab – tunggu sebentar',
   srv_ot_ai_limit: 'Permintaan AI hari ini sudah habis – coba lagi besok',

@@ -1,0 +1,36 @@
+{
+  "label": "Türkçe",
+  "host": "alan-adin",
+  "title": "Caro x Gomoku – Herkese açık API",
+  "back": "Oyuna dön",
+  "h1": "Herkese açık API (v1)",
+  "meta": "Web siteleri, Discord / Telegram botları ve istatistik araçları için salt okunur JSON verileri.",
+  "chips": ["Salt okunur", "Anahtar gerekmez", "Açık CORS", "OpenAPI 3.1"],
+  "rules_h": "Genel kurallar",
+  "rules": [
+    "Temel adres: <code>/api/v1</code> (bu sayfayla aynı alan adı).",
+    "Her IP dakikada en fazla <strong>120 istek</strong> yapabilir; aşarsan <code>Retry-After</code> (saniye) ile birlikte <code>429</code> alırsın.",
+    "Her yanıt bir <code>ETag</code> taşır: onu <code>If-None-Match</code> içinde geri gönder, <code>304</code> alırsın (yeniden indirme olmaz).",
+    "Hatalar her zaman şu biçimdedir: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Özel veri yok: e-posta, arkadaşlar, engellenen oyuncular, cihazlar. Son oyunlar yalnızca oyuncunun oyun geçmişi Herkese açık olduğunda döner; özel, kulüp veya taslak turnuvalar kullanılamaz."
+  ],
+  "nota_h": "Kare gösterimi",
+  "nota": "Tahta sınırsızdır. Kareler, merkezin çevresindeki 15×15'lik bir çerçeveye göre adlandırılır: sütunlar soldan sağa a…o, satırlar aşağıdan yukarı 1…15, merkez <code>h8</code>'dir; çerçevenin dışında sayım devam eder (sütunlar p, q…, satırlar 16…, satırlar 0, -1…). JSON'da bir hamle <code>[x, y]</code> şeklindedir: x sağa doğru, y aşağı doğru artar, <code>[0, 0]</code> = h8.",
+  "ep_h": "Uç noktalar",
+  "col": ["Yol", "Döndürdüğü"],
+  "ex_h": "Örnekler",
+  "spec": "Tam açıklama (OpenAPI 3.1):",
+  "eps": [
+    "Herkese açık profil: süre türüne göre puan, galibiyet / mağlubiyet / beraberlik, turnuva sonuçları",
+    "Puan geçmişi: havuz başına <code>[zaman ms, puan]</code>",
+    "Son oyunlar (<code>?max=1…50</code>); herkese açık olmayan oyun geçmişi → <code>\"hidden\": true</code>",
+    "Paylaşım kimliğine göre tek bir oyun (tekrar bağlantısı gibi)",
+    "Caro gösteriminde PGN benzeri metin olarak oyun",
+    "Herkese açık turnuva bilgisi",
+    "Turnuva puan durumu",
+    "İlk 50 oyuncu (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Turnuva yayını: süren oyunlar, puan durumu, son sonuçlar (<code>key</code> = turnuva kimliği; yüz yüze turnuva: <code>o.</code> + kimlik)",
+    "Günün bulmacası (Vietnam saatiyle 0:00'da değişir; <code>?date=YYYY-MM-DD</code>)",
+    "OpenAPI 3.1 belgesi"
+  ]
+}

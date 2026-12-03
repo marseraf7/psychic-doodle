@@ -72,7 +72,7 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 - [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/hi/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
 - [x] Đủ hết thì `i18n_files: 'all'` (85 file + core, 4.545 khoá).
 - [x] Chữ phía máy chủ `server/src/i18n/hi.js` (mẫu `server/src/i18n/ja.js`).
-- [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
+- [x] Trang tĩnh privacy / connector / licenses / api: đã dịch (03/12/2026, dịch AI, chưa người bản xứ soát; neo `claude-<mã>` / `delete-<mã>`).
 - [ ] Phông theo chữ viết nếu chữ Deva thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
 - [x] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh (phần `hi`).
 - [x] Ảnh chụp 390px: Trang chủ, hộp Cài đặt ván, Cài đặt (không tràn ngang, không lỗi JS).

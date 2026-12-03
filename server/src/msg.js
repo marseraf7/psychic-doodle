@@ -124,6 +124,13 @@ const VI = {
   admin_cannot_delete: 'Tài khoản quản trị không tự xoá được. Hãy gỡ tên khỏi ADMIN_USERNAMES và khởi động lại máy chủ trước',
   admin_new_item: 'Có mục mới chờ duyệt: {name}',
   review_gone: 'Mục này đã được xử lý',
+  // Báo cáo nội dung + xử lý của quản trị viên (hub/reports.js, reports-admin.js)
+  report_dup: 'Bạn đã báo cáo nội dung này và báo cáo còn đang được xem xét',
+  report_self: 'Không thể báo cáo chính mình hoặc nội dung của mình',
+  report_gone: 'Nội dung này không còn hoặc không còn công khai',
+  account_suspended: 'Tài khoản đã bị khoá. Lý do: {reason}',
+  admin_cannot_suspend: 'Không khoá được tài khoản quản trị (kể cả chính bạn)',
+  moderated: 'Nội dung hoặc tài khoản của bạn đã bị xử lý: {reason}',
   // Câu lạc bộ
   club_not_found: 'Không tìm thấy câu lạc bộ',
   club_name_short: 'Tên câu lạc bộ cần ít nhất 3 ký tự',

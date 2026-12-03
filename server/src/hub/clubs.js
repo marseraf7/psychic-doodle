@@ -147,6 +147,7 @@ class Clubs {
     });
     this.clubs.set(c.id, c);
     this.saveClub(c);
+    this.moneyFlag('club', c.id, me.id, c.name, c.intro, c.desc);
     conn.send({ t: 'clubCreated', id: c.id, status: c.status });
     if (!admin) this.notifyAdmins(name);
   }
@@ -157,7 +158,7 @@ class Clubs {
     const all = [...this.clubs.values()];
     conn.send({
       t: 'clubList',
-      mine: uid ? all.filter((c) => c.members[uid] || (c.owner === uid && c.status !== 'approved')).map((c) => this.clubSummary(c, uid)) : [],
+      mine: uid ? all.filter((c) => (c.members[uid] && c.status !== 'removed') || (c.owner === uid && c.status !== 'approved')).map((c) => this.clubSummary(c, uid)) : [],
       clubs: all.filter((c) => c.status === 'approved' && (!q || c.name.toLowerCase().includes(q)))
         .sort((a, b) => Object.keys(b.members).length - Object.keys(a.members).length).slice(0, 50)
         .map((c) => this.clubSummary(c, uid)),

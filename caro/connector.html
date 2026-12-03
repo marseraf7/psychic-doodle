@@ -602,6 +602,246 @@
     </div>
   </section>
 
+  <section id="id" lang="id" data-label="Bahasa Indonesia" data-title="Caro x Gomoku – Konektor untuk Claude" data-back="Kembali ke game" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Caro x Gomoku untuk Claude</h1>
+      <p class="meta">Main Caro (Gomoku, lima berderet) melawan komputer, kerjakan puzzle, dan dapatkan saran langkah langsung di dalam percakapan dengan Claude.</p>
+      <span class="updated">Diperbarui: 2026-11-20</span>
+      <ul class="chips"><li>Tidak perlu akun</li><li>Tidak ada yang disimpan</li><li>Tanpa iklan</li><li>Gratis</li></ul>
+    </header>
+    <div class="card">
+      <h2>Pemasangan</h2>
+      <p class="steps">Dari direktori: di Claude buka <b>Pengaturan</b> → <b>Konektor</b> → <b>Jelajahi konektor</b>, cari <b>Caro x Gomoku</b>, lalu klik <b>Hubungkan</b>.</p>
+      <p class="steps">Sebagai konektor kustom: <b>Pengaturan</b> → <b>Konektor</b> → <b>Tambahkan konektor kustom</b>, beri nama <b>Caro x Gomoku</b>, dan tempelkan URL server <b>https://caroxo.duckdns.org/mcp</b>. Tidak perlu masuk akun.</p>
+      <p>Setelah itu, minta Claude, misalnya: <i>"Ayo main Caro, aku jalan duluan"</i>. Saat Claude meminta izin menampilkan aplikasinya, pilih <b>Izinkan</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Yang bisa kamu lakukan</h2>
+      <ul class="list">
+        <li><b>Main melawan komputer</b> (play_caro): klik papan untuk melangkah; pilih Mudah, Sedang, atau Sulit, main sebagai X atau O, urungkan langkah, mulai permainan baru. Empat aturan: Caro Vietnam, Gomoku bebas, Gomoku standar, dan Renju.</li>
+        <li><b>Minta petunjuk</b> (suggest_caro_move): langkah terbaik untuk posisi apa pun, lengkap dengan alasan singkat.</li>
+        <li><b>Kerjakan puzzle</b> (caro_puzzle): puzzle harian atau salah satu dari 363 puzzle; ketuk jawabanmu, tampilkan solusinya kapan saja kamu mau.</li>
+        <li><b>Pelajari aturan</b> (caro_rules), lihat <b>papan peringkat</b> (caro_leaderboard) dan <b>profil pemain publik</b> (caro_player) di server online.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Contoh permintaan</h2>
+      <ul class="list">
+        <li>"Ayo main Caro tingkat sulit. Aku main O, kamu jalan duluan."</li>
+        <li>"Beri aku puzzle Caro hari ini."</li>
+        <li>"Apa aturan Renju, dan apa bedanya dengan Caro Vietnam?"</li>
+        <li>"Di permainan ini X melangkah ke [0,0],[1,1],[1,0] dan O melangkah ke [2,0],[0,1]. Sebaiknya O melangkah ke mana berikutnya?"</li>
+        <li>"Siapa 5 pemain blitz teratas di caroxo.duckdns.org?"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Pemecahan masalah</h2>
+      <ul class="list">
+        <li><b>Papan tidak muncul:</b> izinkan Claude menampilkan aplikasi saat diminta (atau atur konektor ke "Selalu izinkan"). Jawaban teksnya tetap memuat posisi dan langkahnya.</li>
+        <li><b>"Engine Caro sedang sibuk":</b> banyak permainan sedang dihitung sekaligus. Tunggu beberapa detik lalu coba lagi.</li>
+        <li><b>"Terlalu banyak permintaan":</b> tunggu sejumlah detik yang ditampilkan, lalu coba lagi.</li>
+        <li><b>"Langkah N … berada di petak yang sudah terisi" atau "di luar papan":</b> koordinatnya [x, y] dari -30 sampai 30 dengan [0,0] di tengah, x ke kanan dan y ke bawah. Minta Claude memulai permainan baru kalau daftar langkahnya jadi kacau.</li>
+        <li>Masalah lain: buka isu di <a class="mail" href="https://github.com/marseraf7/psychic-doodle/issues">github.com/marseraf7/psychic-doodle/issues</a>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Privasi</h2>
+      <p>Konektor hanya menerima langkah, aturan, nomor puzzle, dan nama pengguna publik. Konektor tidak membutuhkan akun dan tidak menyimpan apa pun. Rinciannya: <a href="privacy.html#claude-id">kebijakan privasi</a>.</p>
+    </div>
+  </section>
+
+  <section id="tr" lang="tr" data-label="Türkçe" data-title="Caro x Gomoku – Claude bağlayıcısı" data-back="Oyuna dön" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Claude için Caro x Gomoku</h1>
+      <p class="meta">Caro'yu (Gomoku, arka arkaya beş taş) bilgisayara karşı oyna, bulmacalar çöz ve hamle önerileri al – hepsi bir Claude konuşmasının içinde.</p>
+      <span class="updated">Güncelleme: 2026-11-20</span>
+      <ul class="chips"><li>Hesap gerekmez</li><li>Hiçbir şey saklanmaz</li><li>Reklam yok</li><li>Ücretsiz</li></ul>
+    </header>
+    <div class="card">
+      <h2>Kurulum</h2>
+      <p class="steps">Dizinden: Claude'da <b>Ayarlar</b> → <b>Bağlayıcılar</b> → <b>Bağlayıcılara göz at</b> yolunu aç, <b>Caro x Gomoku</b>'yu ara ve <b>Bağlan</b>'a tıkla.</p>
+      <p class="steps">Özel bağlayıcı olarak: <b>Ayarlar</b> → <b>Bağlayıcılar</b> → <b>Özel bağlayıcı ekle</b>, adını <b>Caro x Gomoku</b> koy ve sunucu adresini yapıştır: <b>https://caroxo.duckdns.org/mcp</b>. Giriş yapmak gerekmez.</p>
+      <p>Sonra Claude'a örneğin şunu söyle: <i>“Caro oynayalım, ben başlıyorum”</i>. Claude uygulamayı göstermek için izin istediğinde <b>İzin ver</b>'i seç.</p>
+    </div>
+    <div class="card">
+      <h2>Neler yapabilirsin</h2>
+      <ul class="list">
+        <li><b>Bilgisayara karşı oyna</b> (play_caro): hamle yapmak için tahtaya tıkla; Kolay, Orta veya Zor'u seç, X ya da O ol, geri al, yeni oyun başlat. Dört kural seti: Vietnam Caro'su, serbest Gomoku, standart Gomoku ve Renju.</li>
+        <li><b>İpucu al</b> (suggest_caro_move): herhangi bir konum için en iyi hamle ve kısa bir gerekçe.</li>
+        <li><b>Bulmaca çöz</b> (caro_puzzle): günün bulmacası veya 363 bulmacadan herhangi biri; yanıtına dokun, çözümü istediğin zaman göster.</li>
+        <li><b>Kuralları öğren</b> (caro_rules), çevrimiçi sunucunun <b>liderlik tablosunu</b> (caro_leaderboard) ve <b>herkese açık oyuncu profillerini</b> (caro_player) gör.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Örnek istekler</h2>
+      <ul class="list">
+        <li>“Zor seviyede Caro oynayalım. Ben O olayım, sen başla.”</li>
+        <li>“Bana bugünün Caro bulmacasını ver.”</li>
+        <li>“Renju'nun kuralları neler ve Vietnam Caro'sundan farkı ne?”</li>
+        <li>“Bu oyunda X [0,0],[1,1],[1,0] hamlelerini, O ise [2,0],[0,1] hamlelerini oynadı. O şimdi nereye oynamalı?”</li>
+        <li>“caroxo.duckdns.org'da en iyi 5 blitz oyuncusu kim?”</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Sorun giderme</h2>
+      <ul class="list">
+        <li><b>Tahta görünmüyor:</b> istendiğinde Claude'un uygulamayı göstermesine izin ver (veya bağlayıcıyı “Her zaman izin ver” yap). Metin yanıtı yine de konumu ve hamleyi içerir.</li>
+        <li><b>“Caro motoru meşgul”:</b> aynı anda çok sayıda oyun hesaplanıyor. Birkaç saniye bekle ve yeniden dene.</li>
+        <li><b>“Çok fazla istek”:</b> gösterilen saniye kadar bekle ve yeniden dene.</li>
+        <li><b>“N. hamle … dolu bir kareye” veya “tahtanın dışına” denirse:</b> koordinatlar [x, y] biçimindedir, -30 ile 30 arasındadır; [0,0] ortadadır, x sağa, y aşağı doğru artar. Hamle listesi karıştıysa Claude'dan yeni bir oyun başlatmasını iste.</li>
+        <li>Diğer sorunlar: <a class="mail" href="https://github.com/marseraf7/psychic-doodle/issues">github.com/marseraf7/psychic-doodle/issues</a> adresinden bir Issue aç.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Gizlilik</h2>
+      <p>Bağlayıcı yalnızca hamleleri, kuralları, bulmaca numaralarını ve herkese açık kullanıcı adlarını alır. Hesap gerektirmez ve hiçbir şey saklamaz. Ayrıntılar: <a href="privacy.html#claude-tr">gizlilik politikası</a>.</p>
+    </div>
+  </section>
+
+  <section id="it" lang="it" data-label="Italiano" data-title="Caro x Gomoku – Connettore per Claude" data-back="Torna al gioco" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Caro x Gomoku per Claude</h1>
+      <p class="meta">Gioca a Caro (Gomoku, cinque in fila) contro il computer, risolvi problemi e ricevi suggerimenti per le mosse senza uscire da una conversazione con Claude.</p>
+      <span class="updated">Aggiornato: 2026-11-20</span>
+      <ul class="chips"><li>Non serve un account</li><li>Non viene salvato nulla</li><li>Nessuna pubblicità</li><li>Gratis</li></ul>
+    </header>
+    <div class="card">
+      <h2>Configurazione</h2>
+      <p class="steps">Dalla directory: in Claude apri <b>Impostazioni</b> → <b>Connettori</b> → <b>Sfoglia connettori</b>, cerca <b>Caro x Gomoku</b> e clicca su <b>Connetti</b>.</p>
+      <p class="steps">Come connettore personalizzato: <b>Impostazioni</b> → <b>Connettori</b> → <b>Aggiungi connettore personalizzato</b>, chiamalo <b>Caro x Gomoku</b> e incolla l’URL del server <b>https://caroxo.duckdns.org/mcp</b>. Non serve accedere.</p>
+      <p>Poi chiedi a Claude, per esempio: <i>«Giochiamo a Caro, comincio io»</i>. Quando Claude chiede di mostrare l’app, scegli <b>Consenti</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Cosa puoi fare</h2>
+      <ul class="list">
+        <li><b>Giocare contro il computer</b> (play_caro): clicca sulla scacchiera per muovere; scegli Facile, Normale o Difficile, gioca con X o con O, annulla le mosse, inizia una nuova partita. Quattro set di regole: Caro vietnamita, Gomoku libero, Gomoku standard e Renju.</li>
+        <li><b>Chiedere un suggerimento</b> (suggest_caro_move): la mossa migliore per qualsiasi posizione, con un breve motivo.</li>
+        <li><b>Risolvere problemi</b> (caro_puzzle): un problema del giorno o uno qualsiasi dei 363 problemi; tocca la tua risposta e mostra la soluzione quando vuoi.</li>
+        <li><b>Imparare le regole</b> (caro_rules), vedere la <b>classifica</b> (caro_leaderboard) e i <b>profili pubblici dei giocatori</b> (caro_player) del server online.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Esempi di richieste</h2>
+      <ul class="list">
+        <li>«Giochiamo a Caro in difficile. Io gioco con O, cominci tu.»</li>
+        <li>«Dammi il problema di Caro di oggi.»</li>
+        <li>«Quali sono le regole del Renju e in cosa si differenzia dal Caro vietnamita?»</li>
+        <li>«In questa partita X ha giocato [0,0],[1,1],[1,0] e O ha giocato [2,0],[0,1]. Cosa dovrebbe giocare O adesso?»</li>
+        <li>«Chi sono i primi 5 giocatori di blitz su caroxo.duckdns.org?»</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Risoluzione dei problemi</h2>
+      <ul class="list">
+        <li><b>La scacchiera non compare:</b> consenti a Claude di mostrare l’app quando te lo chiede (oppure imposta il connettore su «Consenti sempre»). La risposta testuale contiene comunque la posizione e la mossa.</li>
+        <li><b>«Il motore di Caro è occupato»:</b> molte partite vengono calcolate in contemporanea. Aspetta qualche secondo e riprova.</li>
+        <li><b>«Troppe richieste»:</b> aspetta il numero di secondi indicato e riprova.</li>
+        <li><b>«La mossa N … è su una casella occupata» o «fuori dalla scacchiera»:</b> le coordinate sono [x, y] da -30 a 30, con [0,0] al centro, x verso destra e y verso il basso. Chiedi a Claude di iniziare una nuova partita se l’elenco delle mosse si è confuso.</li>
+        <li>Altri problemi: apri una segnalazione su <a class="mail" href="https://github.com/marseraf7/psychic-doodle/issues">github.com/marseraf7/psychic-doodle/issues</a>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Privacy</h2>
+      <p>Il connettore riceve solo mosse, regole, numeri di problemi e nomi utente pubblici. Non richiede un account e non salva nulla. Dettagli: <a href="privacy.html#claude-it">informativa sulla privacy</a>.</p>
+    </div>
+  </section>
+
+  <section id="hi" lang="hi" data-label="हिन्दी" data-title="Caro x Gomoku – Claude कनेक्टर" data-back="गेम पर लौटें" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Claude के लिए Caro x Gomoku</h1>
+      <p class="meta">Claude की बातचीत के भीतर ही Caro (Gomoku, पाँच की कतार) कंप्यूटर के साथ खेलें, पज़ल हल करें और चाल के सुझाव पाएँ।</p>
+      <span class="updated">अपडेट: 2026-11-20</span>
+      <ul class="chips"><li>खाते की ज़रूरत नहीं</li><li>कुछ सहेजा नहीं जाता</li><li>कोई विज्ञापन नहीं</li><li>मुफ़्त</li></ul>
+    </header>
+    <div class="card">
+      <h2>सेटअप</h2>
+      <p class="steps">डायरेक्टरी से: Claude में <b>Settings</b> → <b>Connectors</b> → <b>Browse connectors</b> खोलें, <b>Caro x Gomoku</b> खोजें और <b>Connect</b> पर क्लिक करें।</p>
+      <p class="steps">कस्टम कनेक्टर के रूप में: <b>Settings</b> → <b>Connectors</b> → <b>Add custom connector</b>, उसे <b>Caro x Gomoku</b> नाम दें और सर्वर का URL <b>https://caroxo.duckdns.org/mcp</b> चिपकाएँ। साइन इन की ज़रूरत नहीं है।</p>
+      <p>फिर Claude से कहें, जैसे: <i>"चलो Caro खेलते हैं, मैं पहले चलूँगा"</i>। जब Claude ऐप दिखाने की अनुमति माँगे, तो <b>Allow</b> चुनें।</p>
+    </div>
+    <div class="card">
+      <h2>आप क्या कर सकते हैं</h2>
+      <ul class="list">
+        <li><b>कंप्यूटर के साथ खेलें</b> (play_caro): चाल चलने के लिए बोर्ड पर क्लिक करें; आसान, सामान्य या कठिन चुनें, X या O बनकर खेलें, चाल वापस लें, नया गेम शुरू करें। चार नियम: वियतनामी Caro, फ़्रीस्टाइल Gomoku, स्टैंडर्ड Gomoku और Renju।</li>
+        <li><b>संकेत पाएँ</b> (suggest_caro_move): किसी भी स्थिति के लिए सबसे अच्छी चाल, संक्षिप्त कारण के साथ।</li>
+        <li><b>पज़ल हल करें</b> (caro_puzzle): रोज़ की पज़ल या 363 पज़ल में से कोई भी; अपना जवाब टैप करें, जब चाहें हल देखें।</li>
+        <li><b>नियम सीखें</b> (caro_rules), ऑनलाइन सर्वर का <b>लीडरबोर्ड</b> (caro_leaderboard) और <b>खिलाड़ियों की सार्वजनिक प्रोफ़ाइल</b> (caro_player) देखें।</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>पूछने के उदाहरण</h2>
+      <ul class="list">
+        <li>"चलो कठिन स्तर पर Caro खेलते हैं। मैं O बनूँगा, तुम शुरू करो।"</li>
+        <li>"आज की Caro पज़ल दो।"</li>
+        <li>"Renju के नियम क्या हैं, और यह वियतनामी Caro से कैसे अलग है?"</li>
+        <li>"इस गेम में X ने [0,0],[1,1],[1,0] चले और O ने [2,0],[0,1]। अब O को कहाँ चलना चाहिए?"</li>
+        <li>"caroxo.duckdns.org पर ब्लिट्ज़ के शीर्ष 5 खिलाड़ी कौन हैं?"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>समस्या का समाधान</h2>
+      <ul class="list">
+        <li><b>बोर्ड नहीं दिख रहा:</b> जब Claude पूछे, तो ऐप दिखाने की अनुमति दें (या कनेक्टर को "Always allow" पर रखें)। टेक्स्ट वाले जवाब में स्थिति और चाल फिर भी होती है।</li>
+        <li><b>"The Caro engine is busy" (Caro इंजन व्यस्त है):</b> एक साथ बहुत सारे गेम की गणना हो रही है। कुछ सेकंड रुककर फिर कोशिश करें।</li>
+        <li><b>"Too many requests" (बहुत ज़्यादा अनुरोध):</b> दिखाए गए सेकंड तक रुकें और फिर कोशिश करें।</li>
+        <li><b>"Move N … is on an occupied cell" (चाल N भरे हुए खाने पर है) या "off the board" (बोर्ड के बाहर):</b> निर्देशांक [x, y] हैं, -30 से 30 तक, [0,0] केंद्र में, x दाईं ओर और y नीचे की ओर। अगर चालों की सूची गड़बड़ हो गई हो, तो Claude से नया गेम शुरू करने को कहें।</li>
+        <li>दूसरी समस्याएँ: <a class="mail" href="https://github.com/marseraf7/psychic-doodle/issues">github.com/marseraf7/psychic-doodle/issues</a> पर इश्यू खोलें।</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>गोपनीयता</h2>
+      <p>कनेक्टर को सिर्फ़ चालें, नियम, पज़ल के नंबर और सार्वजनिक यूज़रनेम मिलते हैं। उसे खाते की ज़रूरत नहीं है और वह कुछ सहेजता नहीं। विवरण: <a href="privacy.html#claude-hi">गोपनीयता नीति</a>।</p>
+    </div>
+  </section>
+
+  <section id="ar" lang="ar" data-label="العربية" data-title="Caro x Gomoku – موصّل Claude" data-back="العودة إلى اللعبة" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Caro x Gomoku لـ Claude</h1>
+      <p class="meta">العب Caro (Gomoku، خمسة في صف) ضد الحاسوب، وحلّ الألغاز، واحصل على اقتراحات للنقلات دون مغادرة محادثتك مع Claude.</p>
+      <span class="updated">آخر تحديث: <bdi>2026-11-20</bdi></span>
+      <ul class="chips"><li>لا حاجة إلى حساب</li><li>لا يُخزَّن شيء</li><li>بلا إعلانات</li><li>مجاني</li></ul>
+    </header>
+    <div class="card">
+      <h2>الإعداد</h2>
+      <p class="steps">من الدليل: في Claude افتح <b>الإعدادات</b> ← <b>الموصّلات</b> ← <b>تصفّح الموصّلات</b>، وابحث عن <b>Caro x Gomoku</b> ثم انقر <b>اتصال</b>.</p>
+      <p class="steps">كموصّل مخصّص: <b>الإعدادات</b> ← <b>الموصّلات</b> ← <b>إضافة موصّل مخصّص</b>، وسمِّه <b>Caro x Gomoku</b> والصق عنوان الخادم <b><bdi>https://caroxo.duckdns.org/mcp</bdi></b>. لا حاجة إلى تسجيل الدخول.</p>
+      <p>ثم اطلب من Claude مثلًا: <i>«لنلعب Caro، سأبدأ أنا»</i>. وعندما يطلب Claude إذنًا لعرض التطبيق، اختر <b>السماح</b>.</p>
+    </div>
+    <div class="card">
+      <h2>ما الذي يمكنك فعله</h2>
+      <ul class="list">
+        <li><b>اللعب ضد الحاسوب</b> (<bdi>play_caro</bdi>): انقر على اللوحة لتلعب نقلتك؛ اختر سهل أو متوسط أو صعب، والعب بـ X أو O، وتراجع عن نقلة، وابدأ لعبة جديدة. أربع قواعد: Caro الفيتنامية، وGomoku الحرة، وGomoku القياسية، وRenju.</li>
+        <li><b>الحصول على تلميح</b> (<bdi>suggest_caro_move</bdi>): أفضل نقلة في أي موضع مع سبب موجز.</li>
+        <li><b>حل الألغاز</b> (<bdi>caro_puzzle</bdi>): لغز اليوم أو أيٌّ من 363 لغزًا؛ انقر على إجابتك، وأظهر الحل متى شئت.</li>
+        <li><b>تعلّم القواعد</b> (<bdi>caro_rules</bdi>)، واطّلع على <b>قائمة المتصدرين</b> (<bdi>caro_leaderboard</bdi>) و<b>الملفات الشخصية العامة للاعبين</b> (<bdi>caro_player</bdi>) على الخادم أونلاين.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>أمثلة على الطلبات</h2>
+      <ul class="list">
+        <li>«لنلعب Caro بمستوى صعب. سألعب بـ O وتبدأ أنت.»</li>
+        <li>«أعطني لغز Caro لهذا اليوم.»</li>
+        <li>«ما قواعد Renju، وكيف تختلف عن Caro الفيتنامية؟»</li>
+        <li>«في هذه المباراة لعب X النقلات <bdi>[0,0],[1,1],[1,0]</bdi> ولعب O النقلتين <bdi>[2,0],[0,1]</bdi>. ماذا ينبغي أن يلعب O بعد ذلك؟»</li>
+        <li>«من أفضل 5 لاعبين في بليتز على <bdi>caroxo.duckdns.org</bdi>؟»</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>استكشاف الأخطاء وإصلاحها</h2>
+      <ul class="list">
+        <li><b>لا تظهر اللوحة:</b> اسمح لـ Claude بعرض التطبيق عندما يطلب ذلك (أو اضبط الموصّل على «السماح دائمًا»). ويبقى الجواب النصي متضمنًا الموضع والنقلة.</li>
+        <li><b>«محرّك Caro مشغول»:</b> تُحسب مباريات كثيرة في وقت واحد. انتظر بضع ثوانٍ وحاول مرة أخرى.</li>
+        <li><b>«طلبات كثيرة جدًا»:</b> انتظر عدد الثواني الظاهر وحاول مرة أخرى.</li>
+        <li><b>«النقلة N … في خانة مشغولة» أو «خارج اللوحة»:</b> الإحداثيات هي <bdi>[x, y]</bdi> من <bdi>-30</bdi> إلى <bdi>30</bdi>، والنقطة <bdi>[0,0]</bdi> في المركز، وx نحو اليمين وy نحو الأسفل. اطلب من Claude بدء لعبة جديدة إذا اختلطت قائمة النقلات.</li>
+        <li>مشاكل أخرى: افتح بلاغًا (Issue) على <bdi><a class="mail" href="https://github.com/marseraf7/psychic-doodle/issues">github.com/marseraf7/psychic-doodle/issues</a></bdi>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>الخصوصية</h2>
+      <p>لا يتلقى الموصّل إلا النقلات والقواعد وأرقام الألغاز وأسماء المستخدمين العامة. لا يحتاج إلى حساب ولا يخزّن شيئًا. التفاصيل: <a href="privacy.html#claude-ar">سياسة الخصوصية</a>.</p>
+    </div>
+  </section>
+
   <footer class="foot"><span id="foot-brand">Caro x Gomoku</span><a href="https://github.com/marseraf7/psychic-doodle/issues">Support · GitHub issues</a></footer>
 </main>
 <script src="langs.js"></script>

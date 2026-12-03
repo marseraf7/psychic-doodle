@@ -163,3 +163,18 @@ test('caro/terms.html: 4 ngôn ngữ cùng phiên bản với máy chủ, cùng 
     assert.ok(priv.includes(`id="${want}"`), `privacy.html có id="${want}"`);
   }
 });
+
+test('caro/contact.html: 4 ngôn ngữ cùng số mục, mục xoá / báo cáo / phản đối có id đúng, liên kết tới điều khoản + chính sách', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', '..', 'caro', 'contact.html'), 'utf8');
+  const secs = [...html.matchAll(/<section id="([\w-]+)" lang="([\w-]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.deepStrictEqual(secs.map((s) => s[1]).sort(), ['en', 'ru', 'vi', 'zh']);
+  const counts = new Set();
+  for (const [, id, , body] of secs) {
+    counts.add((body.match(/<h2/g) || []).length);
+    const sfx = id === 'vi' ? '' : '-' + id;
+    for (const k of ['contact', 'report', 'delete', 'appeal']) assert.ok(body.includes(`id="${k}${sfx}"`), `${id}: mục #${k}${sfx} (liên kết trực tiếp, vd. Google Play dẫn tới #delete${sfx})`);
+    assert.ok(body.includes('href="terms.html"') && body.includes('href="privacy.html'), `${id}: liên kết tới điều khoản + chính sách`);
+    assert.ok(/mailto:/.test(body) && !/<script|on\w+=|style=/i.test(body), `${id}: có thư liên hệ, không script / thuộc tính nội tuyến`);
+  }
+  assert.strictEqual(counts.size, 1, 'các ngôn ngữ cùng số mục');
+});

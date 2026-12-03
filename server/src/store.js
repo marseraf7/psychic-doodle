@@ -24,6 +24,7 @@ const { CorrStore } = require('./store-corr.js'); // ván chơi theo lượt (C1
 const { ClassStore } = require('./store-class.js'); // lớp học / nghiên cứu (C2)
 const { WeeklyStore } = require('./store-weekly.js'); // giải tuần: số thứ tự #N, giữ chỗ mỗi lần giải
 const { HostLinkStore } = require('./store-hostlinks.js'); // liên kết Telegram / VK (đăng nhập bằng Mini App)
+const { ModerationStore } = require('./store-moderation.js'); // báo cáo nội dung, bằng chứng, nhật ký xử lý (A4)
 const { ExportStore } = require('./store-export.js'); // xuất dữ liệu cá nhân (GDPR Điều 15 / 20; phản chiếu deleteUser)
 const { EvalCache } = require('./evalcache.js');
 
@@ -159,6 +160,7 @@ class Store {
    * Xoá hẳn một tài khoản và dữ liệu cá nhân: phiên đăng nhập, tin nhắn, đối đầu, mã khôi phục…
    * Ván đã chơi với người khác vẫn còn trong lịch sử của họ nhưng bỏ tên và id của người bị xoá.
    * Báo cáo người khác gửi VỀ tài khoản này được giữ lại cho quản trị viên (ghi trong chính sách).
+   * Bằng chứng báo cáo nghiêm trọng (report_evidence) và nhật ký xử lý (moderation_log) KHÔNG bị xoá theo tài khoản – nghĩa vụ báo cáo cơ quan chức năng.
    */
   deleteUser(u) {
     const id = u.id;
@@ -183,7 +185,7 @@ class Store {
       run('DELETE FROM eval_sub WHERE who = ?', EvalCache.who(id)); // các lần gửi điểm phân tích (evalcache.js)
       run('DELETE FROM rated_pairs WHERE a = ? OR b = ?', id, id);
       run('DELETE FROM rating_hist WHERE uid = ?', id);
-      run('DELETE FROM reports WHERE reporter = ?', id);
+      this.modReporterGone(id); // báo cáo do người này gửi (báo cáo có bằng chứng giữ lại, chỉ bỏ danh tính – store-moderation.js)
       this.clubTalkUserGone(id); // tin chat + bài diễn đàn câu lạc bộ (store-club.js)
       this.corrUserGone(id); // lời mời chơi theo lượt (store-corr.js)
       this.clsUserGone(id); // bài nghiên cứu của người đó (store-class.js)
@@ -446,8 +448,8 @@ async function dummyCheckPassword(password) {
 // + chat / diễn đàn câu lạc bộ (store-club.js) + giải đấu offline (store-otour.js) + tiến độ / Storm (store-progress.js)
 // + đọc ván cho thống kê (store-stats.js) + hạng đấu tuần (store-league.js) + soát chơi đẹp (store-fairplay.js)
 // + chơi theo lượt (store-corr.js – C1) + lớp học / nghiên cứu (store-class.js – C2) + giải tuần (store-weekly.js)
-// + liên kết Telegram / VK (store-hostlinks.js) + xuất dữ liệu cá nhân (store-export.js)
-for (const part of [Sessions, ClubStore, OTourStore, ProgressStore, StatsStore, LeagueStore, FairplayStore, CorrStore, ClassStore, SourcesStore, WeeklyStore, HostLinkStore, ExportStore]) for (const name of Object.getOwnPropertyNames(part.prototype)) {
+// + liên kết Telegram / VK (store-hostlinks.js) + báo cáo nội dung / nhật ký xử lý (store-moderation.js) + xuất dữ liệu cá nhân (store-export.js)
+for (const part of [Sessions, ClubStore, OTourStore, ProgressStore, StatsStore, LeagueStore, FairplayStore, CorrStore, ClassStore, SourcesStore, WeeklyStore, HostLinkStore, ModerationStore, ExportStore]) for (const name of Object.getOwnPropertyNames(part.prototype)) {
   if (name !== 'constructor') Object.defineProperty(Store.prototype, name, Object.getOwnPropertyDescriptor(part.prototype, name));
 }
 
