@@ -1,6 +1,7 @@
 // Kiểm thử đợt D (học từ Lichess): kiểm duyệt nội dung, huỷ ván + cấm tạm vì bỏ ván, chống cày điểm,
 // số liệu quản trị, thống kê sâu, ảnh xem trước + API công khai, thêm giờ / đi lại / Berserk.
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -260,7 +261,7 @@ class Client {
 async function account(username, old = true) {
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
-  await c.req({ t: 'register', username, password: 'caro-pass1', name: username }, 'welcome');
+  await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name: username }, 'welcome');
   if (old) app.store.users.get(c.me.uid).created -= 30 * 86400000; // tài khoản "cũ" (luật tài khoản mới không áp dụng)
   return c;
 }
@@ -296,9 +297,9 @@ async function playWin(w, l, row = 0) {
 
 test('đăng ký: chặn mật khẩu phổ biến và tên tục; tin nhắn bị che, gửi dồn / lặp thì bị từ chối', async () => {
   const c = await Client.open();
-  assert.strictEqual((await c.req({ t: 'register', username: 'dd_weak', password: 'password' }, 'error')).code, 'weak_password');
-  assert.strictEqual((await c.req({ t: 'register', username: 'dd_same', password: 'dd_same' }, 'error')).code, 'weak_password');
-  assert.strictEqual((await c.req({ t: 'register', username: 'dd_name', password: 'caro-pass1', name: 'đồ chó đ.ị.t' }, 'error')).code, 'bad_name');
+  assert.strictEqual((await c.req({ t: 'register', terms: TERMS_V, username: 'dd_weak', password: 'password' }, 'error')).code, 'weak_password');
+  assert.strictEqual((await c.req({ t: 'register', terms: TERMS_V, username: 'dd_same', password: 'dd_same' }, 'error')).code, 'weak_password');
+  assert.strictEqual((await c.req({ t: 'register', terms: TERMS_V, username: 'dd_name', password: 'caro-pass1', name: 'đồ chó đ.ị.t' }, 'error')).code, 'bad_name');
   c.close();
   const a = await account('dd_dm_a'), b = await account('dd_dm_b');
   await a.req({ t: 'friendAdd', username: 'dd_dm_b' }, 'toast');

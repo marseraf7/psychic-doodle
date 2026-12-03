@@ -1,0 +1,21 @@
+// Spanish (es) – bản dịch của caro/i18n-look.js (docs/dich/es.md, docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('es', {
+  board_style: 'Tablero',
+  board_color: 'Color del tablero',
+  board_paper: 'Papel (según el tema)',
+  board_wood: 'Madera',
+  board_green: 'Verde',
+  board_blue: 'Azul',
+  board_night: 'Noche',
+  piece_style: 'Fichas',
+  pieces_classic: 'X/O finas',
+  pieces_bold: 'X/O gruesas',
+  pieces_stones: 'Piedras negras / blancas',
+  sound_style: 'Estilo de sonido',
+  sound_classic: 'Predeterminado',
+  sound_wood: 'Golpe de madera',
+  sound_soft: 'Suave',
+  set_g_game: 'Partida',
+  set_g_display: 'Pantalla',
+  set_g_sound: 'Sonido y controles',
+});

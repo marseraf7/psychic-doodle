@@ -1,0 +1,36 @@
+{
+  "label": "Deutsch",
+  "host": "deine-domain",
+  "title": "Caro x Gomoku – Öffentliche API",
+  "back": "Zurück zum Spiel",
+  "h1": "Öffentliche API (v1)",
+  "meta": "Schreibgeschützte JSON-Daten für Websites, Discord- / Telegram-Bots und Statistik-Tools.",
+  "chips": ["Nur lesend", "Kein Schlüssel nötig", "Offenes CORS", "OpenAPI 3.1"],
+  "rules_h": "Allgemeine Regeln",
+  "rules": [
+    "Basis-URL: <code>/api/v1</code> (dieselbe Domain wie diese Seite).",
+    "Jede IP darf <strong>120 Anfragen pro Minute</strong> stellen; darüber erhältst du <code>429</code> mit <code>Retry-After</code> (Sekunden).",
+    "Jede Antwort enthält ein <code>ETag</code>: Sende es in <code>If-None-Match</code> zurück, um <code>304</code> zu erhalten (kein erneuter Download).",
+    "Fehler sehen immer so aus: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Keine privaten Daten: E-Mail, Freunde, blockierte Spieler, Geräte. Letzte Partien werden nur zurückgegeben, wenn der Partienverlauf des Spielers öffentlich ist; private, Vereins- und Entwurfsturniere sind nicht abrufbar."
+  ],
+  "nota_h": "Feldnotation",
+  "nota": "Das Brett ist unbegrenzt. Die Felder werden auf einem 15×15-Rahmen um die Mitte benannt: Spalten a…o von links nach rechts, Reihen 1…15 von unten nach oben, die Mitte ist <code>h8</code>; außerhalb des Rahmens wird weitergezählt (Spalten p, q…, Reihen 16…, Reihen 0, -1…). In JSON ist ein Zug <code>[x, y]</code>: x wächst nach rechts, y wächst nach unten, <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpunkte",
+  "col": ["Pfad", "Liefert"],
+  "ex_h": "Beispiele",
+  "spec": "Vollständige Beschreibung (OpenAPI 3.1):",
+  "eps": [
+    "Öffentliches Profil: Wertung je Bedenkzeit, Siege / Niederlagen / Remis, Turnierergebnisse",
+    "Wertungsverlauf: <code>[Zeit in ms, Wertung]</code> je Kategorie",
+    "Letzte Partien (<code>?max=1…50</code>); nicht öffentlicher Partienverlauf → <code>\"hidden\": true</code>",
+    "Eine Partie über ihre Freigabe-ID (wie ein Wiedergabe-Link)",
+    "Partie als PGN-ähnlicher Text in Caro-Notation",
+    "Infos zu einem öffentlichen Turnier",
+    "Turniertabelle",
+    "Die 50 besten Spieler (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Turnierübertragung: laufende Partien, Tabelle, letzte Ergebnisse (<code>key</code> = Turnier-ID; Offline-Turnier: <code>o.</code> + ID)",
+    "Aufgabe des Tages (wechselt um 0:00 Uhr vietnamesischer Zeit; <code>?date=YYYY-MM-DD</code>)",
+    "OpenAPI-3.1-Dokument"
+  ]
+}

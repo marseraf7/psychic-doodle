@@ -114,6 +114,16 @@
     return `<h3>${esc(T('act_title'))}</h3><ul class="pf-act-feed">${rows}</ul>`;
   }
 
+  /** Hàng nút Báo cáo (report.js): người chơi, giới thiệu, ảnh đại diện. Không hiện cho chính mình hoặc khách. */
+  function reportRow(p) {
+    const R = window.CaroReport;
+    if (!R || p.self) return '';
+    const b = R.btn({ kind: 'user', ref: p.id, label: p.name })
+      + (p.bio ? R.btn({ kind: 'bio', ref: p.id, label: p.name, key: 'report_bio' }) : '')
+      + (p.av ? R.btn({ kind: 'avatar', ref: p.id, label: p.name, key: 'report_avatar' }) : '');
+    return b ? `<div class="row pf-report">${b}</div>` : '';
+  }
+
   function renderProfile() {
     const p = profile;
     if (!p) return;
@@ -174,7 +184,8 @@
       ${perfHtml(p)}
       ${activityHtml(p)}
       <h3>${esc(T('profile_recent'))}</h3>
-      <ul class="games">${recent || `<li class="empty">${esc(T(p.canHistory === false ? 'hist_hidden' : 'no_history', { name: p.name }))}</li>`}</ul>`;
+      <ul class="games">${recent || `<li class="empty">${esc(T(p.canHistory === false ? 'hist_hidden' : 'no_history', { name: p.name }))}</li>`}</ul>
+      ${reportRow(p)}`;
     const body = $('profile-body');
     bindChart(body);
     // Mục Giới thiệu (profile-bio.js): lưu xong thì cập nhật nội dung và vẽ lại

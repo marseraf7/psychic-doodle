@@ -1,5 +1,6 @@
 // Kiểm thử đợt B/C phía máy chủ: Glicko-2, đồng hồ tổng + cộng giờ, luật khai cuộc Swap2, xem trực tiếp, hồ sơ.
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -214,7 +215,7 @@ class Client {
 async function account(username) {
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
-  await c.req({ t: 'register', username, password: 'caro-pass1', name: username }, 'welcome');
+  await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name: username }, 'welcome');
   return c;
 }
 const sideOf = (room, pid) => (room.seats.x === pid ? 1 : room.seats.o === pid ? 2 : 0);

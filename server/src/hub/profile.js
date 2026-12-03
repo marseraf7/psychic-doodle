@@ -24,6 +24,7 @@ class Profile {
     const list = [];
     for (const u of this.store.users.values()) {
       // Chỉ người đã chơi và điểm đủ chắc chắn (rd ≤ 75, như Lichess); điểm chính: theo loại chơi nhiều nhất
+      if (u.suspended) continue; // tài khoản bị khoá: ẩn khỏi bảng xếp hạng (reports-admin.js)
       if (!pool) { if (u.rated > 0 && R.rankable(u.pools[R.mainPool(u)], now)) list.push({ u, r: u.rating, n: u.rated }); continue; }
       const p = u.pools[pool];
       if (R.rankable(p, now)) list.push({ u, r: Math.round(p.r), n: p.n });
@@ -60,6 +61,7 @@ class Profile {
     this.throttle(conn, 'bio', 2000);
     me.bio = cleanRich(bio, MAX_BIO);
     this.store.touch(me);
+    this.moneyFlag('bio', me.id, me.id, me.bio);
     conn.send({ t: 'bioSaved', bio: me.bio });
   }
 
@@ -70,7 +72,7 @@ class Profile {
       : this.store.byUsername.get(String(username || '').slice(0, 40).trim().toLowerCase().replace(/^@/, ''));
     const meUid = uidOf(conn.pid);
     // Người đã chặn mình: coi như không có (không lộ là đã bị chặn)
-    if (!u || (meUid && u.blocked.includes(meUid))) throw E('player_not_found');
+    if (!u || (meUid && u.blocked.includes(meUid)) || (u.suspended && !this.isAdmin(meUid))) throw E('player_not_found'); // tài khoản bị khoá chỉ quản trị viên xem được
     const now = Date.now();
     const pools = {};
     for (const p of R.POOLS) {

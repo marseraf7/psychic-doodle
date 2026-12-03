@@ -1,0 +1,38 @@
+# CodeQL – quét mã JavaScript (web caro/ + máy chủ server/ + công cụ) tìm lỗ hổng (XSS, chèn lệnh, đường dẫn…).
+# Đợt 1 chuỗi cung ứng (docs/danh-gia-cong-cu-laplace-02-12-2026.md). Repo public nên miễn phí. Bộ truy vấn mặc định.
+# Kết quả ở tab Security → Code scanning. Quyết định bỏ qua cảnh báo sai (false positive) ghi ở docs/codeql-quyet-dinh.md.
+# Dùng file workflow này thay cho "default setup" của GitHub: có phiên bản trong repo, review được, không bật hai nơi cùng lúc.
+name: CodeQL
+
+on:
+  push:
+    branches: [claude/vibrant-dirac-222bq2]
+  pull_request:
+    branches: [claude/vibrant-dirac-222bq2]
+  schedule:
+    - cron: '23 3 * * 1' # thứ hai hằng tuần (lỗi mới của bộ truy vấn)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Phân tích (javascript-typescript)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write # đẩy kết quả lên tab Security
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+          config-file: ./.github/codeql/codeql-config.yml # bỏ mã bài thử (server/test, caro/tests)
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:javascript-typescript

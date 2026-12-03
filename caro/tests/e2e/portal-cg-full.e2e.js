@@ -127,6 +127,9 @@ const STUB = `(function () {
   ok((await audit(a)).length === 0, 'thẻ tài khoản có nút CrazyGames ở 390px: 0 lỗi hiển thị');
   await a.click('#cg-login');
   ok(await waitFor(a, () => window.CaroOnline.state.me && !window.CaroOnline.state.me.guest), 'đăng nhập CrazyGames → vào tài khoản Caro');
+  // Tài khoản tạo qua CrazyGames chưa đồng ý Điều khoản dịch vụ: app hỏi một lần (hub/terms.js) – đồng ý rồi đi tiếp
+  ok(await waitFor(a, () => document.getElementById('confirm-dlg').open && /Terms of service/.test(document.getElementById('confirm-q').textContent)), 'tài khoản mới qua CrazyGames: app hỏi đồng ý Điều khoản dịch vụ');
+  await a.click('#confirm-ok');
   const m1 = await me(a);
   ok(/^cg_[a-z0-9]{8}$/.test(m1.username) && m1.name === 'Neko.77' && (m1.hosts || []).includes('crazygames'), `tài khoản mới gắn CrazyGames, tên từ username (@${m1.username}, ${m1.name})`);
   ok(await a.evaluate(() => window.__cg.includes('token:IN_GAME_AUTH') && localStorage.getItem('caro.cgUser') === 'cgU1'), 'token lấy bằng IN_GAME_AUTH; nhớ id CrazyGames của phiên');

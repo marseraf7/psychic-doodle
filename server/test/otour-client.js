@@ -1,4 +1,5 @@
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 // Dùng chung cho các bài thử giải đấu Offline (otour*.test.js): máy chủ thử, client WebSocket (giữ trang giải + áp bản vá),
 // tạo tài khoản, chờ điều kiện.
 const test = require('node:test');
@@ -49,7 +50,7 @@ let seq = 0;
 async function account() {
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
-  await c.req({ t: 'register', username: 'ot_' + (++seq), password: 'caro-pass1' }, 'welcome', undefined, 15000);
+  await c.req({ t: 'register', terms: TERMS_V, username: 'ot_' + (++seq), password: 'caro-pass1' }, 'welcome', undefined, 15000);
   return c;
 }
 const until = async (fn, ms = 3000) => { const t0 = Date.now(); while (!fn()) { if (Date.now() - t0 > ms) throw new Error('Hết giờ: ' + fn); await new Promise((r) => setTimeout(r, 10)); } };

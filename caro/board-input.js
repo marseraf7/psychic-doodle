@@ -225,10 +225,8 @@
         case '-': case '_': zoomAt(V.W / 2, V.H / 2, cam.size / 1.2); return;
         case 'c': case 'C': centerView(); return;
         case 'n': case 'N': if (!state.replay && !state.ext) openNewGame(); return;
-        default: return;
+        default: return; // zoomAt / centerView tự vẽ lại và lưu (board-view.js) – không còn việc nào sau switch
       }
-      requestDraw();
-      saveSoon();
     });
   };
 })();

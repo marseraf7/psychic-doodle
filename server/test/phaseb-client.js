@@ -3,6 +3,7 @@
  * WebSocket, đăng ký tài khoản, ghi sẵn ván vào CSDL. Không phải file *.test.js nên `npm test` không chạy riêng nó.
  */
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const WebSocket = require('ws');
 const crypto = require('crypto');
 const { start } = require('../server.js');
@@ -57,7 +58,7 @@ async function guest(url) {
 async function account(app, url, username) {
   const c = await guest(url);
   const w = c.next((m) => m.t === 'auth');
-  c.send({ t: 'register', username, password: PASS, name: username });
+  c.send({ t: 'register', terms: TERMS_V, username, password: PASS, name: username });
   await w;
   c.uid = app.hub.store.byUsername.get(username).id;
   return c;

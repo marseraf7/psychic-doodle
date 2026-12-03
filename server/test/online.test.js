@@ -1,5 +1,6 @@
 // Kiểm thử máy chủ bằng các client WebSocket thật. Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -194,13 +195,13 @@ test('mất kết nối khi đang đánh: kết nối lại vẫn ở trong phò
 
 test('tài khoản, kết bạn, trạng thái online, thách đấu Bo3 đổi bên mỗi ván', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'an_test', password: 'caro-pass1', name: 'An' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'an_test', password: 'caro-pass1', name: 'An' }, 'welcome');
   assert.strictEqual(a.me.username, 'an_test');
-  const dup = await a.req({ t: 'register', username: 'an_test', password: 'caro-pass1' }, 'error');
+  const dup = await a.req({ t: 'register', terms: TERMS_V, username: 'an_test', password: 'caro-pass1' }, 'error');
   assert.match(dup.msg, /đã có/);
 
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'binh_test', password: 'pass-abc2', name: 'Bình' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'binh_test', password: 'pass-abc2', name: 'Bình' }, 'welcome');
 
   // Đăng nhập lại bằng token.
   const a2 = await Client.open({ token: a.token });
@@ -257,9 +258,9 @@ test('tài khoản, kết bạn, trạng thái online, thách đấu Bo3 đổi 
 
 test('thách đấu ngẫu nhiên / đối thủ đi trước, từ chối và hết hạn', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'c_test', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'c_test', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'd_test', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'd_test', password: 'caro-pass1' }, 'welcome');
   await a.req({ t: 'friendAdd', username: 'd_test' }, 'friends', (m) => m.outgoing.length === 1);
   await b.req({ t: 'friendAdd', username: 'c_test' }, 'friends', (m) => m.friends.length === 1); // tự chấp nhận
 
@@ -286,18 +287,18 @@ test('thách đấu ngẫu nhiên / đối thủ đi trước, từ chối và h
 
 test('đăng nhập / liên kết Google', async () => {
   const g = await Client.open();
-  await g.req({ t: 'google', credential: 'ok:sub1:gia.bao@gmail.com:Gia Bảo' }, 'welcome', (m) => !m.me.guest);
+  await g.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub1:gia.bao@gmail.com:Gia Bảo' }, 'welcome', (m) => !m.me.guest);
   assert.strictEqual(g.me.name, 'Gia Bảo');
   assert.strictEqual(g.me.username, 'gia.bao');
   const again = await Client.open();
-  await again.req({ t: 'google', credential: 'ok:sub1:gia.bao@gmail.com:Gia Bảo' }, 'welcome', (m) => !m.me.guest);
+  await again.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub1:gia.bao@gmail.com:Gia Bảo' }, 'welcome', (m) => !m.me.guest);
   assert.strictEqual(again.me.uid, g.me.uid, 'cùng tài khoản Google -> cùng tài khoản');
 
   const u = await Client.open();
-  await u.req({ t: 'register', username: 'link_test', password: 'caro-pass1' }, 'welcome');
-  await u.req({ t: 'google', credential: 'ok:sub2:x@gmail.com:X' }, 'me');
+  await u.req({ t: 'register', terms: TERMS_V, username: 'link_test', password: 'caro-pass1' }, 'welcome');
+  await u.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub2:x@gmail.com:X' }, 'me');
   assert.strictEqual(u.me.google, true);
-  const taken = await u.req({ t: 'google', credential: 'ok:sub1:gia.bao@gmail.com:G' }, 'error');
+  const taken = await u.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub1:gia.bao@gmail.com:G' }, 'error');
   assert.match(taken.msg, /đã liên kết/);
   const bad = await (await Client.open()).req({ t: 'google', credential: 'fake' }, 'error');
   assert.match(bad.msg, /Không xác minh/);
@@ -309,7 +310,7 @@ test('khách đang trong phòng rồi đăng nhập vẫn giữ chỗ', async ()
   const b = await Client.open();
   await a.req({ t: 'createRoom', side: 'first' }, 'room');
   await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
-  await a.req({ t: 'register', username: 'mig_test', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'mig_test', password: 'caro-pass1' }, 'welcome');
   assert.ok(a.room && a.room.players.some((p) => p.id === a.me.id));
   assert.strictEqual(side(a.room, a.me.id), 1);
   a.close(); b.close();
@@ -327,7 +328,7 @@ test('bảo mật: header an toàn, chặn spam tin nhắn, token không lưu d�
   assert.strictEqual((await fetch(`http://127.0.0.1:${port}/..%2fserver%2fserver.js`)).status, 404);
 
   const u = await Client.open();
-  await u.req({ t: 'register', username: 'sec_test', password: 'caro-pass1' }, 'welcome');
+  await u.req({ t: 'register', terms: TERMS_V, username: 'sec_test', password: 'caro-pass1' }, 'welcome');
   const raw = app.store.db.prepare('SELECT hash FROM sessions').all().map((r) => r.hash);
   assert.ok(raw.length && !raw.includes(u.token), 'không lưu token gốc');
   const again = await Client.open({ token: u.token });
@@ -357,8 +358,8 @@ test('giới hạn thử sai theo từng phòng / tài khoản, không khoá c�
   assert.strictEqual(c.room.code, b.room.code);
 
   const u = await Client.open();
-  await u.req({ t: 'register', username: 'rl_one', password: 'caro-pass1' }, 'welcome');
-  await u.req({ t: 'register', username: 'rl_two', password: 'caro-pass1' }, 'welcome');
+  await u.req({ t: 'register', terms: TERMS_V, username: 'rl_one', password: 'caro-pass1' }, 'welcome');
+  await u.req({ t: 'register', terms: TERMS_V, username: 'rl_two', password: 'caro-pass1' }, 'welcome');
   const d = await Client.open();
   for (let i = 0; i < 8; i++) await d.req({ t: 'login', username: 'rl_one', password: 'sai' }, 'error');
   assert.match((await d.req({ t: 'login', username: 'rl_one', password: 'caro-pass1' }, 'error')).msg, /quá nhiều/);
@@ -379,9 +380,9 @@ test('mất kết nối trước nước đầu tiên vẫn bị xử thua', asy
 
 test('#140: cả hai cùng mất kết nối → huỷ ván (abandoned), không tính điểm, không ghi hồ sơ', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'ab_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'ab_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'ab_b', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'ab_b', password: 'caro-pass1' }, 'welcome');
   await a.req({ t: 'createRoom', side: 'first' }, 'room');
   await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
   // Đánh 10 nước: đủ MIN_RATED_MOVES để ván đủ điều kiện tính điểm nếu kết thúc bình thường.
@@ -460,9 +461,9 @@ test('#140: A rớt, B rớt rồi vào lại trước hạn → hẹn giờ c�
 
 test('Bo3: rớt mạng giữa 2 ván thì ván sau vẫn bị xử thua, không treo', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'gap_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'gap_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'gap_b', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'gap_b', password: 'caro-pass1' }, 'welcome');
   await a.req({ t: 'friendAdd', username: 'gap_b' }, 'friends', (m) => m.outgoing.length === 1);
   await b.req({ t: 'friendAdd', username: 'gap_a' }, 'friends', (m) => m.friends.length === 1);
   const inv = b.wait('invite');
@@ -481,7 +482,7 @@ test('Bo3: rớt mạng giữa 2 ván thì ván sau vẫn bị xử thua, không
 
 test('đăng xuất khi đang trong phòng thì rời phòng luôn', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'out_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'out_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
   await a.req({ t: 'createRoom', side: 'first' }, 'room');
   await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
@@ -497,7 +498,7 @@ test('đăng xuất khi đang trong phòng thì rời phòng luôn', async () =>
 test('loi-07: đăng xuất ở kết nối khác không xoá phòng đang chờ của cùng tài khoản', async () => {
   // Hai kết nối = hai lần đăng nhập riêng (hai thiết bị / hai hồ sơ trình duyệt) của cùng một tài khoản.
   const a1 = await Client.open();
-  await a1.req({ t: 'register', username: 'loi07_a', password: 'caro-pass1' }, 'welcome');
+  await a1.req({ t: 'register', terms: TERMS_V, username: 'loi07_a', password: 'caro-pass1' }, 'welcome');
   await a1.req({ t: 'createRoom', side: 'first' }, 'room');
   const code = a1.room.code, pw = a1.room.password;
   const a2 = await Client.open();
@@ -521,7 +522,7 @@ test('loi-07: đăng xuất ở kết nối khác không xoá phòng đang chờ
 
 test('loi-07: đăng xuất ở kết nối khác không bỏ hàng chờ xếp cặp của cùng tài khoản', async () => {
   const a1 = await Client.open();
-  await a1.req({ t: 'register', username: 'loi07_b', password: 'caro-pass1' }, 'welcome');
+  await a1.req({ t: 'register', terms: TERMS_V, username: 'loi07_b', password: 'caro-pass1' }, 'welcome');
   await a1.req({ t: 'quickMatch', timeLimit: -1 }, 'queue', (m) => m.state === 'searching');
   const a2 = await Client.open();
   await a2.req({ t: 'login', username: 'loi07_b', password: 'caro-pass1' }, 'welcome');
@@ -534,9 +535,9 @@ test('loi-07: đăng xuất ở kết nối khác không bỏ hàng chờ xếp 
 
 test('hồ sơ: chuỗi thua toàn cục (lstreak) chạy đối xứng chuỗi thắng ở ván hai tài khoản', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'chuoi_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'chuoi_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'chuoi_b', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'chuoi_b', password: 'caro-pass1' }, 'welcome');
   const userB = () => app.hub.store.byUsername.get('chuoi_b');
   const userA = () => app.hub.store.byUsername.get('chuoi_a');
   // Ván 1: B đầu hàng sau 2 nước (ván không tính điểm vẫn tính chuỗi — phạm vi là ván hai tài khoản)
@@ -574,7 +575,7 @@ test('hồ sơ: chuỗi thua toàn cục (lstreak) chạy đối xứng chuỗi 
 
 test('loi-07: đăng xuất ở kết nối cuối cùng vẫn rời phòng như cũ', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'loi07_c', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'loi07_c', password: 'caro-pass1' }, 'welcome');
   await a.req({ t: 'createRoom', side: 'first' }, 'room');
   await a.req({ t: 'logout' }, 'loggedOut');
   assert.strictEqual(a.room, null, 'kết nối cuối đăng xuất thì nhận room: null');
@@ -584,9 +585,9 @@ test('loi-07: đăng xuất ở kết nối cuối cùng vẫn rời phòng như
 
 test('thách đấu: vào phòng khác thì lời mời bị huỷ; đang đánh thì không gửi được', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'inv_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'inv_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'inv_b', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'inv_b', password: 'caro-pass1' }, 'welcome');
   await a.req({ t: 'friendAdd', username: 'inv_b' }, 'friends', (m) => m.outgoing.length === 1);
   await b.req({ t: 'friendAdd', username: 'inv_a' }, 'friends', (m) => m.friends.length === 1);
   const inv = b.wait('invite');
@@ -631,9 +632,9 @@ test('đồng hồ mỗi nước: hết giờ thì người đang tới lượt 
 
 test('lỗi và thông báo có mã để giao diện tự dịch; thách đấu mang theo thời gian mỗi nước', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'code_a', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'code_a', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'code_b', password: 'caro-pass1' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'code_b', password: 'caro-pass1' }, 'welcome');
   const e = await b.req({ t: 'joinRoom', code: '999999', password: '000' }, 'error');
   assert.strictEqual(e.code, 'room_not_found');
   assert.deepStrictEqual(e.args, { code: '999999' });
@@ -666,7 +667,7 @@ async function account(username, name) {
   // Mọi client test cùng 1 IP: bỏ đếm giới hạn "30 tài khoản / IP / 10 phút" giữa các bài test
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
   const c = await Client.open();
-  await c.req({ t: 'register', username, password: 'caro-pass1', name: name || username }, 'welcome');
+  await c.req({ t: 'register', terms: TERMS_V, username, password: 'caro-pass1', name: name || username }, 'welcome');
   return c;
 }
 async function befriend(a, b) {
@@ -944,7 +945,7 @@ test('Elo: đầu hàng / hoà quá sớm không tính điểm; thắng thật t
 
 test('email: giới hạn số lần lưu (chống dò email đã đăng ký); quên mật khẩu không chờ gửi thư', async () => {
   const g = await Client.open();
-  await g.req({ t: 'google', credential: 'ok:sub-mail:m@x.com:Mail' }, 'welcome');
+  await g.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub-mail:m@x.com:Mail' }, 'welcome');
   assert.strictEqual(g.me.hasPassword, false);
   for (let i = 0; i < 9; i++) await g.req({ t: 'setEmail', email: `probe${i}@x.com` }, 'me');
   await g.req({ t: 'setEmail', email: 'probe9@x.com' }, 'me');
@@ -991,19 +992,19 @@ test('xoá tài khoản: cần mật khẩu, xoá dữ liệu cá nhân, bạn b
   assert.ok([rep.x, rep.o].includes('') && [rep.x, rep.o].includes('Bạn'));
   const again = await Client.open();
   for (const k of [...app.hub.fails.keys()]) if (k.startsWith('reg:')) app.hub.fails.delete(k);
-  await again.req({ t: 'register', username: 'del_a', password: 'pass-abc2' }, 'welcome');
+  await again.req({ t: 'register', terms: TERMS_V, username: 'del_a', password: 'pass-abc2' }, 'welcome');
   assert.notStrictEqual(again.me.uid, aUid);
   [a, b, other, again].forEach((c) => c.close());
 });
 
 test('xoá tài khoản chỉ có Google: gõ lại tên đăng nhập để xác nhận', async () => {
   const g = await Client.open();
-  await g.req({ t: 'google', credential: 'ok:sub-del:del@x.com:Del' }, 'welcome');
+  await g.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub-del:del@x.com:Del' }, 'welcome');
   assert.strictEqual((await g.req({ t: 'deleteAccount', confirm: 'nham' }, 'error')).code, 'confirm_username');
   await g.req({ t: 'deleteAccount', confirm: g.me.username.toUpperCase() }, 'accountDeleted');
   // Đăng nhập lại cùng Google = tài khoản mới
   const g2 = await Client.open();
-  await g2.req({ t: 'google', credential: 'ok:sub-del:del@x.com:Del' }, 'welcome');
+  await g2.req({ t: 'google', terms: TERMS_V, credential: 'ok:sub-del:del@x.com:Del' }, 'welcome');
   assert.notStrictEqual(g2.me.uid, g.me.uid);
   [g, g2].forEach((c) => c.close());
 });

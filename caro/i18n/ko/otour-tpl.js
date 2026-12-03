@@ -22,6 +22,7 @@ window.I18N.extend('ko', {
   ot_ai_apply: '이 설정 사용',
   ot_ai_left: '오늘 남은 요청 {n}회',
   ot_ai_note: 'AI는 실수할 수 있어요. 만들기 전에 확인하세요',
+  ot_ai_privacy: '입력한 내용은 위에 표시된 AI 제공업체로 전송됩니다. 본인이나 다른 사람의 개인 데이터는 입력하지 마세요.',
   srv_ot_ai_off: '이 서버에서는 AI 도우미를 사용할 수 없어요',
   srv_ot_ai_busy: 'AI 도우미가 아직 답하는 중이에요. 잠시 기다리세요',
   srv_ot_ai_limit: '오늘 AI 요청을 다 썼어요. 내일 다시 시도하세요',

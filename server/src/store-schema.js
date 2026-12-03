@@ -1,6 +1,7 @@
 /*
  * Cấu trúc CSDL SQLite của store.js: bảng, chỉ mục, cột thêm sau (CSDL tạo từ bản cũ), và các câu lệnh dựng sẵn.
  * Bảng thêm sau chỉ cần CREATE … IF NOT EXISTS (CSDL cũ tự có khi mở): user_progress, storm_runs – store-progress.js (A5);
+ *   report_evidence, moderation_log – bằng chứng báo cáo nghiêm trọng + nhật ký xử lý nội dung (store-moderation.js, A4).
  *   host_links – liên kết Telegram / VK (store-hostlinks.js, Đợt 3).
  *   host_unlinked – mốc huỷ liên kết / xoá tài khoản của (provider, id ngoài): dữ liệu khởi chạy cũ hơn không tạo / gắn lại được.
  *   openDb(file)       – mở file (null = chỉ trong bộ nhớ), tạo bảng, thêm cột còn thiếu
@@ -77,13 +78,19 @@ const SCHEMA = `
     seen INTEGER, PRIMARY KEY (provider, ext_id));
   CREATE UNIQUE INDEX IF NOT EXISTS host_links_uid ON host_links (uid, provider);
   CREATE TABLE IF NOT EXISTS host_unlinked (provider TEXT NOT NULL, ext_id TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (provider, ext_id));
+  CREATE TABLE IF NOT EXISTS report_evidence (report_id INTEGER PRIMARY KEY, type TEXT, data BLOB, at INTEGER);
+  CREATE TABLE IF NOT EXISTS moderation_log (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER, admin TEXT, action TEXT, kind TEXT, ref TEXT,
+    target_uid TEXT, reason TEXT, report_id INTEGER);
 `;
 // Cột thêm sau (CSDL tạo từ bản cũ chưa có): đồng hồ tổng và luật khai cuộc của ván
 // Phiên đăng nhập: thông tin thiết bị (mục Thiết bị – store-sessions.js)
 // host_links.seen: mốc thời gian của dữ liệu khởi chạy dùng gần nhất (chống phát lại – store-hostlinks.js)
+// reports (A4 – báo cáo nội dung, store-moderation.js): kind / ref / note / status / resolved_* / action; báo cáo cũ = kind 'user', status 'open'
 const ADD_COLUMNS = [['games', 'clock', 'TEXT'], ['games', 'opening', 'TEXT'], ['games', 'rule', 'TEXT'],
   ['sessions', 'platform', 'TEXT'], ['sessions', 'ua', 'TEXT'], ['sessions', 'ip', 'TEXT'], ['sessions', 'seen', 'INTEGER'],
-  ['host_links', 'seen', 'INTEGER']];
+  ['host_links', 'seen', 'INTEGER'],
+  ['reports', 'kind', "TEXT DEFAULT 'user'"], ['reports', 'ref', 'TEXT'], ['reports', 'note', 'TEXT'], ['reports', 'status', "TEXT DEFAULT 'open'"],
+  ['reports', 'resolved_at', 'INTEGER'], ['reports', 'resolved_by', 'TEXT'], ['reports', 'action', 'TEXT']];
 
 function openDb(file) {
   if (file) fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -93,6 +100,8 @@ function openDb(file) {
     const has = db.prepare(`PRAGMA table_info(${table})`).all().some((c) => c.name === col);
     if (!has) db.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`);
   }
+  // Chỉ mục trên cột thêm sau: tạo SAU khi cột đã có (CSDL cũ chưa có cột lúc chạy SCHEMA)
+  db.exec('CREATE INDEX IF NOT EXISTS reports_status ON reports (status, id); CREATE INDEX IF NOT EXISTS reports_ref ON reports (kind, ref, status);');
   return db;
 }
 

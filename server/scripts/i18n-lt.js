@@ -13,7 +13,7 @@
 const fs = require('fs');
 const { loadAll, loadDir, DIR_LANGS } = require('./i18n-load.js');
 
-const CODE = { en: 'en-US', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', cs: 'cs-CZ' };
+const CODE = { en: 'en-US', ru: 'ru-RU', zh: 'zh-CN', ja: 'ja-JP', cs: 'cs-CZ', es: 'es', pt: 'pt-BR', fr: 'fr', de: 'de-DE' };
 // Bỏ các quy tắc không hợp với chuỗi giao diện ngắn (nhãn nút không cần viết hoa đầu câu / dấu chấm cuối…)
 const OFF = ['UPPERCASE_SENTENCE_START', 'PUNCTUATION_PARAGRAPH_END', 'WHITESPACE_RULE', 'DASH_RULE', 'EN_QUOTES', 'COMMA_PARENTHESIS_WHITESPACE',
   'ARROWS', 'MULTIPLICATION_SIGN', 'PLUS_MINUS', 'DOUBLE_PUNCTUATION', 'EN_UNPAIRED_BRACKETS', 'UNPAIRED_BRACKETS', 'RU_UNPAIRED_BRACKETS',
@@ -31,7 +31,7 @@ const langs = (args.find((a) => !a.startsWith('--') && !args[args.indexOf(a) - 1
 const SERVER = opt('--server', 'https://api.languagetool.org').replace(/\/+$/, '');
 const OUT = opt('--out', null);
 const LIMIT = 15000; // byte mỗi lần (dưới 20 KB)
-const WAIT = SERVER.includes('api.languagetool.org') ? 4000 : 0;
+const WAIT = new URL(SERVER).hostname === 'api.languagetool.org' ? 4000 : 0; // so tên máy chủ chính xác (CodeQL: không so chuỗi con của URL)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Gom chuỗi thành từng khối ≤ LIMIT, nhớ vị trí bắt đầu của mỗi khoá. */

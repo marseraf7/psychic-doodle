@@ -1,4 +1,5 @@
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 // C4: API công khai v1 (/api/v1/*) – từng đường dẫn, quyền riêng tư (lịch sử đấu ẩn, giải riêng tư), CORS, ETag / 304,
 // lỗi thống nhất, giới hạn theo IP, OpenAPI 3.1 khớp các đường dẫn; bản ghi ván dạng chữ (caro/game-text.js).
 const test = require('node:test');
@@ -102,7 +103,7 @@ test('API v1: hồ sơ, biểu đồ điểm, ván gần đây (theo quyền ri�
 test('API v1: giải công khai + bảng xếp hạng; giải riêng tư → 404', async () => {
   for (const k of [...ctx.app.hub.fails.keys()]) if (k.startsWith('reg:')) ctx.app.hub.fails.delete(k);
   const boss = await Client.open();
-  await boss.req({ t: 'register', username: 'boss', password: 'caro-pass1', name: 'Boss' }, 'welcome', undefined, 15000);
+  await boss.req({ t: 'register', terms: TERMS_V, username: 'boss', password: 'caro-pass1', name: 'Boss' }, 'welcome', undefined, 15000);
   const soon = Date.now() + 5 * 60 * 1000;
   const { id } = await boss.req({ t: 'tourCreate', name: 'API Cup', format: 'bracket', startsAt: soon, timeLimit: 30, offline: true,
     stages: [{ type: 'roundrobin', groups: 1, bestOf: 1, points: { w: 3, d: 1, l: 0 } }] }, 'tourCreated');

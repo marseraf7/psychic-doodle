@@ -1,0 +1,22 @@
+// Tiếng Thổ Nhĩ Kỳ (tr) – bản dịch của caro/i18n-tour-adv.js (docs/dich/tr.md, docs/van-phong-4-ngon-ngu.md). Bản dịch AI, chưa có người bản xứ soát.
+window.I18N.extend('tr', {
+  tadv_settings: 'Gelişmiş ayarlar',
+  tadv_title: 'Gelişmiş ayarlar',
+  tadv_back_quick: 'Hızlı form',
+  tadv_tab_basic: 'Temel bilgiler',
+  tadv_tab_format: 'Biçim',
+  tadv_tab_games: 'Oyunlar',
+  tadv_tab_reg: 'Kayıt ve giriş onayı',
+  tadv_tab_access: 'Görünürlük ve erişim',
+  tadv_help_basic: 'Ad ve açıklama turnuva listesinde ve turnuva sayfasında görünür.',
+  tadv_help_format: 'Bir hazır ayar seç ya da en fazla 3 aşamayı birleştir. Maç sayısı ve tahmini süre altta canlı güncellenir.',
+  tadv_help_games: 'Turnuvanın her oyunu için geçerlidir.',
+  tadv_help_reg: 'Başlangıç zamanı, oyuncu sınırı, başlamadan önce giriş onayı ve seri başı belirleme.',
+  tadv_help_access: 'Turnuvayı listede kimlerin gördüğü ve kimlerin katılabileceği.',
+  draft_reset: 'Sıfırla',
+  tour_name_required: 'Lütfen turnuvaya bir ad ver.',
+  tour_bad_max: 'Oyuncu sınırı {lo} ile {hi} arasında olmalı.',
+  est_line: '≈ {m} maç · {w} tur · yaklaşık {t} ({n} oyuncuyla)',
+  est_arena: 'Arena · {t} · en fazla {n} oyuncu',
+  est_hm: '{h} sa {m} dk',
+});

@@ -72,8 +72,10 @@
       lastHeard = Date.now();
       let m;
       try { m = JSON.parse(e.data); } catch (err) { return; }
-      if (handlers[m.t]) handlers[m.t](m);
-      for (const fn of hooks[m.t] || []) fn(m); // phần mở rộng (social.js)
+      // Tên loại tin do máy chủ gửi: tra bằng Map (không thể trỏ tới 'constructor', '__proto__'… thừa kế từ Object.prototype)
+      const handle = handlerMap().get(m.t);
+      if (typeof handle === 'function') handle(m);
+      for (const fn of hooks.get(m.t) || []) fn(m); // phần mở rộng (social.js)
     };
     ws.onclose = () => dropped(0);
   }
@@ -86,7 +88,7 @@
     old.onopen = old.onmessage = old.onclose = old.onerror = null;
     try { old.close(); } catch (e) { /* đã đóng */ }
     S.status = 'offline';
-    for (const fn of hooks.close || []) fn();
+    for (const fn of hooks.get('close') || []) fn();
     render();
     if (delay === 0) scheduleRetry();
     else { retry = 0; clearTimeout(retryTimer); retryTimer = setTimeout(connect, delay); }
@@ -129,8 +131,10 @@
   window.addEventListener('online', () => { retry = 0; connect(); });
 
   // ------------------------------------------------------------ Tin nhắn từ máy chủ
-  const hooks = {};
-  const on = (t, fn) => { (hooks[t] = hooks[t] || []).push(fn); };
+  let handlerByType = null;
+  const handlerMap = () => handlerByType || (handlerByType = new Map(Object.entries(handlers))); // dựng lần đầu khi có tin (handlers khai báo bên dưới)
+  const hooks = new Map(); // loại tin → danh sách hàm (Map: tên loại do máy chủ gửi không thể trỏ tới thuộc tính thừa kế của Object)
+  const on = (t, fn) => { if (!hooks.has(t)) hooks.set(t, []); hooks.get(t).push(fn); };
   const handlers = {
     // Biết kết nối còn sống (lastHeard); kèm PING (rtt) và số liệu máy chủ cho Cài đặt nhanh / số người online (topbar.js)
     pong(m) { m.rtt = pingOut ? Date.now() - pingOut : S.net && S.net.rtt; pingOut = 0; S.net = m; },
@@ -138,6 +142,7 @@
       S.status = 'online';
       S.me = m.me;
       S.googleClientId = m.googleClientId || '';
+      S.termsV = m.termsV || ''; // phiên bản Điều khoản dịch vụ hiện hành (gửi kèm khi đăng ký / acceptTerms)
       S.resetEnabled = !!m.resetEnabled;
       S.hostAuth = Array.isArray(m.hostAuth) ? m.hostAuth : []; // nền tảng bật đăng nhập (host-auth.js, portal-crazygames-full.js)
       if (m.me.guest) S.friends = { friends: [], incoming: [], outgoing: [] };
@@ -145,17 +150,19 @@
       render();
       checkJoinLink();
       setTimeout(ping, 300); // số liệu sảnh, PING có ngay (không chờ 10 giây)
+      askTerms();
     },
     auth(m) {
       LS.set('caro.token', m.token);
       closeDlg('auth');
       toast(T('login_ok'));
     },
-    loggedOut() {
+    loggedOut(m) {
       LS.set('caro.token', null);
       S.me = null;
       S.invites.clear();
       if (ws) ws.close(); // kết nối lại với tư cách khách
+      if (m && m.reason === 'suspended' && window.CaroModerated) window.CaroModerated.loggedOut(m.args); // đang dùng thì bị khoá (A4)
     },
     accountDeleted() {
       handlers.loggedOut();
@@ -196,7 +203,8 @@
       ctx.renderInvites();
       render();
     },
-    toast(m) { toast(srv(m)); },
+    // Bị xử lý (DSA Điều 17): hộp thông báo đủ ý + liên kết phản đối (moderated.js) thay cho toast ngắn
+    toast(m) { if (m.code === 'moderated' && window.CaroModerated) window.CaroModerated.show(m.args); else toast(srv(m)); },
     error(m) {
       // Máy chủ cũ (chưa có lệnh ping – bản web được cập nhật trước máy chủ): thôi ping, không báo lỗi cho người chơi.
       // Máy chủ cũ không gửi kèm ctx nên nhận ra bằng thời điểm: lỗi "unsupported" ngay sau một lần ping.
@@ -212,7 +220,13 @@
         return;
       }
       if (m.code === 'too_fast' && ['watch', 'profile'].includes(m.ctx)) return; // bấm dồn: bỏ qua lần thừa
+      if (m.code === 'terms_required' && m.ctx === 'google') return ctx.askGoogleTerms(); // tạo tài khoản bằng Google: hỏi đồng ý rồi gửi lại
       if (m.ctx === 'evalGet' || m.ctx === 'evalPut') return; // bộ nhớ điểm dùng chung (eval-cloud.js) chạy ngầm: không báo
+      // Tài khoản bị khoá (A4): lý do + liên kết phản đối. Phiên cũ (hello) thì bỏ token để lần sau không bị báo lại
+      if (m.code === 'account_suspended' && window.CaroModerated) {
+        if (m.ctx === 'hello') LS.set('caro.token', null);
+        return window.CaroModerated.blocked(m);
+      }
       // Mở bằng link mời: phòng công khai vào thẳng, phòng riêng (sai/thiếu mật khẩu) thì hỏi mật khẩu
       if (m.ctx === 'joinRoom' && probing) {
         const code = probing;
@@ -221,7 +235,7 @@
       }
       const target = m.ctx === 'joinRoom' && isOpen('join') ? 'join-err'
         : ['login', 'register'].includes(m.ctx) && isOpen('auth') ? 'auth-err'
-          : (window.CaroSocial && window.CaroSocial.errorTarget(m.ctx)) || (window.CaroTour && window.CaroTour.errorTarget(m.ctx)) || null;
+          : (window.CaroSocial && window.CaroSocial.errorTarget(m.ctx)) || (window.CaroReport && window.CaroReport.errorTarget(m.ctx)) || (window.CaroTour && window.CaroTour.errorTarget(m.ctx)) || null;
       if (target) $(target).textContent = srv(m);
       else toast(srv(m));
     },
@@ -364,12 +378,27 @@
   // Chính sách quyền riêng tư: trong app mở trang trên máy chủ (trình duyệt), trên web mở trang cùng thư mục
   const privacyUrl = window.CaroNative && base ? base + '/privacy.html' : 'privacy.html';
   document.querySelectorAll('.privacy-link').forEach((a) => { a.href = privacyUrl; });
+  /**
+   * Tài khoản chưa đồng ý Điều khoản dịch vụ bản hiện hành (tài khoản cũ, tạo qua Telegram / VK, hoặc điều khoản vừa đổi):
+   * hỏi MỘT lần cho mỗi tài khoản mỗi lần mở trang. Đồng ý → acceptTerms (máy chủ ghi phiên bản + thời điểm). Huỷ → vẫn dùng bình thường, lần mở sau hỏi lại.
+   */
+  let termsAskedFor = ''; // uid đã được hỏi trong lần mở trang này (đăng xuất rồi đăng nhập tài khoản khác thì hỏi tiếp)
+  function askTerms() {
+    const me = S.me;
+    if (!me || me.guest || me.terms !== false || termsAskedFor === me.uid || !S.termsV || !window.CaroConfirm) return;
+    termsAskedFor = me.uid;
+    window.CaroConfirm.ask(T('terms_update')).then((ok) => { if (ok) send({ t: 'acceptTerms', v: S.termsV }); });
+  }
+  // Điều khoản dịch vụ (terms.html): cùng chỗ với chính sách quyền riêng tư
+  document.querySelectorAll('.terms-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'terms.html'); });
   // Trang giấy phép mã nguồn mở (Rapfi GPL-3 …): như trang quyền riêng tư, app mở bản trên máy chủ
+  const contactUrl = privacyUrl.replace('privacy.html', 'contact.html'); // liên hệ + phản đối quyết định (moderated.js)
+  document.querySelectorAll('.contact-link').forEach((a) => { a.href = contactUrl; });
   document.querySelectorAll('.licenses-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'licenses.html'); });
   document.querySelectorAll('.api-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'api.html'); }); // tài liệu API (C4)
 
   window.CaroOnline = {
-    send, base, openAuth: ctx.openAuth, showBanner: ctx.showBanner, shareReplay, renderInvites: ctx.renderInvites, roomActive: ctx.roomActive, openReplay, fetchReplay, on, toast, openDlg, closeDlg, isOpen, render, srv, state: S,
+    send, base, contactUrl, openAuth: ctx.openAuth, showBanner: ctx.showBanner, shareReplay, renderInvites: ctx.renderInvites, roomActive: ctx.roomActive, openReplay, fetchReplay, on, toast, openDlg, closeDlg, isOpen, render, srv, state: S,
     /** Kết nối (khi mở Trang chủ / Xem) – chỉ sau khi đã biết có máy chủ game. */
     connect: () => { if (serverChecked) connect(); },
     get connected() { return S.status === 'online'; },

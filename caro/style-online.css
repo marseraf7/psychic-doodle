@@ -151,6 +151,8 @@ input:not([type="range"]):focus { outline: 2px solid var(--accent); outline-offs
 .tabs button.on { color: var(--text); background: rgba(127, 127, 127, 0.14); }
 .reg-only { display: none; }
 #auth-form.register .reg-only { display: flex; }
+#auth-form:not(.register) .check.reg-only { display: none; } /* .check (display: flex) đứng sau .reg-only nên thắng – ô đồng ý chỉ hiện khi Đăng ký */
+.auth-legal { margin: 0; text-align: center; }
 .or { text-align: center; color: var(--muted); font-size: var(--fs-xs); margin-bottom: 8px; }
 #google-btn, #google-link-btn { display: flex; justify-content: center; min-height: 0; }
 

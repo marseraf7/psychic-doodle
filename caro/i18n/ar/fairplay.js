@@ -1,0 +1,20 @@
+// Tiếng Ả Rập (ar) – bản dịch của caro/i18n-fairplay.js (docs/dich/ar.md).
+window.I18N.extend('ar', {
+  fp_title: 'مراجعة اللعب النزيه',
+  fp_hint: 'ألعاب للمراجعة. الأرقام للإشارة فقط: لا يُعاقَب أحد تلقائيًا، والمشرف هو من يقرر.',
+  fp_open_n: 'بانتظار المراجعة: {n} من الألعاب',
+  fp_empty: 'لا توجد ألعاب في هذه القائمة.',
+  fp_st_open: 'للمراجعة',
+  fp_st_reviewed: 'تمت مراجعتها',
+  fp_st_dismissed: 'مستبعدة',
+  fp_st_all: 'الكل',
+  fp_why_blur: 'غادر التبويب كثيرًا',
+  fp_why_tour_top: 'لوحة المقدمة في البطولة',
+  fp_why_report: 'بُلِّغ عنه بالغش',
+  fp_blur: 'غادر التبويب {n} مرات، {s} ث',
+  fp_stats: 'تطابق المحرّك {m}% · متوسط الانخفاض {l}% · الدقة {a}% ({n} نقلة)',
+  fp_analyze: 'المقارنة بالمحرّك',
+  fp_running: 'جارٍ التحليل…',
+  fp_mark_reviewed: 'تمت المراجعة',
+  fp_mark_dismissed: 'استبعاد',
+});

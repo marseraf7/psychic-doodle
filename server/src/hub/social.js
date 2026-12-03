@@ -1,7 +1,7 @@
-/* Bạn bè, lịch sử & đối đầu, chặn & báo cáo, tin nhắn bạn bè. (Xếp hạng, hồ sơ: profile.js) */
+/* Bạn bè, lịch sử & đối đầu, chặn, tin nhắn bạn bè. (Báo cáo: reports.js; xếp hạng, hồ sơ: profile.js) */
 'use strict';
 const { E, note } = require('../msg.js');
-const { REPORT_REASONS, cleanText, cleanPublicText, userPid, uidOf } = require('./shared.js');
+const { cleanPublicText, userPid, uidOf } = require('./shared.js');
 const { Flood } = require('../moderation.js');
 
 class Social {
@@ -131,24 +131,6 @@ class Social {
     this.store.touch(me);
     for (const c of this.byPid.get(conn.pid) || []) c.send({ t: 'me', me: this.meView(conn.pid) });
     if (other) conn.send(note('user_unblocked', { name: other.name }));
-  }
-
-  /** Báo cáo người chơi. Máy chủ tự đính kèm tin nhắn gần nhất giữa hai người làm bằng chứng. */
-  on_report(conn, { id, reason }) {
-    const me = this.requireUser(conn);
-    const rules = [['report:' + me.id, 10]];
-    this.limit(rules);
-    this.fail(rules);
-    if (!REPORT_REASONS.includes(reason)) throw E('bad_message');
-    const targetUid = uidOf(id) || (this.store.users.has(id) ? id : null);
-    let context = '';
-    if (targetUid) {
-      context = this.store.listDm(me.id, targetUid, null, 20)
-        .map((m) => `[${new Date(m.created).toISOString()}] ${this.store.users.get(m.sender)?.username || m.sender}: ${m.text}`).join('\n');
-    }
-    this.store.addReport(me.id, targetUid || String(id).slice(0, 40), reason, context);
-    if (reason === 'cheat' && targetUid) this.fpReport(me.id, targetUid); // hàng chờ soát chơi đẹp (fairplay.js)
-    conn.send(note('reported'));
   }
 
   on_dmSend(conn, { to, text }) {

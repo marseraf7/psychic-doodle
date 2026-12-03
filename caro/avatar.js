@@ -8,6 +8,8 @@
  *   CaroAvatar.pick()       – mở chọn ảnh, thu nhỏ, gửi lên (cần đăng nhập)
  *   CaroAvatar.clear()      – xoá ảnh
  *   CaroAvatar.view(p)      – mở xem ảnh lớn của người chơi p (của mình hay người khác đều được)
+ *   CaroAvatar.openView(src, tên, báoCáo) – khung xem ảnh lớn bất kỳ; báoCáo = { kind, ref, label } thì có nút Báo cáo
+ *                             (report.js, chỉ khi đã đăng nhập). Ảnh đại diện của người khác tự có nút (kind 'avatar').
  *
  * Bấm vào bất kỳ ảnh đại diện nào đang hiện ảnh thật (hồ sơ, tài khoản, bạn bè, thẻ người chơi trên bàn cờ…)
  * cũng mở xem lớn, trừ khi ảnh nằm trong một nút bấm (giữ nguyên hành vi của nút đó).
@@ -38,12 +40,19 @@
   let viewer = null;
   /** Đóng khung xem ảnh lớn (nếu đang mở). */
   function closeView() { if (viewer) { viewer.remove(); viewer = null; } }
-  /** Mở khung xem ảnh lớn từ đường dẫn ảnh + tên người chơi. */
-  function openView(src, name) {
+  /** Thông tin báo cáo cho ảnh đại diện ở đường dẫn src (không báo cáo ảnh của chính mình). */
+  function avReport(src, name) {
+    const m = /\/api\/avatar\/([0-9a-f]{16})/.exec(String(src));
+    const me = window.CaroOnline && window.CaroOnline.state.me;
+    if (!m || (me && (me.uid === m[1] || me.id === m[1]))) return null;
+    return { kind: 'avatar', ref: m[1], label: name || '' };
+  }
+  /** Mở khung xem ảnh lớn từ đường dẫn ảnh + tên người chơi. report: { kind, ref, label } nếu ảnh báo cáo được. */
+  function openView(src, name, report) {
     if (!src) return;
     closeView();
     viewer = document.createElement('dialog');
-    viewer.className = 'av-view';
+    viewer.className = /\/api\/timg\//.test(src) ? 'av-view wide' : 'av-view'; // ảnh trong mô tả: giữ tỉ lệ
     viewer.setAttribute('aria-label', T('av_view'));
     const fig = document.createElement('figure');
     const img = document.createElement('img');
@@ -62,6 +71,9 @@
     btn.textContent = '✕';
     btn.onclick = closeView;
     viewer.append(fig, btn);
+    // Nút Báo cáo (kind avatar / image) dưới ảnh – chỉ khi đã đăng nhập (CaroReport.btn trả '' cho khách)
+    const rp = report && window.CaroReport ? window.CaroReport.btn({ ...report, key: report.kind === 'image' ? 'report_image' : 'report_avatar' }) : '';
+    if (rp) fig.insertAdjacentHTML('beforeend', `<div class="av-report">${rp}</div>`);
     // Bấm ra ngoài khung ảnh (trúng chính phần dialog, vùng đệm) thì đóng; 'close' tự dọn dẹp.
     viewer.addEventListener('click', (e) => { if (e.target === viewer) closeView(); });
     viewer.addEventListener('close', closeView);
@@ -70,7 +82,7 @@
     btn.focus();
   }
   /** Xem ảnh lớn của người chơi p ({ id | uid, name, av }). Chưa có ảnh thì không làm gì. */
-  function view(p) { const u = url(p); if (u) openView(u, (p && p.name) || ''); }
+  function view(p) { const u = url(p); if (u) openView(u, (p && p.name) || '', avReport(u, p && p.name)); }
 
   // Bấm vào ảnh đại diện đang hiện ảnh thật → xem lớn. Ảnh nằm trong nút bấm thì để nút đó tự xử lý
   // (nút tài khoản trên thanh trên, ô chọn người chơi…), tránh phá các luồng bấm hiện có.
@@ -80,7 +92,8 @@
     if (e.target.closest('button')) return;
     e.preventDefault();
     e.stopPropagation();
-    openView(a.querySelector(':scope > img').src, a.dataset.avname || '');
+    const src = a.querySelector(':scope > img').src;
+    openView(src, a.dataset.avname || '', avReport(src, a.dataset.avname));
   });
   // Ảnh lỗi (đã xoá, mất mạng): bỏ ảnh, hiện lại chữ cái (CSP không cho thuộc tính onerror)
   document.addEventListener('error', (e) => { if (e.target.matches && e.target.matches('.avatar > img')) e.target.remove(); }, true);
@@ -155,5 +168,5 @@
 
   function clear() { window.CaroOnline.send({ t: 'avatarClear' }); }
 
-  window.CaroAvatar = { html, url, pick, clear, view, SIDE, MAX_BYTES };
+  window.CaroAvatar = { html, url, pick, clear, view, openView, SIDE, MAX_BYTES };
 })();

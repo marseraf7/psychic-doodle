@@ -22,6 +22,7 @@ window.I18N.extend('zh-Hant', {
   ot_ai_apply: '使用此設定',
   ot_ai_left: '今天還剩 {n} 次',
   ot_ai_note: 'AI 可能出錯——建立前請檢查',
+  ot_ai_privacy: '你輸入的內容會傳送給上方所示的 AI 提供者。請不要輸入你自己或他人的個人資料。',
   srv_ot_ai_off: '本伺服器未開啟 AI 助手',
   srv_ot_ai_busy: 'AI 助手還在回答上一個問題——請稍候',
   srv_ot_ai_limit: '今天的 AI 次數已用完——明天再試',

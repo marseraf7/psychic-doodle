@@ -1,0 +1,21 @@
+// Tiếng Hindi (hi) – bản dịch của caro/i18n-look.js (docs/dich/hi.md).
+window.I18N.extend('hi', {
+  board_style: 'बोर्ड',
+  board_color: 'बोर्ड का रंग',
+  board_paper: 'कागज़ (थीम के अनुसार)',
+  board_wood: 'लकड़ी',
+  board_green: 'हरा',
+  board_blue: 'नीला',
+  board_night: 'रात',
+  piece_style: 'गोटियाँ',
+  pieces_classic: 'पतले X/O',
+  pieces_bold: 'मोटे X/O',
+  pieces_stones: 'काली / सफ़ेद गोटियाँ',
+  sound_style: 'साउंड स्टाइल',
+  sound_classic: 'डिफ़ॉल्ट',
+  sound_wood: 'लकड़ी की खटखट',
+  sound_soft: 'धीमी आवाज़',
+  set_g_game: 'गेम',
+  set_g_display: 'डिस्प्ले',
+  set_g_sound: 'साउंड और नियंत्रण',
+});

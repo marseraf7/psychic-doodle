@@ -28,6 +28,8 @@
     swiss_single: () => [{ ...STAGE_DEFAULT.swiss(), advance: 8 }, { ...STAGE_DEFAULT.single(), thirdPlace: false }],
     custom: null,
   };
+  /** Hàm dựng giai đoạn của hình mẫu k: chỉ khoá của chính PRESETS và phải là hàm ('custom' là null; 'constructor'… thừa kế thì bỏ). */
+  const presetFn = (k) => (Object.prototype.hasOwnProperty.call(PRESETS, k) && typeof PRESETS[k] === 'function' ? PRESETS[k] : null);
   const presetLabel = (k) => T('fmt_' + k); // <option> chỉ hiện được chữ
   const MAX_STAGES = SE.MAX;
   const DRAFT_KEY = 'caro.tourDraft';
@@ -58,7 +60,7 @@
     try { x = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { x = null; }
     F.d = { ...blank(), ...(x && x.d) };
     F.preset = x && Object.prototype.hasOwnProperty.call(PRESETS, x.preset) ? x.preset : 'arena';
-    F.stages = x && Array.isArray(x.stages) && x.stages.length ? x.stages.slice(0, MAX_STAGES) : PRESETS[F.preset] ? PRESETS[F.preset]() : null;
+    F.stages = x && Array.isArray(x.stages) && x.stages.length ? x.stages.slice(0, MAX_STAGES) : presetFn(F.preset) ? presetFn(F.preset)() : null;
     if (F.preset === 'custom' && !F.stages) F.stages = PRESETS.groups_single();
     // Giờ bắt đầu đã qua (nháp cũ) → về mặc định
     if (!F.d.start || new Date(F.d.start).getTime() < Date.now()) F.d.start = defaultStart();
@@ -191,7 +193,7 @@
     if (form.preset) {
       form.preset.onchange = () => {
         F.preset = form.preset.value;
-        if (PRESETS[F.preset]) F.stages = PRESETS[F.preset]();
+        if (presetFn(F.preset)) F.stages = presetFn(F.preset)();
         else if (F.preset === 'custom' && !F.stages) F.stages = PRESETS.groups_single();
         drawStages();
         sync();

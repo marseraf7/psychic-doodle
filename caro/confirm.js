@@ -7,7 +7,8 @@
  * Các hộp hỏi xếp hàng nối tiếp: gọi ask() khi đang có hộp mở thì chờ hộp trước đóng mới hiện hộp sau.
  * Cùng hộp đó thay luôn prompt() / alert() gốc (cùng lý do):
  *   CaroConfirm.prompt(nội dung, giá trị sẵn, { max }) → Promise<string | null>: chữ đã nhập, null = Huỷ / đóng.
- *   CaroConfirm.info(nội dung) → Promise<void>: chỉ có nút OK.
+ *   CaroConfirm.info(nội dung, { link: { href, label } }) → Promise<void>: chỉ có nút OK; link (tuỳ chọn) là một liên kết
+ *   mở tab mới dưới nội dung (vd. trang Liên hệ để phản đối quyết định xử lý – moderated.js).
  * QUY TẮC (CLAUDE.md): không dùng confirm() / prompt() / alert() gốc ở caro/*.js – CI chặn (tests/no-native-dialogs.js).
  */
 (function () {
@@ -23,6 +24,11 @@
       if (!d) { resolve(mode === 'prompt' ? null : false); return; } // thiếu hộp (bản cũ chưa nạp kịp): an toàn là không làm
       const input = $('confirm-in');
       $('confirm-q').textContent = text;
+      const a = $('confirm-link');
+      if (a) {
+        a.hidden = !opts.link;
+        if (opts.link) { a.href = opts.link.href; a.textContent = opts.link.label; }
+      }
       $('confirm-ok').textContent = T(mode === 'info' ? 'close' : 'confirm_ok');
       $('confirm-no').textContent = T('cancel');
       $('confirm-no').hidden = mode === 'info';
@@ -51,7 +57,7 @@
   }
   const ask = (text) => open(text, 'ask');
   const prompt = (text, value, opts) => open(text, 'prompt', value, opts);
-  const info = (text) => open(text, 'info').then(() => {});
+  const info = (text, opts) => open(text, 'info', '', opts || {}).then(() => {});
 
   window.CaroConfirm = { ask, prompt, info };
 })();
