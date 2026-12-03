@@ -2,7 +2,7 @@
  * Trung tâm xử lý tin nhắn realtime, chia theo chủ đề:
  *   core.js        – trạng thái chung, kết nối, phiên, giới hạn tần suất, dọn dẹp
  *   auth.js        – tài khoản, mật khẩu, email, xoá tài khoản
- *   social.js      – bạn bè, chặn/báo cáo, tin nhắn
+ *   social.js      – bạn bè, chặn, tin nhắn (báo cáo: reports.js)
  *   history.js     – Lịch sử đấu: xem của mình / người khác theo quyền riêng tư (Công khai · Bạn bè · Chỉ mình tôi)
  *   devices.js     – Thiết bị: tài khoản đang đăng nhập ở đâu, đăng xuất từ xa
  *   profile.js     – bảng xếp hạng (chung + theo loại thời gian), trang hồ sơ người chơi
@@ -19,6 +19,9 @@
  *   tour-manage.js – khu quản trị: nhật ký, thông báo, hạt giống thủ công, lịch, sửa cài đặt, tạm dừng, đặt lại, xoá, nháp
  *   tourpush.js    – gửi cập nhật trang giải cho người đang xem (gom, chỉ gửi phần đổi)
  *   admin.js       – quản trị viên duyệt câu lạc bộ / giải đấu
+ *   reports.js     – báo cáo người + NỘI DUNG (ảnh đại diện, giới thiệu, CLB, giải, ảnh, bài nghiên cứu), bằng chứng cho lý do nghiêm trọng (A4)
+ *   money-flag.js  – gắn cờ từ khoá cá cược / tiền thật vào hàng đợi báo cáo (không chặn; A10)
+ *   reports-admin.js – quản trị viên xử lý báo cáo: bỏ qua / gỡ nội dung / khoá tài khoản, nhật ký, thông báo lý do cho người bị xử lý (A4)
  *   watch.js       – xem trực tiếp ván đang đấu, danh sách ván hay
  *   disputes.js    – ván giải đấu mất kết nối: ban tổ chức công nhận / huỷ kết quả / cho đấu lại
  *   playban.js     – chống bỏ ván: ghi cư xử, cấm tìm trận tạm thời
@@ -39,6 +42,8 @@
  *   insights.js    – Thống kê cá nhân: thắng / hoà / thua theo màu, luật, loại thời gian, sức đối thủ, khai cuộc, độ dài ván
  *   weekly-cup.js  – Giải tuần: máy chủ tự tạo một giải mỗi tuần (giờ theo múi giờ cấu hình), danh hiệu hạng 1–3
  *   host-login.js  – Đăng nhập bằng Telegram / VK Mini App: kiểm dữ liệu khởi chạy có chữ ký, liên kết / hủy liên kết
+ *   terms.js       – Đồng ý Điều khoản dịch vụ: kiểm phiên bản lúc tạo tài khoản, acceptTerms cho tài khoản cũ
+ *   data-export.js – Xuất dữ liệu cá nhân (GDPR Điều 15 / 20): exportData → một JSON mọi dữ liệu của chính mình, 1 lần / 10 phút (store-export.js)
  * Mỗi phần là một lớp chỉ chứa phương thức; ở đây gộp tất cả vào Hub.prototype.
  * Tin nhắn loại X do phương thức on_X xử lý. Không phụ thuộc thư viện WebSocket:
  * mỗi kết nối chỉ cần có conn.send(obj) và conn.ip.
@@ -84,6 +89,9 @@ const { TourScore } = require('./tour-score.js');
 const { TourManage } = require('./tour-manage.js');
 const { TourPush } = require('./tourpush.js');
 const { Admin } = require('./admin.js');
+const { Reports } = require('./reports.js'); // báo cáo người + nội dung (A4)
+const { ReportsAdmin } = require('./reports-admin.js'); // xử lý báo cáo của quản trị viên (A4)
+const { MoneyFlag } = require('./money-flag.js'); // gắn cờ từ khoá cá cược / tiền thật cho quản trị viên (A10)
 const { Watch } = require('./watch.js');
 const { Profile } = require('./profile.js');
 const { Playban } = require('./playban.js');
@@ -105,9 +113,11 @@ const { Recap } = require('./recap.js');
 const { Sources } = require('./sources.js'); // nguồn người chơi (Đợt 0)
 const { WeeklyCup } = require('./weekly-cup.js'); // giải tuần tự động (Đợt 2)
 const { HostLogin } = require('./host-login.js'); // đăng nhập bằng Telegram / VK Mini App (Đợt 3)
+const { Terms } = require('./terms.js'); // đồng ý Điều khoản dịch vụ (gói tuân thủ)
+const { DataExport } = require('./data-export.js'); // xuất dữ liệu cá nhân (gói tuân thủ)
 const { compareVersions, verifyGoogleToken } = require('./shared.js');
 
-for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin]) {
+for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Reports, ReportsAdmin, MoneyFlag, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin, Terms, DataExport]) {
   for (const name of Object.getOwnPropertyNames(part.prototype)) {
     if (name === 'constructor') continue;
     if (Object.prototype.hasOwnProperty.call(Hub.prototype, name)) throw new Error('Hub: trùng phương thức ' + name);

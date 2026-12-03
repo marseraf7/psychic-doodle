@@ -20,7 +20,12 @@ const DRAW_COOLDOWN_MS = 30 * 1000; // bị từ chối hoà thì 30 giây sau m
 const MIN_RATED_MOVES = 10;
 const MAX_RATED_PER_PAIR_DAY = 5;
 const QUICK = ['hello', 'nice', 'gg', 'rematch', 'hurry', 'oops', 'thanks', 'wow']; // câu chat nhanh trong phòng
-const REPORT_REASONS = ['spam', 'abuse', 'cheat', 'other'];
+// Lý do báo cáo. 'cheat' chỉ hợp lệ với báo cáo người (kind 'user'); 3 lý do cuối là nghiêm trọng: máy chủ chụp bằng chứng
+// lúc báo cáo và quản trị viên thấy ở đầu hàng đợi (hub/reports.js, docs/bao-cao-noi-dung.md).
+const REPORT_REASONS = ['spam', 'abuse', 'cheat', 'other', 'illegal', 'minor_safety', 'sexual'];
+const REPORT_SERIOUS = ['illegal', 'minor_safety', 'sexual'];
+// Loại đối tượng bị báo cáo: người (mặc định, đường cũ), ảnh đại diện, giới thiệu, CLB, giải trực tuyến, giải offline, ảnh tải lên, bài nghiên cứu
+const REPORT_KINDS = ['user', 'avatar', 'bio', 'club', 'tour', 'otour', 'image', 'study'];
 const EMAIL_RE = /^[^\s@<>]{1,64}@[^\s@<>]{1,190}\.[a-z]{2,24}$/i;
 const RESET_TTL_MS = 15 * 60 * 1000;
 const VERIFY_TTL_MS = 30 * 60 * 1000; // mã xác minh email có hiệu lực 30 phút
@@ -105,5 +110,5 @@ async function verifyGoogleToken(credential, clientId) {
 }
 
 module.exports = {
-  USERNAME_RE, OPENINGS, cleanTc, cleanPublicText, cleanRich, plainRich, cleanPublicName, OFFLINE_FORFEIT_MS, NEXT_GAME_MS, INVITE_TTL_MS, ROOM_IDLE_MS, SEAT_IDLE_MS, FAIL_WINDOW_MS, TIME_LIMITS, DRAW_COOLDOWN_MS, MIN_RATED_MOVES, MAX_RATED_PER_PAIR_DAY, QUICK, REPORT_REASONS, EMAIL_RE, RESET_TTL_MS, VERIFY_TTL_MS, sha256, VERIFY_MAIL, RESET_MAIL, cleanText, cleanName, userPid, uidOf, compareVersions, verifyGoogleToken,
+  USERNAME_RE, OPENINGS, cleanTc, cleanPublicText, cleanRich, plainRich, cleanPublicName, OFFLINE_FORFEIT_MS, NEXT_GAME_MS, INVITE_TTL_MS, ROOM_IDLE_MS, SEAT_IDLE_MS, FAIL_WINDOW_MS, TIME_LIMITS, DRAW_COOLDOWN_MS, MIN_RATED_MOVES, MAX_RATED_PER_PAIR_DAY, QUICK, REPORT_REASONS, REPORT_SERIOUS, REPORT_KINDS, EMAIL_RE, RESET_TTL_MS, VERIFY_TTL_MS, sha256, VERIFY_MAIL, RESET_MAIL, cleanText, cleanName, userPid, uidOf, compareVersions, verifyGoogleToken,
 };

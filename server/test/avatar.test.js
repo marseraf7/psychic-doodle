@@ -1,6 +1,7 @@
 // Kiểm thử ảnh đại diện: kiểm ảnh (avatar.js – loại theo byte đầu, kích thước, dung lượng), đổi / xoá qua WebSocket
 // (hub/avatar.js), phục vụ qua HTTP /api/avatar/<id>, xoá khi xoá tài khoản.
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -97,9 +98,9 @@ test('đổi / xoá ảnh đại diện: khách không được; ảnh phục v�
   const g = await Client.open();
   assert.strictEqual((await g.req({ t: 'avatarSet', data: b64(png(64, 64)) }, 'error')).code, 'need_account');
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'av_a', password: 'caro-pass1', name: 'A' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'av_a', password: 'caro-pass1', name: 'A' }, 'welcome');
   const b = await Client.open();
-  await b.req({ t: 'register', username: 'av_b', password: 'caro-pass1', name: 'B' }, 'welcome');
+  await b.req({ t: 'register', terms: TERMS_V, username: 'av_b', password: 'caro-pass1', name: 'B' }, 'welcome');
   await a.req({ t: 'friendAdd', username: 'av_b' }, 'friends');
   await b.req({ t: 'friendAdd', username: 'av_a' }, 'friends', (m) => m.friends.length === 1);
   assert.strictEqual(a.me.av, 0);
@@ -153,7 +154,7 @@ test('đổi / xoá ảnh đại diện: khách không được; ảnh phục v�
 
 test('đổi ảnh dồn dập: tối đa 10 lần / 10 phút', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'av_spam', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'av_spam', password: 'caro-pass1' }, 'welcome');
   for (let i = 0; i < 10; i++) await a.req({ t: 'avatarSet', data: b64(png(32 + i, 32)) }, 'toast', (m) => m.code === 'avatar_saved');
   assert.strictEqual((await a.req({ t: 'avatarSet', data: b64(png(32, 32)) }, 'error')).code, 'too_many_attempts');
   a.ws.close();

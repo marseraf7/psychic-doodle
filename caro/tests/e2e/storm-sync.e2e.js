@@ -41,6 +41,7 @@ const { audit } = require('./ui-audit');
     await sleep(150);
     await p.fill('#auth-form input[name=username]', NAME);
     await p.fill('#auth-form input[name=password]', 'caro-pass1');
+    if (tab !== 'login') await p.check('#auth-terms'); // ô đồng ý Điều khoản dịch vụ (chỉ hiện khi đăng ký)
     await p.click('#auth-submit');
     await until(() => p.evaluate(() => { const m = window.CaroOnline.state.me; return !!(m && !m.guest); }));
   }

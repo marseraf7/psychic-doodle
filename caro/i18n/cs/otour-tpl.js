@@ -22,6 +22,7 @@ window.I18N.extend('cs', {
   ot_ai_apply: 'Použít toto nastavení',
   ot_ai_left: 'Zbývající dotazy na dnes: {n}',
   ot_ai_note: 'AI se může mýlit – před vytvořením zkontroluj',
+  ot_ai_privacy: 'To, co napíšete, se odešle výše uvedenému poskytovateli AI. Nezadávejte osobní údaje své ani jiných lidí.',
   srv_ot_ai_off: 'AI asistent není na tomto serveru zapnutý',
   srv_ot_ai_busy: 'AI asistent ještě odpovídá – chvíli počkej',
   srv_ot_ai_limit: 'Na dnes už nezbývají žádné dotazy na AI – zkus to zítra',

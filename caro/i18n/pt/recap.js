@@ -1,0 +1,23 @@
+// Português (pt-BR) – bản dịch của caro/i18n-recap.js (docs/dich/pt.md).
+window.I18N.extend('pt', {
+  rc_title: 'Resumo',
+  rc_t_month: 'Mês',
+  rc_t_year: 'Ano',
+  rc_year: 'Ano {y}',
+  rc_prev: 'Período anterior',
+  rc_next: 'Próximo período',
+  rc_empty: 'Ainda não há partidas neste período.',
+  rc_dl: 'Empates / derrotas',
+  rc_streak: 'Maior sequência de vitórias',
+  rc_days: 'Dias jogados',
+  rc_pz: 'Quebra-cabeças resolvidos',
+  rc_storm: 'Recorde no Storm',
+  rc_fav_rule: 'Regra favorita: {rule} (partidas: {n})',
+  rc_fav_pool: 'Controle de tempo favorito: {pool} (partidas: {n})',
+  rc_best: 'Melhor vitória: contra {name} ({r} pontos)',
+  rc_best_anon: 'Melhor vitória: contra um oponente com rating {r}',
+  rc_opp: 'Oponente mais enfrentado: {name} (partidas: {n})',
+  rc_note: 'Com base nas partidas salvas na sua conta. Os quebra-cabeças e o Storm vêm deste dispositivo. Os nomes dos oponentes só aparecem se vocês dois compartilham o histórico de partidas publicamente. Meses, anos e dias jogados seguem o fuso horário do seu dispositivo.',
+  rc_note_local: 'Com base nas partidas salvas neste dispositivo. Meses, anos e dias jogados seguem o fuso horário do seu dispositivo.',
+  rc_share: 'Compartilhar imagem do resumo',
+});

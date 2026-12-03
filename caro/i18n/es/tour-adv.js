@@ -1,0 +1,22 @@
+// Spanish (es) – bản dịch của caro/i18n-tour-adv.js (docs/dich/es.md, docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('es', {
+  tadv_settings: 'Ajustes avanzados',
+  tadv_title: 'Ajustes avanzados',
+  tadv_back_quick: 'Formulario rápido',
+  tadv_tab_basic: 'Información básica',
+  tadv_tab_format: 'Formato',
+  tadv_tab_games: 'Partidas',
+  tadv_tab_reg: 'Inscripción y asistencia',
+  tadv_tab_access: 'Visibilidad y acceso',
+  tadv_help_basic: 'El nombre y la descripción aparecen en la lista de torneos y en la página del torneo.',
+  tadv_help_format: 'Elige un formato predefinido o combina hasta 3 fases. El número de enfrentamientos y el tiempo estimado se actualizan abajo en directo.',
+  tadv_help_games: 'Se aplica a todas las partidas del torneo.',
+  tadv_help_reg: 'Hora de inicio, máximo de jugadores, confirmación de asistencia previa al inicio y cabezas de serie.',
+  tadv_help_access: 'Quién ve el torneo en la lista y quién puede participar.',
+  draft_reset: 'Restablecer',
+  tour_name_required: 'Ponle un nombre al torneo.',
+  tour_bad_max: 'El máximo de jugadores debe estar entre {lo} y {hi}.',
+  est_line: '≈ {m} enfrentamientos · {w} rondas · unos {t} (con {n} jugadores)',
+  est_arena: 'Arena · {t} · hasta {n} jugadores',
+  est_hm: '{h} h {m} min.',
+});

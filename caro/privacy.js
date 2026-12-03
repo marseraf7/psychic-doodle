@@ -29,13 +29,17 @@
 // Mỗi lần chỉ hiện một ngôn ngữ (không chạy được JS thì hiện tất cả, như trước).
 // Chọn theo: link có #mục (vd. #delete-en từ cửa hàng ứng dụng) → ngôn ngữ đang dùng trong game → ngôn ngữ trình duyệt.
 // Ngôn ngữ thêm sau (ja, ko, cs, zh-Hant – langs.js): chỉ cần thêm <section id="<mã>" lang="…" data-label="日本語" …>, link
-// trên thanh ngôn ngữ tự thêm ở đây (không sửa dòng <nav> chung của 4 ngôn ngữ đầu).
+// trên thanh ngôn ngữ tự thêm ở đây (không sửa dòng <nav> chung của 4 ngôn ngữ đầu); ngôn ngữ còn 'hidden' thì không thêm nút.
 (function () {
   const secs = [...document.querySelectorAll('main > section[lang]')];
   const nav = document.querySelector('.langs');
   if (nav) {
+    const LG = window.CaroLangs;
     for (const s of secs) {
       if (nav.querySelector('a[href="#' + s.id + '"]')) continue;
+      // Ngôn ngữ chưa công bố (status 'hidden' – caro/langs.js): có mục trong trang (mở được bằng #<mã> để người dịch xem) nhưng
+      // chưa có nút trên thanh ngôn ngữ – chính sách quyền riêng tư dịch máy chưa duyệt không được dẫn người dùng tới
+      if (LG && LG.BY[s.id] && LG.BY[s.id].status === 'hidden') continue;
       const a = document.createElement('a');
       a.href = '#' + s.id;
       a.lang = s.lang;
@@ -54,6 +58,9 @@
     secs.forEach((s) => { s.hidden = s !== sec; });
     links.forEach((a) => a.setAttribute('aria-current', a.hash === '#' + sec.id ? 'true' : 'false'));
     document.documentElement.lang = sec.lang;
+    // Ngôn ngữ viết từ phải sang trái (ar…: langs.js có rtl): lật chiều cả trang, chữ Latin / mã giữ chiều LTR bằng <bdi>
+    const LG2 = window.CaroLangs;
+    document.documentElement.dir = LG2 && LG2.BY[sec.id] && LG2.BY[sec.id].rtl ? 'rtl' : 'ltr';
     document.title = sec.dataset.title;
     document.getElementById('back-label').textContent = sec.dataset.back;
     document.getElementById('brand-label').textContent = sec.dataset.brand;

@@ -1,0 +1,33 @@
+# Dependabot (đợt 1 chuỗi cung ứng – docs/danh-gia-cong-cu-laplace-02-12-2026.md): cảnh báo CVE + PR nâng thư viện.
+# Repo public nên miễn phí. PR của Dependabot chạy đúng CI như mọi PR; Claude review rồi merge (AGENTS.md).
+# Gom theo nhóm để ít PR: cập nhật nhỏ / vá gộp một PR; nâng bản chính (major) vẫn riêng từng cái để đọc kỹ.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /server
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      server-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /app
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      app-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 3
+    groups:
+      desktop-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

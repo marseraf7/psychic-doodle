@@ -1,0 +1,23 @@
+// Spanish (es) – bản dịch của caro/i18n-fairplay.js (docs/dich/es.md, docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('es', {
+  fp_title: 'Revisión de juego limpio',
+  fp_hint: 'Partidas por revisar. Los números son solo orientativos: no se castiga nada automáticamente, decide un administrador.',
+  fp_open_n: 'Pendientes de revisión: {n} partidas',
+  'fp_open_n|one': 'Pendiente de revisión: {n} partida',
+  fp_empty: 'No hay partidas en esta lista.',
+  fp_st_open: 'Por revisar',
+  fp_st_reviewed: 'Revisadas',
+  fp_st_dismissed: 'Descartadas',
+  fp_st_all: 'Todas',
+  fp_why_blur: 'Salió a menudo de la pestaña',
+  fp_why_tour_top: 'Primer tablero de un torneo',
+  fp_why_report: 'Denunciada por trampas',
+  fp_blur: 'salió de la pestaña {n} veces, {s} s',
+  'fp_blur|one': 'salió de la pestaña {n} vez, {s} s',
+  fp_stats: 'coincidencia con el motor {m} % · caída media {l} % · precisión {a} % ({n} jugadas)',
+  'fp_stats|one': 'coincidencia con el motor {m} % · caída media {l} % · precisión {a} % ({n} jugada)',
+  fp_analyze: 'Comparar con el motor',
+  fp_running: 'Analizando…',
+  fp_mark_reviewed: 'Revisada',
+  fp_mark_dismissed: 'Descartar',
+});

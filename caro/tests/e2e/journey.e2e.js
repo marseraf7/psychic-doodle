@@ -197,6 +197,7 @@ const { setup } = require('./helpers');
       await p.tap('#go-register'); await sleep(150);
       await p.fill('#auth-form input[name=username]', name);
       await p.fill('#auth-form input[name=password]', 'caro-pass1');
+      await p.check('#auth-terms'); // ô đồng ý Điều khoản dịch vụ (không tick sẵn)
       await p.tap('#auth-submit'); await sleep(700);
       p.uid = await p.evaluate(() => window.CaroOnline.state.me.id);
     }

@@ -92,7 +92,7 @@
   K.raceEdit = {
     scores: ['omnium', 'massstart', 'skijump', 'pursuit', 'backyard', 'poker'],
     keys: ['scoring', 'points', 'handicap', 'omnium', 'massStart', 'pursuit', 'backyard', 'poker'],
-    html: (i, c) => (HTML[c.score] ? HTML[c.score](i, c) : []),
+    html: (i, c) => (Object.prototype.hasOwnProperty.call(HTML, c.score) ? HTML[c.score](i, c) : []), // c.score từ cấu hình giải (người dùng nhập): chỉ khoá của chính HTML
     /** Giá trị mặc định khi chọn cách tính mới. Trả true nếu đã xử lý. */
     init(c, v) {
       if (!['omnium', 'massstart', 'skijump', 'pursuit', 'backyard', 'poker'].includes(v)) return false;

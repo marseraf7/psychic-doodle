@@ -13,4 +13,7 @@ main .card p, main .card li { text-align: start; hyphens: manual; }
   .api-table td:first-child { white-space: normal; overflow-wrap: anywhere; border-bottom: 0; padding-bottom: 0; font-weight: 600; }
   .api-table td:last-child { padding-top: 2px; }
 }
-.api-pre { margin: 0; padding: 12px; border-radius: 8px; background: rgba(127, 127, 127, 0.12); overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+.api-pre { direction: ltr; text-align: start; margin: 0; padding: 12px; border-radius: 8px; background: rgba(127, 127, 127, 0.12); overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+
+/* Trang RTL (ar): đường dẫn / mã trong bảng luôn đọc từ trái sang phải */
+.api-table code { direction: ltr; unicode-bidi: isolate; }

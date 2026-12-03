@@ -1,0 +1,21 @@
+// Tiếng Thổ Nhĩ Kỳ (tr) – bản dịch của caro/i18n-look.js (docs/dich/tr.md, docs/van-phong-4-ngon-ngu.md). Bản dịch AI, chưa có người bản xứ soát.
+window.I18N.extend('tr', {
+  board_style: 'Tahta',
+  board_color: 'Tahta rengi',
+  board_paper: 'Kâğıt (temayı izler)',
+  board_wood: 'Ahşap',
+  board_green: 'Yeşil',
+  board_blue: 'Mavi',
+  board_night: 'Gece',
+  piece_style: 'Taşlar',
+  pieces_classic: 'İnce X/O',
+  pieces_bold: 'Kalın X/O',
+  pieces_stones: 'Siyah / beyaz taşlar',
+  sound_style: 'Ses stili',
+  sound_classic: 'Varsayılan',
+  sound_wood: 'Ahşap tıkırtısı',
+  sound_soft: 'Yumuşak',
+  set_g_game: 'Oyun',
+  set_g_display: 'Görünüm',
+  set_g_sound: 'Ses ve kontroller',
+});

@@ -31,6 +31,7 @@ const { setup } = require('./helpers');
   await a.click('#go-register');
   await a.fill('#auth-form input[name=username]', 'dm_user');
   await a.fill('#auth-form input[name=password]', 'caro-pass1');
+  await a.check('#auth-terms');
   await a.click('#auth-submit');
   const me = await until(() => a.evaluate(() => { const m = window.CaroOnline.state.me; return m && m.username === 'dm_user' && m; }));
   ok(!!me, 'tên cũ: đã đăng ký dm_user');
