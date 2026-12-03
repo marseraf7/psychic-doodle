@@ -1,0 +1,21 @@
+// Hebrew (he) – bản dịch của caro/i18n-look.js (docs/dich/he.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('he', {
+  board_style: 'לוח',
+  board_color: 'צבע הלוח',
+  board_paper: 'נייר (לפי ערכת הנושא)',
+  board_wood: 'עץ',
+  board_green: 'ירוק',
+  board_blue: 'כחול',
+  board_night: 'לילה',
+  piece_style: 'כלים',
+  pieces_classic: 'X/O דקים',
+  pieces_bold: 'X/O עבים',
+  pieces_stones: 'אבנים שחורות / לבנות',
+  sound_style: 'סגנון צליל',
+  sound_classic: 'ברירת מחדל',
+  sound_wood: 'נקישת עץ',
+  sound_soft: 'רך',
+  set_g_game: 'משחק',
+  set_g_display: 'תצוגה',
+  set_g_sound: 'צליל ובקרה',
+});

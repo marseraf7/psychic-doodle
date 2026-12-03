@@ -1,0 +1,21 @@
+// Ukrainian (uk) – bản dịch của caro/i18n-look.js (docs/dich/uk.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('uk', {
+  board_style: 'Дошка',
+  board_color: 'Колір дошки',
+  board_paper: 'Папір (залежить від теми)',
+  board_wood: 'Дерево',
+  board_green: 'Зелена',
+  board_blue: 'Синя',
+  board_night: 'Нічна',
+  piece_style: 'Фішки',
+  pieces_classic: 'Тонкі X/O',
+  pieces_bold: 'Жирні X/O',
+  pieces_stones: 'Чорні / білі камені',
+  sound_style: 'Стиль звуку',
+  sound_classic: 'Типовий',
+  sound_wood: 'Стукіт дерева',
+  sound_soft: 'М\'який',
+  set_g_game: 'Гра',
+  set_g_display: 'Вигляд',
+  set_g_sound: 'Звук і керування',
+});

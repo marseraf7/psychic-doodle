@@ -1,0 +1,20 @@
+// Polish (pl) – bản dịch của caro/i18n-fairplay.js (docs/dich/pl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('pl', {
+  fp_title: 'Przegląd fair play',
+  fp_hint: 'Partie do sprawdzenia. Liczby mają charakter orientacyjny: nic nie jest karane automatycznie, decyduje administrator.',
+  fp_open_n: 'Czeka na przegląd – partie: {n}',
+  fp_empty: 'Brak partii na tej liście.',
+  fp_st_open: 'Do sprawdzenia',
+  fp_st_reviewed: 'Sprawdzone',
+  fp_st_dismissed: 'Odrzucone',
+  fp_st_all: 'Wszystkie',
+  fp_why_blur: 'Często opuszczał kartę',
+  fp_why_tour_top: 'Pierwsza szachownica turnieju',
+  fp_why_report: 'Zgłoszony za oszustwo',
+  fp_blur: 'opuszczono kartę {n}×, {s} s',
+  fp_stats: 'zgodność z silnikiem {m}% · średni spadek {l}% · dokładność {a}% (ruchów: {n})',
+  fp_analyze: 'Porównaj z silnikiem',
+  fp_running: 'Analizuję…',
+  fp_mark_reviewed: 'Sprawdzone',
+  fp_mark_dismissed: 'Odrzuć',
+});
