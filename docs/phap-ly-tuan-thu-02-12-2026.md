@@ -160,6 +160,21 @@ Laplace · (B) = tôi bổ sung, tài liệu Laplace không có.
 
 Tổng gói "cơ bản tuân thủ" A1–A8: **≈ 11–13 ngày công**, chia được thành 3 PR (ToS + tuổi; xuất dữ liệu + privacy; báo cáo nội dung). Mỗi PR theo skill `chia-file-hub` (mỗi tính năng một module `window.CaroXxx`, chuỗi `i18n-<chủ đề>.js` đủ 4 ngôn ngữ, tăng `CACHE`).
 
+**Tiến độ thực hiện (cập nhật 03/12/2026):**
+
+| Mục | Trạng thái | Tài liệu / chỗ làm |
+| --- | --- | --- |
+| A1 Điều khoản dịch vụ + đồng ý | Xong (PR #249) | `docs/dieu-khoan-dich-vu-02-12-2026.md` |
+| A2 Cổng tuổi | **Chưa làm** (Minh bảo để sau) | – |
+| A3 Xuất dữ liệu cá nhân | Xong (PR #249) | `server/src/hub/data-export.js`, `caro/data-export.js` |
+| A4 Báo cáo + xử lý nội dung | Xong (đợt 3): máy chủ `hub/reports*.js`, giao diện `caro/report.js`, `moderated.js`, `admin-reports.js` | `docs/bao-cao-noi-dung.md` |
+| A5 Viết lại `privacy.html` | Xong (PR #249; đợt 3 thêm dòng lưu bằng chứng 180 ngày / nhật ký 12 tháng) | `caro/privacy.html` |
+| A7 Trang liên hệ | Xong (đợt 3) | `caro/contact.html` |
+| A8 Nhãn AI | Xong (đợt 3): dòng nhắc quyền riêng tư ở trợ lý AI; **chưa** bỏ DeepSeek / OpenRouter (Minh quyết) | `caro/otour-ai.js` (`ot_ai_privacy`) |
+| A9 Cờ theo quốc gia | **Chưa làm** – cần Minh chọn nguồn GeoIP | – |
+| A10 Lọc từ khoá cá cược | Xong (đợt 3): chỉ **gắn cờ** vào hàng đợi báo cáo, không chặn lưu | `server/src/hub/money-flag.js`, `docs/bao-cao-noi-dung.md` mục 8 |
+| A11 Checklist CrazyGames Full | Xong (đợt 3) | `docs/crazygames-full-launch.md` mục 6 |
+
 ### (b) Việc cần chủ dự án
 
 | # | Việc | Mức |
