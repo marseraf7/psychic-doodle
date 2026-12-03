@@ -170,7 +170,7 @@ Mã máy chủ: `server.js` (WebSocket), `src/web.js` (HTTP: file tĩnh, ảnh x
 `clubs.js` (câu lạc bộ), `tournaments.js` (giải đấu – phần chung: tạo, đăng ký, xem), `tour-run.js` (ban tổ chức, nhịp chạy, phòng cho ván của giải, kết thúc giải),
 `arena.js` (giải Arena), `bracket.js` (giải theo giai đoạn: mở trận, ghi kết quả, chuyển giai đoạn),
 `stages.js` (logic thuần các thể thức; phần loại trực tiếp / nhánh thắng – thua ở `stages-elim.js`, vòng tròn / Thụy Sĩ / bảng điểm ở `stages-groups.js`, hằng số chung ở `stages-base.js`),
-`tourpush.js` (gửi cập nhật trang giải: gom, chỉ gửi phần đổi), `admin.js` (quản trị viên duyệt),
+`tourpush.js` (gửi cập nhật trang giải: gom, chỉ gửi phần đổi), `admin.js` (quản trị viên duyệt), `reports.js` + `reports-admin.js` (báo cáo nội dung, gỡ / khoá, thông báo lý do – kho: `src/store-moderation.js`),
 `evals.js` (bộ nhớ chấm Rapfi dùng chung – lưu trữ ở `src/evalcache.js`).
 Tin nhắn loại `X` do phương thức `on_X` xử lý.
 
@@ -403,5 +403,6 @@ Khuyên dùng cách để chính máy chủ phục vụ giao diện (link mời 
   (tài khoản, bạn bè, lịch sử vẫn còn).
 - Chỉ chạy 1 tiến trình (không chia tải nhiều máy).
 - Chưa có kiểm tra mật khẩu bị lộ (HaveIBeenPwned) và captcha – cả hai cần gọi dịch vụ ngoài.
-- Báo cáo vi phạm được lưu trong bảng `reports` của `caro.db`, chưa có trang quản trị:
-  xem bằng `sqlite3 caro.db "SELECT * FROM reports ORDER BY id DESC LIMIT 20"`.
+- Báo cáo (người + nội dung: ảnh đại diện, giới thiệu, CLB, giải, ảnh, bài nghiên cứu) lưu trong bảng `reports` của `caro.db`;
+  quản trị viên xử lý qua tin `adminReports` / `adminReportAct` / `adminModLog` (giao thức: `docs/bao-cao-noi-dung.md`).
+  Bằng chứng báo cáo nghiêm trọng (`report_evidence`) giữ 180 ngày, nhật ký xử lý (`moderation_log`) 12 tháng.

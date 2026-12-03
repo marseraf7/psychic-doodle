@@ -1,0 +1,21 @@
+// Tiếng Indonesia – bản dịch máy / AI của caro/i18n-look.js (docs/dich/id.md; docs/van-phong-4-ngon-ngu.md).
+window.I18N.extend('id', {
+  board_style: 'Papan',
+  board_color: 'Warna papan',
+  board_paper: 'Kertas (ikut tema)',
+  board_wood: 'Kayu',
+  board_green: 'Hijau',
+  board_blue: 'Biru',
+  board_night: 'Malam',
+  piece_style: 'Bidak',
+  pieces_classic: 'X/O tipis',
+  pieces_bold: 'X/O tebal',
+  pieces_stones: 'Batu hitam / putih',
+  sound_style: 'Gaya suara',
+  sound_classic: 'Bawaan',
+  sound_wood: 'Ketukan kayu',
+  sound_soft: 'Lembut',
+  set_g_game: 'Permainan',
+  set_g_display: 'Tampilan',
+  set_g_sound: 'Suara & kontrol',
+});

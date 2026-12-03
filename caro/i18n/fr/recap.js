@@ -1,0 +1,23 @@
+// Français (fr) – bản dịch của caro/i18n-recap.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
+window.I18N.extend('fr', {
+  rc_title: 'Bilan',
+  rc_t_month: 'Mois',
+  rc_t_year: 'Année',
+  rc_year: 'Année {y}',
+  rc_prev: 'Période précédente',
+  rc_next: 'Période suivante',
+  rc_empty: 'Aucune partie sur cette période pour l’instant.',
+  rc_dl: 'Nulles / défaites',
+  rc_streak: 'Plus longue série de victoires',
+  rc_days: 'Jours joués',
+  rc_pz: 'Problèmes résolus',
+  rc_storm: 'Record Storm',
+  rc_fav_rule: 'Règle préférée : {rule} ({n} parties)',
+  rc_fav_pool: 'Cadence préférée : {pool} ({n} parties)',
+  rc_best: 'Meilleure victoire : contre {name} ({r} points)',
+  rc_best_anon: 'Meilleure victoire : contre un adversaire coté {r}',
+  rc_opp: 'Adversaire le plus affronté : {name} ({n} parties)',
+  rc_note: 'D’après les parties enregistrées sur votre compte. Les problèmes et Storm viennent de cet appareil. Les noms des adversaires ne s’affichent que si vous partagez tous les deux votre historique publiquement. Les mois, les années et les jours joués suivent le fuseau horaire de votre appareil.',
+  rc_note_local: 'D’après les parties enregistrées sur cet appareil. Les mois, les années et les jours joués suivent le fuseau horaire de votre appareil.',
+  rc_share: 'Partager l’image du bilan',
+});

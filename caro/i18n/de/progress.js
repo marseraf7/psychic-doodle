@@ -1,0 +1,20 @@
+// Deutsch (de) – bản dịch của caro/i18n-progress.js (docs/dich/de.md; bản dịch máy / AI, chưa có người bản xứ soát).
+window.I18N.extend('de', {
+  sb_title: 'Aufgaben-Sturm: Wochenrangliste',
+  sb_week: 'Woche {w}. Eine neue Rangliste beginnt montags um 0:00 Uhr (vietnamesische Zeit)',
+  sb_empty: 'Diese Woche noch niemand. Spiele den Sturm, um auf die Rangliste zu kommen!',
+  sb_score: '{n} Aufgaben',
+  'sb_score|one': '{n} Aufgabe',
+  sb_me: 'Du: {n} Aufgaben, Rang {rank}',
+  'sb_me|one': 'Du: {n} Aufgabe, Rang {rank}',
+  sb_me_none: 'Du hast diese Woche keinen Sturm gespielt',
+  sb_guest: 'Melde dich an, um an der Rangliste teilzunehmen',
+  storm_rank: 'Zur Wochenrangliste hinzugefügt: Rang {rank} ({n} Aufgaben)',
+  'storm_rank|one': 'Zur Wochenrangliste hinzugefügt: Rang {rank} ({n} Aufgabe)',
+  storm_rejected: 'Dieser Durchgang wurde nicht zur Rangliste hinzugefügt',
+  storm_old_ver: 'Die Aufgaben auf diesem Gerät weichen von denen des Servers ab: Dieser Durchgang zählt nicht für die Rangliste. Lade die Seite neu, um zu aktualisieren.',
+  srv_storm_limit: 'Du hast heute {n} Stürme gespielt. Komm morgen wieder!',
+  pf_progress: 'Erfolge',
+  pf_streak: 'Tage in Folge · längste {n}',
+  pf_storm: 'Sturm-Bestwert · diese Woche {n}',
+});

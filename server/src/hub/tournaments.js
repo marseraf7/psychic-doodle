@@ -63,6 +63,7 @@ class Tournaments {
   }
 
   canSeeTour(t, uid) {
+    if (t.status === 'removed') return !!(uid && (t.creator === uid || this.isAdmin(uid))); // bị quản trị gỡ (reports-admin.js): chỉ chủ giải / quản trị viên
     if (t.creator === uid || this.isAdmin(uid) || (uid && this.player(t, uid))) return true;
     if (uid && (t.staff || []).some((x) => x.uid === uid)) return true;
     if (t.access === 'private') return !!(uid && this.queueEntry(t, uid)); // riêng tư: chỉ ban tổ chức / người chơi
@@ -283,6 +284,7 @@ class Tournaments {
     const fields = this.tourFields(me, o, now);
     this.checkSlug(fields.slug);
     const t = this.createTour(conn, me, fields, o.draft === true);
+    this.moneyFlag('tour', t.id, me.id, t.name, t.desc);
     // "Share admin access" (Challonge): các tên đăng nhập thành đồng ban tổ chức đủ quyền ngay khi tạo
     if (Array.isArray(o.admins)) this.addAdmins(t, me, o.admins);
   }
@@ -327,7 +329,7 @@ class Tournaments {
       if ((t.status === 'pending' || t.status === 'rejected' || t.status === 'draft') && !mine) continue;
       items.push(this.tourSummary(t, uid));
     }
-    const rank = { running: 0, scheduled: 1, pending: 2, draft: 2, finished: 3, cancelled: 4, rejected: 5 };
+    const rank = { running: 0, scheduled: 1, pending: 2, draft: 2, finished: 3, cancelled: 4, rejected: 5, removed: 6 };
     items.sort((a, b) => rank[a.status] - rank[b.status] ||
       (a.status === 'finished' || a.status === 'cancelled' ? b.startsAt - a.startsAt : a.startsAt - b.startsAt));
     conn.send({ t: 'tourList', items: items.slice(0, 100), now: Date.now() });

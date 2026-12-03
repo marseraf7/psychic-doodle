@@ -6,7 +6,7 @@ const Langs = require('../langs.js');
 const { hashPassword, checkPassword, dummyCheckPassword } = require('../store.js');
 const { sessionId } = require('../store-sessions.js');
 const { codeHash, codeMatches } = require('../code-hash.js');
-const { E, note } = require('../msg.js');
+const { E, note, fmt } = require('../msg.js');
 const { validZone } = require('../local-time.js');
 const { weakPassword, isOffensiveName } = require('../moderation.js');
 const { cleanPublicName, USERNAME_RE, EMAIL_RE, RESET_TTL_MS, VERIFY_TTL_MS, VERIFY_MAIL, RESET_MAIL, cleanName, userPid, uidOf, compareVersions } = require('./shared.js');
@@ -30,7 +30,14 @@ class Auth {
     }
     const oldPid = conn.pid; // C1: kết nối đã có danh tính mà gửi lại hello = đổi danh tính (chốt ở cuối hàm)
     conn.token = null;
-    const user = this.store.userByToken(token);
+    let user = this.store.userByToken(token);
+    if (user && user.suspended) {
+      // Phiên cũ của tài khoản bị khoá (khi khoá đã xoá hết phiên – đây là lưới an toàn): bỏ phiên, báo lỗi, vào như khách
+      this.store.dropSession(token);
+      const args = { reason: user.suspended.reason };
+      conn.send({ t: 'error', code: 'account_suspended', args, msg: fmt('account_suspended', args), ctx: 'hello' });
+      user = null;
+    }
     if (user) {
       conn.token = token;
       this.store.touchSession(token, { ip: conn.ip, ua: conn.ua, platform: conn.platform }); // lần hoạt động cuối của thiết bị
@@ -52,7 +59,7 @@ class Auth {
     this.welcome(conn);
   }
 
-  async on_register(conn, { username, password, name }) {
+  async on_register(conn, { username, password, name, terms }) {
     const rules = [['reg:' + conn.ip, 30]];
     this.limit(rules);
     username = String(username || '').trim().toLowerCase();
@@ -61,11 +68,12 @@ class Auth {
     if (typeof password !== 'string' || password.length < 6 || password.length > 100) throw E('short_password');
     if (weakPassword(password, username)) throw E('weak_password');
     name = cleanPublicName(name);
+    this.needTerms(terms); // phải tích đồng ý Điều khoản dịch vụ (terms.js)
     if (this.store.byUsername.has(username)) throw E('username_taken');
     this.fail(rules); // giới hạn số tài khoản tạo từ 1 IP
     const pass = await hashPassword(password);
     if (this.store.byUsername.has(username)) throw E('username_taken'); // có người lấy mất tên trong lúc băm
-    const user = this.store.createUser({ username, name: name || username, pass });
+    const user = this.store.createUser({ username, name: name || username, pass, terms: { v: terms, at: Date.now() } });
     this.loginConn(conn, user); // attach() trong loginConn sẽ gắn quyền quản trị nếu tên thuộc cấu hình (H-S4)
   }
 
@@ -93,7 +101,7 @@ class Auth {
     this.loginConn(conn, user);
   }
 
-  async on_google(conn, { credential }) {
+  async on_google(conn, { credential, terms }) {
     if (!this.googleClientId || !this.verifyGoogle) throw E('google_disabled');
     const rules = [['google:' + conn.ip, 60]];
     this.limit(rules);
@@ -115,10 +123,12 @@ class Auth {
       conn.send(note('google_linked'));
       return;
     }
+    if (!owner) this.needTerms(terms); // tạo tài khoản mới bằng Google = đồng ý Điều khoản dịch vụ (client hỏi rồi gửi lại)
     const user = owner || this.store.createUser({
       username: this.store.freeUsername((g.email || '').split('@')[0]),
       name: (cleanName(g.name) && !isOffensiveName(g.name) && cleanName(g.name)) || 'Người chơi',
       google,
+      terms: { v: terms, at: Date.now() },
     });
     this.loginConn(conn, user);
   }
@@ -276,6 +286,7 @@ class Auth {
     const u = this.findByLogin(login);
     if (u && weakPassword(password, u.username)) throw E('weak_password');
     if (!u || !this.store.checkReset(u.id, String(code || '').trim())) { this.fail(rules); throw E('reset_bad_code'); }
+    if (u.suspended) throw E('account_suspended', { reason: u.suspended.reason }); // chưa đổi mật khẩu / đăng nhập (loginConn cũng chặn)
     const pass = await hashPassword(password);
     if (this.store.users.get(u.id) !== u) throw E('reset_bad_code'); // tài khoản bị xoá trong lúc băm
     u.pass = pass;

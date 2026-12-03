@@ -103,7 +103,9 @@ test('i18n.js: chọn ngôn ngữ (trình duyệt, ?lang=, đã lưu); thiếu k
 
 test('i18n.js: hướng chữ (dir="rtl"), ngôn ngữ hidden chỉ mở bằng ?lang=, số nhiều theo Intl.PluralRules', () => {
   const NL = require('../scripts/new-lang.js');
-  const src = NL.addToLangs(fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8'), NL.cldrInfo('ar'));
+  // ar có thể đã có trong langs.js (hidden hoặc đã hiện): dựng bản thử không có ar rồi thêm lại ở trạng thái hidden
+  const without = (t, c) => t.replace(new RegExp("^    \\{ code: '" + c + "',.*\\n", 'm'), '');
+  const src = NL.addToLangs(without(fs.readFileSync(path.join(CARO, 'langs.js'), 'utf8'), 'ar'), NL.cldrInfo('ar'));
   // ar còn 'hidden': trình duyệt tiếng Ả Rập không tự chọn; ?lang=ar thì mở để người dịch xem thử
   assert.strictEqual(runI18n({ languages: ['ar-EG', 'en'], langsSrc: src }).I18N.lang, 'en');
   const ar = runI18n({ search: '?lang=ar', langsSrc: src });
@@ -234,7 +236,10 @@ test('Ngôn ngữ thư mục: biến {x}, thẻ HTML, khoảng trắng như bả
 });
 
 test('Ngôn ngữ thư mục: không sót chữ Việt / chữ Anh chưa dịch; ja, zh-Hant dùng dấu câu toàn khổ', () => {
-  const VI = /[ăâđêôơưĂÂĐÊÔƠƯ\u1ea0-\u1ef9]/;
+  // Chữ riêng của tiếng Việt. Ngôn ngữ chữ Latin có â ê ô hợp lệ (fr: être, même, côté; pt: você, tênis, avô) chỉ bắt ă đ ơ ư và
+  // chữ có dấu thanh (khối U+1EA0–1EF9 – đặc trưng tiếng Việt: ế ầ ộ…); các ngôn ngữ khác bắt cả â ê ô.
+  const VI_FULL = /[ăâđêôơưĂÂĐÊÔƠƯ\u1ea0-\u1ef9]/, VI_NARROW = /[ăđơưĂĐƠƯ\u1ea0-\u1ef9]/;
+  const CIRC = new Set(['fr', 'pt', 'es', 'de', 'tr']); // tr: â î û (kâr, hâlâ)
   const bad = [];
   for (const d of DIRS) {
     for (const [k, s0] of Object.entries(d.merged)) {
@@ -242,7 +247,7 @@ test('Ngôn ngữ thư mục: không sót chữ Việt / chữ Anh chưa dịch;
       if (en == null) continue;
       const s = s0.replace(/<[^>]+>/g, ' ').replace(/\{\w+\}/g, ' ');
       // Chữ có dấu tiếng Việt chỉ được giữ khi bản tiếng Anh cũng giữ (tên riêng: "Khá Bảnh", "Cờ Caro")
-      for (const w of s.match(/[A-Za-zÀ-ỹ]+/g) || []) if (VI.test(w) && !String(en).includes(w)) bad.push(`${d.l}.${k}: chữ Việt «${w}»`);
+      for (const w of s.match(/[A-Za-zÀ-ỹ]+/g) || []) if ((CIRC.has(d.l) ? VI_NARROW : VI_FULL).test(w) && !String(en).includes(w)) bad.push(`${d.l}.${k}: chữ Việt «${w}»`);
       // Chưa dịch: giống hệt tiếng Anh và có từ tiếng Anh viết thường (tên riêng viết hoa – "Penaldo", "Rung Động" –, viết tắt và
       // từ trong KEEP được giữ nguyên)
       const words = (s.match(/[A-Za-z][A-Za-z']{2,}/g) || []).filter((w) => !KEEP.has(w.toLowerCase()) && w !== w.toUpperCase());

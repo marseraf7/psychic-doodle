@@ -1,5 +1,6 @@
 // Kiểm thử mục Thiết bị (hub/devices.js, store-sessions.js, useragent.js). Chạy: npm test
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const WebSocket = require('ws');
@@ -110,7 +111,7 @@ test('store: phiên có thông tin thiết bị, cập nhật lần hoạt độ
 
 test('Thiết bị: xem danh sách, đăng xuất một thiết bị, đăng xuất mọi thiết bị khác', async () => {
   const pc = await Client.open({}, UA.win);
-  await pc.req({ t: 'register', username: 'dev_a', password: 'caro-pass1' }, 'welcome');
+  await pc.req({ t: 'register', terms: TERMS_V, username: 'dev_a', password: 'caro-pass1' }, 'welcome');
   const phone = await Client.open({}, UA.samsung);
   await phone.req({ t: 'login', username: 'dev_a', password: 'caro-pass1' }, 'welcome');
   const app2 = await Client.open({ client: { platform: 'ios' } }, UA.iphone);
@@ -162,7 +163,7 @@ test('Thiết bị: xem danh sách, đăng xuất một thiết bị, đăng xu�
 
 test('đổi mật khẩu: thiết bị khác đang mở bị đăng xuất ngay', async () => {
   const a = await Client.open();
-  await a.req({ t: 'register', username: 'dev_pw', password: 'caro-pass1' }, 'welcome');
+  await a.req({ t: 'register', terms: TERMS_V, username: 'dev_pw', password: 'caro-pass1' }, 'welcome');
   const b = await Client.open({ token: a.token }); // cùng phiên (2 thẻ trên cùng máy): giữ nguyên
   const c = await Client.open();
   await c.req({ t: 'login', username: 'dev_pw', password: 'caro-pass1' }, 'welcome');

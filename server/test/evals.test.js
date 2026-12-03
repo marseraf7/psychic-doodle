@@ -1,6 +1,7 @@
 // Bộ nhớ điểm dùng chung cho phân tích bằng Rapfi: khoá chuẩn (dời + 8 phép đối xứng), chỉ phát khi 2 tài khoản gửi khớp,
 // từ chối dữ liệu sai, xoá theo tài khoản, dọn; tin nhắn evalGet / evalPut qua WebSocket.
 'use strict';
+const TERMS_V = require('../src/terms.js').TERMS_VERSION; // phiên bản điều khoản: đăng ký phải kèm (hub/terms.js)
 const test = require('node:test');
 const assert = require('node:assert');
 const crypto = require('crypto');
@@ -167,7 +168,7 @@ test('evalGet / evalPut: khách hỏi được; gửi cần tài khoản ≥ 1 n
   const users = [];
   for (const name of ['ev_a', 'ev_b']) {
     const c = await client();
-    await c.req({ t: 'register', username: name, password: 'caro-pass1' }, 'welcome');
+    await c.req({ t: 'register', terms: TERMS_V, username: name, password: 'caro-pass1' }, 'welcome');
     users.push(c);
   }
   // Tài khoản mới tạo: chưa được gửi

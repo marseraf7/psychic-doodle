@@ -72,7 +72,9 @@ const ROOT = path.join(__dirname, '..', '..');
   const extra = ['es', 'fr', 'de', 'pt', 'it', 'pl', 'uk', 'tr', 'id', 'nl', 'hi', 'th', 'he', 'fa', 'sw'];
   // ngôn ngữ đã có khung (status hidden – vd. es, fr…) thì chỉ đổi status
   for (const c of extra) src = NL.setStatus(new RegExp(`code: '${c}'`).test(src) ? src : NL.addToLangs(src, NL.cldrInfo(c)), c, 'mt-draft');
-  src = NL.addToLangs(src, NL.cldrInfo('ar')); // ar còn hidden
+  // ar (RTL): hidden – nếu langs.js chưa có thì thêm; đang hiện thì ép lại hidden để thử ?lang=ar
+  src = src.replace(/^    \{ code: 'ar',.*\n/m, '');
+  src = NL.addToLangs(src, NL.cldrInfo('ar'));
   const p2 = await open('vi', '?bundle=0', src);
   await toLangPage(p2);
   r = await rows(p2);
@@ -113,6 +115,21 @@ const ROOT = path.join(__dirname, '..', '..');
   });
   ok(al.right < al.left && al.tick, 'RTL: "English" căn phải, dấu chọn bên trái ' + JSON.stringify(al));
   await shot(p3, 'lang-picker-ar-rtl-390.png');
+
+  // ---------------------------------------------------------------- 4. Trang tĩnh: ngôn ngữ hidden không có nút trên thanh, vẫn mở được bằng #<mã>
+  for (const page of ['privacy.html', 'connector.html', 'licenses.html', 'api.html']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errors.push(page + ': ' + e.message));
+    await gotoRetry(p, `http://localhost:${PORT}/${page}`, { waitUntil: 'domcontentloaded' });
+    await sleep(300);
+    const nav = await p.$$eval('.langs a', (a) => a.map((x) => x.getAttribute('href').slice(1)));
+    ok(nav.length >= 8 && ['es', 'pt', 'fr', 'de'].every((c) => !nav.includes(c)), `${page}: thanh ngôn ngữ không có es / pt / fr / de (hidden): ${nav.join(' ')}`);
+    await p.goto(`http://localhost:${PORT}/${page}#es`, { waitUntil: 'domcontentloaded' });
+    await sleep(300);
+    ok(await p.evaluate(() => { const s = document.getElementById('es'); return !!s && !s.hidden && s.lang === 'es'; }), `${page}#es: mở được mục tiếng Tây Ban Nha bằng link`);
+    await ctx.close();
+  }
 
   ok(!errors.length, 'không có lỗi JS' + (errors.length ? ': ' + errors.join(' | ') : ''));
   await finish();

@@ -1,0 +1,21 @@
+// Français (fr) – bản dịch của caro/i18n-look.js; cùng khoá, cùng biến {x} (docs/dich/fr.md).
+window.I18N.extend('fr', {
+  board_style: 'Plateau',
+  board_color: 'Couleur du plateau',
+  board_paper: 'Papier (suit le thème)',
+  board_wood: 'Bois',
+  board_green: 'Vert',
+  board_blue: 'Bleu',
+  board_night: 'Nuit',
+  piece_style: 'Pions',
+  pieces_classic: 'X/O fins',
+  pieces_bold: 'X/O gras',
+  pieces_stones: 'Pierres noires / blanches',
+  sound_style: 'Style des sons',
+  sound_classic: 'Par défaut',
+  sound_wood: 'Claquement de bois',
+  sound_soft: 'Doux',
+  set_g_game: 'Partie',
+  set_g_display: 'Affichage',
+  set_g_sound: 'Son et commandes',
+});

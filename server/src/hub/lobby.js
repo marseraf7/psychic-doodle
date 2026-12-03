@@ -112,6 +112,7 @@ class Lobby {
       const byUser = u.username.startsWith(key);
       if (!byUser && !String(u.name || '').toLowerCase().startsWith(key)) continue;
       if (meUid && u.blocked.includes(meUid)) continue;
+      if (u.suspended) continue; // tài khoản bị khoá không hiện trong tìm kiếm
       hits.push({ u, byUser, st: this.status(u.id) });
       if (hits.length >= 200) break; // tên quá chung: đủ để chọn 8 người, không duyệt hết
     }
