@@ -283,6 +283,16 @@
                 <span class="qm-status" id="qm-status" role="status"></span>
                 <button type="button" class="ghost" id="qm-cancel" data-i18n="cancel"></button>
               </div>
+              <!-- Hàng chờ có thông tin: số người hợp + dải Elo đang mở rộng; chờ lâu thì gợi ý lối thoát (match.js) – không tự huỷ hàng chờ -->
+              <p class="qm-info" id="qm-info" hidden></p>
+              <div class="qm-hint" id="qm-hint" hidden>
+                <p data-i18n="qm_slow"></p>
+                <div class="qm-hint-btns">
+                  <button type="button" class="ghost sm" id="qm-h-any" data-i18n="qm_h_any"></button>
+                  <button type="button" class="ghost sm" id="qm-h-room" data-i18n="qm_h_room"></button>
+                  <button type="button" class="ghost sm" id="qm-h-bot" data-i18n="qm_h_bot"></button>
+                </div>
+              </div>
               <p class="qm-ban" id="qm-ban" role="status" hidden></p>
               <p class="hint" data-i18n="qm_hint"></p>
             </section>
@@ -347,7 +357,7 @@
         <footer class="home-foot">
           <p class="home-about" data-i18n="home_about">Caro x Gomoku is a free, ad-free website and app for playing Caro (Vietnamese five-in-a-row) and Gomoku: play friends or matched opponents online, play against computer characters, analyse your games, solve puzzles and learn openings. Google Sign-In is used only to create and sign in to your player account.</p>
           <p class="home-credit" data-i18n="home_credit">Một sản phẩm của Chi đoàn Đại học Tổng hợp Bộ Nội vụ Liên bang Nga</p>
-          <p class="home-links"><a class="terms-link" href="terms.html" target="_blank" rel="noopener" data-i18n="terms">Terms of service</a> · <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy policy</a> · <a class="licenses-link" href="licenses.html" target="_blank" rel="noopener" data-i18n="licenses">Open-source licenses</a> · <a class="api-link" href="api.html" target="_blank" rel="noopener" data-i18n="api_docs">Public API for developers</a></p>
+          <p class="home-links"><a class="terms-link" href="terms.html" target="_blank" rel="noopener" data-i18n="terms">Terms of service</a> · <a class="privacy-link" href="privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy policy</a> · <a class="licenses-link" href="licenses.html" target="_blank" rel="noopener" data-i18n="licenses">Open-source licenses</a> · <a class="api-link" href="api.html" target="_blank" rel="noopener" data-i18n="api_docs">Public API for developers</a><span class="about-link-wrap"> · <a class="about-link" href="about.html" target="_blank" rel="noopener" data-i18n="about_app">About and app downloads</a></span></p>
         </footer>
       </div>
     </section>
@@ -556,6 +566,7 @@
       <div class="list">
         <label class="li"><span class="li-t"><span data-i18n="qs_bg"></span></span><input type="checkbox" class="tog" name="bg"></label>
         <label class="li li-range"><span class="li-t"><span data-i18n="qs_corner"></span></span><input type="range" name="corner" min="0" max="20" step="1"></label>
+        <label class="li"><span class="li-t"><span data-i18n="set_motion"></span><small data-i18n="set_motion_hint"></small></span><input type="checkbox" class="tog" name="motion"></label>
       </div>
       <h3 class="list-h" data-i18n="set_look_board"></h3>
       <div class="list">
@@ -1268,11 +1279,13 @@
   <script src="rapfi-analysis.js"></script>
   <script src="rapfi-settings.js"></script>
   <script src="rapfi-load.js"></script>
+  <script src="motion.js"></script>
   <script src="board-rotate.js"></script>
   <script src="board-view.js"></script>
   <script src="board-replay.js"></script>
   <script src="board-input.js"></script>
   <script src="premove.js"></script>
+  <script src="clock-skew.js"></script>
   <script src="app-clock.js"></script>
   <script src="app-online.js"></script>
   <script src="lang-picker.js"></script>

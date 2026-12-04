@@ -86,6 +86,23 @@
       }, OPT_CONFIRM_MS);
     }
 
+    /** Nửa RTT (ms) tới máy chủ từ lần ping gần nhất (CaroClockSkew.half kẹp 0…1000; chưa đo được thì 0). */
+    function oneWayMs() {
+      const n = net(), sk = window.CaroClockSkew;
+      return sk && n && n.state && n.state.net ? sk.half(n.state.net.rtt) : 0;
+    }
+
+    /** Đối thủ vừa rớt mạng giữa ván: báo một lần, kèm số giây còn lại trước khi mình được xử thắng (P1). */
+    function noteOppDropped(prev, room, me, watch) {
+      if (watch || !toast || room.winner) return;
+      const opp = room.players.find((p) => p.id !== me);
+      if (!opp || opp.offlineLeftMs == null) return;
+      const po = prev && prev.gameNo === room.gameNo && prev.players.find((p) => p.id === opp.id);
+      if (po && po.online === false) return; // đã báo rồi
+      const s = Math.ceil(opp.offlineLeftMs / 1000);
+      toast(T('opp_off_left', { t: Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }), 5000);
+    }
+
     /** Dựng lại bàn cờ theo trạng thái phòng từ máy chủ. */
     function applyRoom(room, me, watch) {
       const prev = state.online && state.online.room;
@@ -99,9 +116,14 @@
       state.winCells = room.winCells;
       state.pending = null;
       state.thinking = false;
+      if (room._rt == null) room._rt = performance.now(); // lúc nhận phòng: gốc đếm ngược offlineLeftMs (player-strips.js); dựng lại cùng phòng (resyncLocal) không đặt lại
+      noteOppDropped(prev, room, me, watch);
       state.online = { room, me, side: watch ? 0 : side, watch: !!watch };
-      state.clock = room.turnLeft != null && !room.winner ? { endsAt: performance.now() + room.turnLeft, local: false } : null;
-      state.clocks = room.clocks ? { ...room.clocks, running: room.winner ? 0 : room.clocks.running, at: performance.now() } : null;
+      // P6: tin phòng đã đi đường ~nửa RTT từ lúc máy chủ gửi, đồng hồ máy chủ đã chạy thêm chừng đó → trừ đi (tối đa 1 giây,
+      // chưa đo được RTT thì 0) để số hiển thị gần đồng hồ máy chủ hơn. Chỉ ảnh hưởng hiển thị – máy chủ vẫn quyết định hết giờ.
+      const half = oneWayMs();
+      state.clock = room.turnLeft != null && !room.winner ? { endsAt: performance.now() + room.turnLeft - half, local: false } : null;
+      state.clocks = room.clocks ? { ...room.clocks, running: room.winner ? 0 : room.clocks.running, at: performance.now() - half } : null;
       renderClock();
       const last = b.moves[b.moves.length - 1];
       const grew = prev && !isNewGame && room.moves.length > prev.moves.length;

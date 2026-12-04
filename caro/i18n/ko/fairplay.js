@@ -17,4 +17,5 @@ window.I18N.extend('ko', {
   fp_running: '분석 중…',
   fp_mark_reviewed: '검토 완료',
   fp_mark_dismissed: '기각',
+  fp_alarm: '경고: 지난 24시간 동안 계정 간 대국이 {n}판 있었지만 페어플레이 검토가 한 번도 완료되지 않았습니다. 서버 로그를 확인하세요.',
 });

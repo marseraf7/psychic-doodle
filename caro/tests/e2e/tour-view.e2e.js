@@ -17,7 +17,7 @@ const { setup, sleep, gotoRetry } = require('./helpers.js');
     await boss.click('[data-act="tourNew"]'); await sleep(300);
     await boss.fill('#tf input[name=name]', name);
     await boss.selectOption('#tf select[name=preset]', preset); await sleep(100);
-    await boss.check('#tf input[name=offline]');
+    await boss.$eval('#tf-more', (e) => { e.open = true; }); await boss.check('#tf input[name=offline]');
     await boss.click('#tf button.primary'); await sleep(800);
   };
   /** Nhập tỉ số cho n trận đầu đang chờ (người A thắng 2–0). */

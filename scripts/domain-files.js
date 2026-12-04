@@ -18,6 +18,9 @@ const REPLACE = [
   'docs/claude-directory/SUBMISSION.md',
   'docs/claude-directory/listing.md',
   'docs/discord-activity.md', // ví dụ Target của URL Mapping (Discord Developer Portal)
+  'caro/about.html', // canonical / og / JSON-LD của trang giới thiệu (trang tĩnh, đọc được không cần JS)
+  '.github/scripts/release-files.js', // ghi chú bản phát hành trỏ về trang tải
+  'tools/promo/trailer.js', // địa chỉ ở cảnh cuối video quảng cáo (đổi tên miền thì dựng lại video)
 ];
 
 const ADD = [

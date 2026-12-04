@@ -18,4 +18,6 @@ window.I18N.extend('zh-Hant', {
   set_g_game: '對局',
   set_g_display: '顯示',
   set_g_sound: '聲音與操作',
+  set_motion: '減少動畫',
+  set_motion_hint: '關閉落子、連線、旋轉和棋盤移動的動畫。預設跟隨裝置設定。',
 });

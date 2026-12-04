@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { Store } = require('../src/store.js');
 const { makeHandler } = require('../src/web.js');
-const { etagOf, fresh } = require('../src/static-file.js');
+const { etagOf, fresh, parseRange } = require('../src/static-file.js');
 
 const CSS = path.resolve(__dirname, '..', '..', 'caro', 'shell.css');
 
@@ -74,4 +74,33 @@ test('etagOf / fresh', () => {
   assert.ok(fresh({ headers: { 'if-none-match': '*' } }, etagOf(st), st.mtimeMs));
   assert.ok(!fresh({ headers: {} }, etagOf(st), st.mtimeMs));
   assert.ok(!fresh({ headers: { 'if-modified-since': 'không phải ngày' } }, etagOf(st), st.mtimeMs));
+});
+
+test('parseRange: một khoảng, khoảng đuôi, sai cú pháp, ngoài file', () => {
+  assert.deepStrictEqual(parseRange('bytes=0-99', 1000), [0, 99]);
+  assert.deepStrictEqual(parseRange('bytes=900-', 1000), [900, 999]);
+  assert.deepStrictEqual(parseRange('bytes=-100', 1000), [900, 999]);
+  assert.deepStrictEqual(parseRange('bytes=-5000', 1000), [0, 999]);
+  assert.deepStrictEqual(parseRange('bytes=10-99999', 1000), [10, 999], 'cuối vượt file → cắt về cuối file');
+  assert.strictEqual(parseRange(undefined, 1000), null);
+  assert.strictEqual(parseRange('bytes=0-1,5-9', 1000), null, 'nhiều khoảng → gửi cả file');
+  assert.strictEqual(parseRange('bytes=50-10', 1000), null);
+  assert.strictEqual(parseRange('items=0-1', 1000), null);
+  assert.strictEqual(parseRange('bytes=1000-', 1000), false);
+  assert.strictEqual(parseRange('bytes=-0', 1000), false);
+});
+
+test('Range qua máy chủ: 206 đúng đoạn byte, 416 khi ngoài file, HEAD báo accept-ranges', async () => {
+  const s = await serve(false);
+  try {
+    const full = fs.readFileSync(CSS);
+    const a = await get(s.port, '/shell.css', { range: 'bytes=10-29' });
+    assert.strictEqual(a.status, 206);
+    assert.strictEqual(a.headers['content-range'], `bytes 10-29/${full.length}`);
+    assert.deepStrictEqual(a.body, full.subarray(10, 30));
+    const b = await get(s.port, '/shell.css', { range: `bytes=${full.length}-` });
+    assert.strictEqual(b.status, 416);
+    const h = await get(s.port, '/shell.css', {}, 'HEAD');
+    assert.strictEqual(h.headers['accept-ranges'], 'bytes');
+  } finally { s.close(); }
 });

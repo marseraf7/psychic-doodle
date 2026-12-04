@@ -87,4 +87,10 @@ window.I18N.extend('id', {
   move_unconfirmed: 'Server belum mengonfirmasi langkahmu – papan disinkronkan ulang',
   offline_only_link: 'Salinan ini hanya untuk offline; ruang online tidak tersedia',
   unrated: 'Permainan ini tidak masuk rating (berakhir terlalu cepat, atau kalian sudah memainkan 5 permainan ber-rating hari ini)',
+  opp_off_left: 'Lawan terputus. Jika tidak kembali, kamu menang dalam {t}',
+  qm_info: 'Pemain lain yang mencari: {n} · rentang Elo ±{w}',
+  qm_slow: 'Agak lama. Coba cara lain:',
+  qm_h_any: 'Cari dengan kontrol waktu apa saja',
+  qm_h_room: 'Buka ruang publik',
+  qm_h_bot: 'Main melawan komputer sambil menunggu',
 });

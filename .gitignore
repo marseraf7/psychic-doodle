@@ -24,3 +24,6 @@ node_modules
 
 # Gói bản cổng game (server/scripts/build-portal.js) – dựng lại được, không đưa lên git
 /dist/
+
+# Video / ảnh quảng cáo dựng lại được (tools/promo/shots.js, render.js) – bản nhẹ cho trang nằm ở caro/promo/
+tools/promo/out/

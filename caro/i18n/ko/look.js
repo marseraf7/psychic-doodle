@@ -18,4 +18,6 @@ window.I18N.extend('ko', {
   set_g_game: '대국',
   set_g_display: '화면',
   set_g_sound: '소리와 조작',
+  set_motion: '움직임 줄이기',
+  set_motion_hint: '돌, 승리선, 회전, 판 이동 애니메이션을 끕니다. 기본값은 기기 설정을 따릅니다.',
 });

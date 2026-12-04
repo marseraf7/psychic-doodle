@@ -18,4 +18,6 @@ window.I18N.extend('id', {
   set_g_game: 'Permainan',
   set_g_display: 'Tampilan',
   set_g_sound: 'Suara & kontrol',
+  set_motion: 'Kurangi gerakan',
+  set_motion_hint: 'Mematikan animasi bidak, garis kemenangan, putaran, dan pergeseran papan. Secara bawaan mengikuti pengaturan perangkatmu.',
 });

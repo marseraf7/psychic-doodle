@@ -87,4 +87,10 @@ window.I18N.extend('tr', {
   move_unconfirmed: 'Sunucu hamleni onaylamadı – tahta yeniden eşitlendi',
   offline_only_link: 'Bu kopya yalnızca çevrimdışı çalışır; online odalar kullanılamıyor',
   unrated: 'Bu oyun puansız (çok erken bitti ya da bugün birbirinizle zaten 5 puanlı oyun oynadınız)',
+  opp_off_left: 'Rakibin bağlantısı koptu. Dönmezse {t} sonra kazanırsın',
+  qm_info: 'Arayan diğer oyuncular: {n} · Elo aralığı ±{w}',
+  qm_slow: 'Biraz uzun sürdü. Başka bir yol dene:',
+  qm_h_any: 'Herhangi bir süre ayarıyla ara',
+  qm_h_room: 'Herkese açık oda aç',
+  qm_h_bot: 'Beklerken bilgisayara karşı oyna',
 });

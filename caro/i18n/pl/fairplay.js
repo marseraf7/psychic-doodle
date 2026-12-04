@@ -17,4 +17,5 @@ window.I18N.extend('pl', {
   fp_running: 'Analizuję…',
   fp_mark_reviewed: 'Sprawdzone',
   fp_mark_dismissed: 'Odrzuć',
+  fp_alarm: 'Uwaga: w ciągu ostatnich 24 godzin przegląd fair play ani razu się nie zakończył (partie między kontami: {n}). Sprawdź dziennik serwera.',
 });

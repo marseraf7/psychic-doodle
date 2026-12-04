@@ -121,4 +121,8 @@ window.I18N.extend('it', {
   srv_tour_cancelled: '{name}: torneo annullato',
   srv_tour_finished: '{name}: torneo finito, campione {winner}',
   lb_unranked: 'Non sei ancora in classifica: il tuo rating è ancora incerto (deviazione {rd}, serve ≤ {need}); gioca ancora qualche partita valida',
+  tf_more: 'Altre opzioni',
+  tf_s_checkin: 'Check-in',
+  tf_s_off: 'Evento offline',
+  tf_s_desc: 'Con descrizione',
 });

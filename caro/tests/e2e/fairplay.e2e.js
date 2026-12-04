@@ -37,6 +37,9 @@ const { audit } = require('./ui-audit');
   ok(!!row && row.x_n === 2 && row.o_n === 0, `lưu kèm ván: X rời tab 2 lần trong lượt mình, O 0 (${row && row.x_n}/${row && row.o_n})`);
   ok(!!row && row.x_ms >= 1000 && row.x_ms < 5000, `tổng thời gian rời tab hợp lý (${row && row.x_ms} ms)`);
   app.store.fpEnqueue(row.share, 'report');
+  // Tiền điều kiện (P5, mục 12): ván đem so với máy cờ phải có nước thật – ván rỗng thì "trùng máy cờ N%" đúng một cách rỗng
+  const pre = app.store.fpQueue('open').find((x) => x.share === row.share);
+  ok(!!pre && pre.n >= 5, `tiền điều kiện: ván trong hàng chờ có ≥ 5 nước (đủ một đường thắng) (${pre && pre.n})`);
 
   // ---------------------------------------------------------------- Trang quản trị
   await boss.click('#tabbar [data-tab="more"]');
@@ -58,5 +61,14 @@ const { audit } = require('./ui-audit');
   await boss.click('#fp-dlg [data-fpm="reviewed"]');
   await sleep(500);
   ok(app.store.fpQueue('open').length === 0, 'Đã xem: rời hàng chờ');
+
+  // ---------------------------------------------------------------- Công tắc người chết (P5): đường soát gãy → quản trị viên thấy cảnh báo
+  app.hub.fpAlarm = { since: Date.now(), games: 12, errors: 3 };
+  await boss.click('#fp-dlg [data-fps="all"]');
+  await boss.waitForSelector('#fp-dlg [role="alert"]', { timeout: 5000 }).catch(() => {});
+  const al = await boss.evaluate(() => { const e = document.querySelector('#fp-dlg [role="alert"]'); return e ? e.textContent : ''; });
+  ok(/12/.test(al) && /chưa chạy xong/.test(al), `dải cảnh báo có số ván (${al.slice(0, 60)}…)`);
+  ok((await audit(boss, '#fp-dlg')).length === 0, 'dải cảnh báo ở 390 px: 0 lỗi hiển thị');
+  app.hub.fpAlarm = null;
   await finish();
 })();

@@ -7,7 +7,7 @@
   const esc = window.CaroApp.esc;
   const $ = (id) => document.getElementById(id);
 
-  const Q = { searching: false, since: 0, lobby: null };
+  const Q = { searching: false, since: 0, lobby: null, n: null, base: 150, step: 25, slow: 0 };
   let ticker = 0;
   let watching = false;
   // Ý định tìm trận: còn bật từ lúc bấm tìm tới khi người chơi huỷ hoặc máy chủ báo hết tìm (đã ghép /
@@ -47,7 +47,34 @@
   function tick() {
     $('qm-status').textContent = statusText();
     document.querySelectorAll('.qm-time').forEach((el) => { el.textContent = statusText(); });
+    renderInfo();
   }
+  // Hàng chờ có thông tin (P1/P2 trong docs/danh-gia-12-khai-niem-laplace-04-12-2026.md): số người hợp + dải Elo (máy chủ gửi base / step,
+  // máy mình đếm tiếp theo giây chờ); chờ quá Q.slow (máy chủ quyết: 45 giây) thì hiện thẻ gợi ý lối thoát. Hàng chờ vẫn giữ nguyên.
+  const eloWindow = () => Q.base + Q.step * Math.floor(Math.max(0, Date.now() - Q.since) / 1000);
+  function renderInfo() {
+    const on = Q.searching && Q.n != null;
+    $('qm-info').hidden = !on;
+    if (on) $('qm-info').textContent = T('qm_info', { n: Q.n, w: eloWindow() });
+    const slow = Q.searching && Q.slow > 0 && Date.now() - Q.since >= Q.slow;
+    $('qm-hint').hidden = !slow;
+    $('qm-h-any').hidden = Q.time === -1; // đang tìm mọi mức giờ rồi thì không gợi ý lại
+  }
+  $('qm-h-any').onclick = () => start(-1);
+  $('qm-h-room').onclick = () => {
+    resumeSearch = false; // mở phòng thì máy chủ tự bỏ hàng chờ; nối lại cũng không tự tìm tiếp
+    O.send({ t: 'createRoom', side: 'first', timeLimit: Q.time > 0 ? Q.time : 0, clock: Q.clock, public: true });
+  };
+  // Chơi với máy trong lúc chờ: hàng chờ vẫn chạy (thẻ nổi "đang tìm trận" ở màn chơi), ghép được thì vào phòng
+  $('qm-h-bot').onclick = () => {
+    const App = window.CaroApp, L = App.local;
+    const go = () => App.startPreset({ rule: L.rule, bot: L.bot, human: 1, moves: [] });
+    if (go() || O.roomActive()) return; // thành công, hoặc đang có ván online dở (không bỏ ngang)
+    // Máy còn giữ phòng online đã xong (vd. vừa đánh xong rồi bấm "Tìm trận khác"): rời phòng đó rồi mới vào ván với máy
+    O.send({ t: 'leaveRoom' });
+    let tries = 0;
+    const retry = setInterval(() => { if (go() || ++tries >= 10) clearInterval(retry); }, 150);
+  };
   // Đang bị cấm tìm trận (bỏ ván nhiều – server/src/hub/playban.js): máy chủ gửi số ms còn lại trong me.playban.
   // Hiện ngay dưới lưới ô kèm đếm ngược và khoá các ô – trước đây chỉ có một thông báo lúc kết nối, ô vẫn trông như
   // bình thường nên người chơi không biết mình còn bị cấm bao lâu (loi-14).
@@ -77,12 +104,14 @@
     $('qm-grid').classList.toggle('searching', Q.searching);
     $('qm-search').hidden = !Q.searching;
     $('qm-status').textContent = Q.searching ? statusText() : '';
+    renderInfo();
     $('banner-quick').textContent = T(Q.searching ? 'qm_searching_short' : 'qm_again');
     renderBan();
   }
 
   O.on('queue', (m) => {
     if (m.state === 'searching' && typeof m.timeLimit === 'number') { Q.time = m.timeLimit; Q.clock = m.clock || null; } // ô đang tìm (cả sau khi kết nối lại)
+    if (m.state === 'searching') { Q.n = m.n; Q.base = m.base || Q.base; Q.step = m.step || Q.step; Q.slow = m.slow || 0; } else Q.n = null;
     if (m.state !== 'searching') resumeSearch = false; // máy chủ đã kết thúc tìm: đã ghép, bị bỏ, hoặc đã huỷ
     setSearching(m.state === 'searching');
   });

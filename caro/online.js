@@ -396,6 +396,8 @@
   document.querySelectorAll('.contact-link').forEach((a) => { a.href = contactUrl; });
   document.querySelectorAll('.licenses-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'licenses.html'); });
   document.querySelectorAll('.api-link').forEach((a) => { a.href = privacyUrl.replace('privacy.html', 'api.html'); }); // tài liệu API (C4)
+  // Trang giới thiệu + tải app (about.html): trong app đã cài thì ẩn (đã có app rồi, không mời tải lại)
+  document.querySelectorAll('.about-link-wrap').forEach((w) => { w.hidden = !!window.CaroNative; });
 
   window.CaroOnline = {
     send, base, contactUrl, openAuth: ctx.openAuth, showBanner: ctx.showBanner, shareReplay, renderInvites: ctx.renderInvites, roomActive: ctx.roomActive, openReplay, fetchReplay, on, toast, openDlg, closeDlg, isOpen, render, srv, state: S,

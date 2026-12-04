@@ -120,4 +120,8 @@ window.I18N.extend('hi', {
   srv_tour_cancelled: '{name} रद्द हो गया',
   srv_tour_finished: '{name} खत्म हो गया – चैंपियन: {winner}',
   lb_unranked: 'अभी आपकी रैंक नहीं बनी है: आपकी रेटिंग अभी अनिश्चित है (डेविएशन {rd}, ≤ {need} चाहिए) – रेटिंग वाले कुछ और गेम खेलें',
+  tf_more: 'और विकल्प',
+  tf_s_checkin: 'चेक-इन',
+  tf_s_off: 'ऑफ़लाइन इवेंट',
+  tf_s_desc: 'विवरण जोड़ा गया',
 });

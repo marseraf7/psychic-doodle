@@ -87,4 +87,10 @@ window.I18N.extend('de', {
   move_unconfirmed: 'Der Server hat deinen Zug nicht bestätigt – das Brett wurde neu synchronisiert',
   offline_only_link: 'Diese Kopie läuft nur offline; Online-Räume sind nicht verfügbar',
   unrated: 'Diese Partie wird nicht gewertet (sie endete zu früh, oder ihr habt heute schon 5 gewertete Partien gegeneinander gespielt)',
+  opp_off_left: 'Dein Gegner ist getrennt. Kommt er nicht zurück, gewinnst du in {t}',
+  qm_info: 'Weitere Suchende: {n} · Elo-Bereich ±{w}',
+  qm_slow: 'Das dauert etwas. Versuche etwas anderes:',
+  qm_h_any: 'Mit beliebiger Bedenkzeit suchen',
+  qm_h_room: 'Öffentlichen Raum öffnen',
+  qm_h_bot: 'Gegen den Computer spielen, während du wartest',
 });

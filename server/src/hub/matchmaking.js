@@ -19,12 +19,39 @@ const MATCH_BASE = 150;
 const MATCH_STEP = 25; // điểm nới thêm mỗi giây chờ
 const LOBBY_MAX = 50;
 const SITTER_WAIT_S = 20;
+const QUEUE_SLOW_MS = 45 * 1000; // chờ quá ngần này thì giao diện gợi ý cách khác (số khởi điểm – cần đo lại, docs/danh-gia-12-khai-niem-laplace)
 
 class Matchmaking {
   // ------------------------------------------------------------ tìm trận nhanh
   queueMsg(pid) {
     const e = this.queue.get(pid);
-    return e ? { t: 'queue', state: 'searching', since: e.since, timeLimit: e.timeLimit, clock: e.clock } : { t: 'queue', state: 'idle' };
+    if (!e) return { t: 'queue', state: 'idle' };
+    e.sentN = this.queuePeers(e);
+    // n: số người KHÁC đang chờ có thể ghép về mặt giờ (không lộ ai); base/step: dải Elo = base + step × giây chờ (giao diện tự đếm tiếp);
+    // slow: chờ quá ngần này ms thì giao diện gợi ý cách khác (không huỷ hàng chờ – chỉ thêm lối thoát)
+    return { t: 'queue', state: 'searching', since: e.since, timeLimit: e.timeLimit, clock: e.clock,
+      n: e.sentN, base: MATCH_BASE, step: MATCH_STEP, slow: this.T.QUEUE_SLOW_MS || QUEUE_SLOW_MS };
+  }
+
+  /** Số người khác trong hàng chờ có thể ghép với e về mặt giờ: cùng ô, hoặc một trong hai bên chọn "sao cũng được". */
+  queuePeers(e) {
+    let n = 0;
+    for (const b of this.queue.values()) if (b !== e && (e.timeLimit === ANY || b.timeLimit === ANY || b.key === e.key)) n++;
+    return n;
+  }
+
+  /** Hàng chờ vừa đổi (có người vào / ra): ai có số người hợp khác đi thì gửi lại thông tin hàng chờ (đếm theo ô một lượt, O(n)). */
+  queueChanged() {
+    let any = 0;
+    const byKey = new Map();
+    for (const b of this.queue.values()) {
+      if (b.timeLimit === ANY) any++;
+      else byKey.set(b.key, (byKey.get(b.key) || 0) + 1);
+    }
+    for (const e of this.queue.values()) {
+      const n = e.timeLimit === ANY ? this.queue.size - 1 : byKey.get(e.key) - 1 + any;
+      if (n !== e.sentN) this.send(e.pid, this.queueMsg(e.pid));
+    }
   }
 
   /** Điểm dùng để ghép: theo loại thời gian đang tìm (pool), hoặc điểm chính. */
@@ -46,6 +73,7 @@ class Matchmaking {
     this.queue.set(conn.pid, { pid: conn.pid, timeLimit: tl, clock: ck, key, pool: tl === ANY ? null : R.poolOf({ timeLimit: tl, clock: ck }),
       since: old && old.key === key ? old.since : Date.now(), sitter: this.isSitter(conn.pid) });
     this.send(conn.pid, this.queueMsg(conn.pid));
+    this.queueChanged(); // người đang chờ khác thấy số người hợp tăng lên
     this.matchTick();
     if (this.queue.size && !this.matchTimer) {
       this.matchTimer = setInterval(() => this.safeTimer('matchTick', () => this.matchTick()), this.T.MATCH_TICK_MS);
@@ -62,6 +90,7 @@ class Matchmaking {
     if (!this.queue.delete(pid)) return;
     this.send(pid, { t: 'queue', state: 'idle' });
     if (!this.queue.size) this.stopMatching();
+    else this.queueChanged();
   }
 
   stopMatching() {

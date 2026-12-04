@@ -136,7 +136,7 @@
       let winSet = null, dim = 1;
       if (state.winCells) {
         winSet = new Set(state.winCells.map(([x, y]) => x + ',' + y));
-        const t = Math.min(1, (now - (state.winAt || 0)) / 450);
+        const t = still() ? 1 : Math.min(1, (now - (state.winAt || 0)) / 450);
         dim = 1 - 0.55 * (1 - Math.pow(1 - t, 3));
       }
       // Quân cờ (chỉ vẽ các quân trong khung nhìn).
@@ -146,7 +146,7 @@
         const [sx, sy] = toScreen(m.x, m.y);
         let scale = 1;
         if (m === last) {
-          const t = Math.min(1, (now - state.lastPlacedAt) / 160);
+          const t = still() ? 1 : Math.min(1, (now - state.lastPlacedAt) / 160);
           if (t < 1) again = true;
           scale = 0.5 + 0.5 * (1 - Math.pow(1 - t, 3));
         }
@@ -225,7 +225,7 @@
         const [ax, ay] = toScreen(a[0], a[1]);
         const [bx, by] = toScreen(b[0], b[1]);
         // Vẽ dần từ đầu tới cuối trong ~0,45 giây
-        const t = Math.min(1, (now - (state.winAt || 0)) / 450);
+        const t = still() ? 1 : Math.min(1, (now - (state.winAt || 0)) / 450);
         if (t < 1) again = true;
         const e = 1 - Math.pow(1 - t, 3);
         ctx.strokeStyle = colors.win;
@@ -331,8 +331,11 @@
     }
 
     // ------------------------------------------------------------ Camera
+    // Giảm hiệu ứng (motion.js): bỏ chuyển động thời gian, kết quả cuối giữ nguyên
+    const still = () => !!(window.CaroMotion && window.CaroMotion.reduced);
     let camAnim = null;
     function animateCamera(x, y, size) {
+      if (still()) { camAnim = null; cam.x = x; cam.y = y; if (size) cam.size = size; saveSoon(); requestDraw(); return; }
       camAnim = { from: { ...cam }, to: { x, y, size: size || cam.size }, t0: performance.now(), dur: 320 };
       requestDraw();
     }
@@ -427,7 +430,7 @@
       /** Lăn chuột / touchpad: dừng hoạt ảnh camera. */
       stopAnim() { camAnim = null; },
       /** Vuốt nhanh rồi thả: trượt tiếp theo quán tính (vx, vy: px/ms). */
-      fling(vx, vy) { inertia = { vx, vy, t: performance.now() }; },
+      fling(vx, vy) { if (!still()) inertia = { vx, vy, t: performance.now() }; },
     };
   };
 })();

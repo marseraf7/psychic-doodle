@@ -120,4 +120,8 @@ window.I18N.extend('pl', {
   srv_tour_cancelled: 'Turniej {name} został anulowany',
   srv_tour_finished: 'Turniej {name} dobiegł końca – mistrz: {winner}',
   lb_unranked: 'Nie masz jeszcze miejsca w rankingu: twój ranking jest wciąż niepewny (odchylenie {rd}, wymagane ≤ {need}) – zagraj jeszcze kilka partii rankingowych',
+  tf_more: 'Więcej opcji',
+  tf_s_checkin: 'Potwierdzenie obecności',
+  tf_s_off: 'Wydarzenie offline',
+  tf_s_desc: 'Z opisem',
 });

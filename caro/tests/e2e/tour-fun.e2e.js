@@ -19,7 +19,7 @@ const { setup, sleep } = require('./helpers.js');
   await boss.click('[data-act="tourNew"]'); await sleep(300);
   await boss.fill('#tf input[name=name]', 'Giải Vui Vẻ');
   await boss.selectOption('#tf select[name=preset]', 'single'); await sleep(100);
-  await boss.check('#tf input[name=offline]');
+  await boss.$eval('#tf-more', (e) => { e.open = true; }); await boss.check('#tf input[name=offline]');
   await boss.click('#tf button.primary'); await sleep(800);
   await boss.fill('#bulk-names', 'An\nBình\nChi\nDũng');
   await boss.click('[data-act="bulkAdd"]'); await sleep(500);

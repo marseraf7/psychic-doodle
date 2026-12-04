@@ -87,4 +87,10 @@ window.I18N.extend('fr', {
   move_unconfirmed: 'Le serveur n’a pas confirmé votre coup – le plateau a été resynchronisé',
   offline_only_link: 'Cette copie fonctionne uniquement hors ligne ; les salons en ligne ne sont pas disponibles',
   unrated: 'Cette partie n’est pas classée (elle s’est terminée trop tôt, ou vous avez déjà joué 5 parties classées l’un contre l’autre aujourd’hui)',
+  opp_off_left: 'L’adversaire s’est déconnecté. S’il ne revient pas, vous gagnez dans {t}',
+  qm_info: 'Autres joueurs en recherche : {n} · plage Elo ±{w}',
+  qm_slow: 'Ça prend du temps. Essayez autre chose :',
+  qm_h_any: 'Chercher avec toutes les cadences',
+  qm_h_room: 'Ouvrir un salon public',
+  qm_h_bot: 'Jouer contre l’ordinateur en attendant',
 });
