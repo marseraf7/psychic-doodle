@@ -87,4 +87,10 @@ window.I18N.extend('pl', {
   move_unconfirmed: 'Serwer nie potwierdził Twojego ruchu – plansza została zsynchronizowana',
   offline_only_link: 'Ta kopia działa tylko offline; pokoje online są niedostępne',
   unrated: 'Ta partia nie jest rankingowa (skończyła się zbyt wcześnie albo rozegraliście dziś już 5 partii rankingowych)',
+  opp_off_left: 'Przeciwnik został rozłączony. Jeśli nie wróci, wygrasz za {t}',
+  qm_info: 'Inni szukający: {n} · zakres Elo ±{w}',
+  qm_slow: 'To trwa dłużej. Spróbuj czegoś innego:',
+  qm_h_any: 'Szukaj z dowolnym tempem gry',
+  qm_h_room: 'Otwórz pokój publiczny',
+  qm_h_bot: 'Zagraj z komputerem, czekając',
 });

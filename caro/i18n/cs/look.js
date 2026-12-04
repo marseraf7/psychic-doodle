@@ -18,4 +18,6 @@ window.I18N.extend('cs', {
   set_g_game: 'Hra',
   set_g_display: 'Zobrazení',
   set_g_sound: 'Zvuk a ovládání',
+  set_motion: 'Omezit pohyb',
+  set_motion_hint: 'Vypne animace kamenů, vítězné čáry, otáčení a posouvání desky. Ve výchozím stavu se řídí nastavením zařízení.',
 });

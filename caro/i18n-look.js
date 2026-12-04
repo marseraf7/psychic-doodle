@@ -25,6 +25,8 @@
     set_g_game: "Ván chơi",
     set_g_display: "Hiển thị",
     set_g_sound: 'Âm thanh và thao tác',
+    set_motion: 'Giảm hiệu ứng',
+    set_motion_hint: 'Bỏ chuyển động của quân cờ, đường thắng, xoay và dời bàn cờ. Mặc định theo thiết bị của bạn.',
   });
   I.extend('en', {
     board_style: 'Board',
@@ -45,6 +47,8 @@
     set_g_game: "Game",
     set_g_display: "Display",
     set_g_sound: "Sound & controls",
+    set_motion: 'Reduce motion',
+    set_motion_hint: 'Turns off piece, winning-line, rotation and board-slide animations. Follows your device setting by default.',
   });
   I.extend('ru', {
     board_style: 'Доска',
@@ -65,6 +69,8 @@
     set_g_game: "Партия",
     set_g_display: "Внешний вид",
     set_g_sound: "Звук и управление",
+    set_motion: 'Меньше анимации',
+    set_motion_hint: 'Отключает анимацию фигур, линии победы, поворота и сдвига доски. По умолчанию — как в настройках устройства.',
   });
   I.extend('zh', {
     board_style: '棋盘',
@@ -85,5 +91,7 @@
     set_g_game: "对局",
     set_g_display: "显示",
     set_g_sound: "声音与操作",
+    set_motion: '减少动画',
+    set_motion_hint: '关闭落子、连线、旋转和棋盘移动的动画。默认跟随设备设置。',
   });
 })();

@@ -17,4 +17,5 @@ window.I18N.extend('pt', {
   fp_running: 'Analisando…',
   fp_mark_reviewed: 'Revisada',
   fp_mark_dismissed: 'Dispensar',
+  fp_alarm: 'Aviso: nas últimas 24 horas, a revisão de fair play não foi concluída em nenhuma das {n} partidas entre contas. Verifique o log do servidor.',
 });

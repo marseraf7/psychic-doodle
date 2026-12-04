@@ -18,4 +18,6 @@ window.I18N.extend('it', {
   set_g_game: 'Partita',
   set_g_display: 'Schermo',
   set_g_sound: 'Suoni e comandi',
+  set_motion: 'Riduci i movimenti',
+  set_motion_hint: 'Disattiva le animazioni di pedine, linea vincente, rotazione e scorrimento della scacchiera. Per impostazione predefinita segue l’impostazione del dispositivo.',
 });

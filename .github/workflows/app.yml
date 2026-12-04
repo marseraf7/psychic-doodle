@@ -7,13 +7,20 @@ name: App Caro (Android / iOS)
 
 on:
   push:
+    branches: ['**'] # không chạy riêng khi đẩy tag: tag v… do release.yml gọi lại
     paths: ['app/**', 'caro/**', 'server/**', '.github/workflows/app.yml']
   # PR nào cũng chạy (kể cả PR chỉ sửa tài liệu): nhánh chính bắt buộc các check này xanh mới cho merge
   pull_request:
   workflow_dispatch:
+  # Gọi từ release.yml (phát hành lên GitHub Release): chỉ dựng APK, bỏ máy ảo / iOS
+  workflow_call:
+    inputs:
+      only_build:
+        type: boolean
+        default: false
 
 concurrency:
-  group: app-${{ github.ref }}
+  group: app-${{ github.workflow }}-${{ github.ref }} # tên workflow: lượt gọi từ release.yml không huỷ lượt thường
   cancel-in-progress: true
 
 # Quyền tối thiểu cho mã thử nghiệm (đợt 1 chuỗi cung ứng): chỉ đọc nội dung repo; artifact / cache không cần quyền ghi repo
@@ -63,7 +70,7 @@ jobs:
             fi
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/caro.jks"
             echo "CARO_KEYSTORE_FILE=$RUNNER_TEMP/caro.jks" >> "$GITHUB_ENV"
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.only_build }}" != "true" ]; then
             # H-A2: chạy tay để lấy bản phát hành mà chưa có khoá ký thì phải ĐỎ – trước đây vẫn xanh và cho ra AAB chưa ký,
             # chỉ bị Google Play từ chối lúc tải lên. Push / PR thường vẫn chỉ cảnh báo (nhánh chính không đỏ khi chưa đặt khoá).
             echo "::error::Lượt dựng phát hành (chạy tay) nhưng chưa có khoá ký CARO_KEYSTORE_BASE64 – đặt đủ 4 Secrets CARO_KEYSTORE_* / CARO_KEY_* (app/README.md)."
@@ -100,6 +107,7 @@ jobs:
     # Android 14 (API 34) và Android 15 (API 35 – bắt buộc tràn viền): kiểm tra thanh hệ thống, bàn phím
     name: Android ${{ matrix.api }} – chơi chéo app ⟷ web trên máy ảo
     # Ghim 24.04: ubuntu-latest đã lên 26.04, Playwright 1.56.1 không cài được trình duyệt trên bản này
+    if: ${{ !inputs.only_build }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
@@ -182,6 +190,7 @@ jobs:
 
   ios:
     name: iOS – dựng cho máy ảo + mở thử
+    if: ${{ !inputs.only_build }}
     runs-on: macos-latest
     timeout-minutes: 40
     env:

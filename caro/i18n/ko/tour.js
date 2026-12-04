@@ -120,4 +120,8 @@ window.I18N.extend('ko', {
   srv_tour_cancelled: '{name}이(가) 취소됐어요',
   srv_tour_finished: '{name} 종료 – 우승: {winner}',
   lb_unranked: '아직 순위에 없어요. 레이팅이 아직 불확실해요 (편차 {rd}, ≤ {need} 필요). 레이팅 대국을 몇 판 더 두세요',
+  tf_more: '추가 옵션',
+  tf_s_checkin: '체크인',
+  tf_s_off: '오프라인 대회',
+  tf_s_desc: '설명 있음',
 });

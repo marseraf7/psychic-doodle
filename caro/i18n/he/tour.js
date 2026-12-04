@@ -120,4 +120,8 @@ window.I18N.extend('he', {
   srv_tour_cancelled: '{name} בוטל',
   srv_tour_finished: '{name} הסתיים – אלוף: {winner}',
   lb_unranked: 'אינך מדורג עדיין: הדירוג שלך עדיין לא בטוח (סטייה {rd}, נדרש ≤ {need}) – שחקו עוד כמה משחקים מדורגים',
+  tf_more: 'אפשרויות נוספות',
+  tf_s_checkin: 'צ\'ק-אין',
+  tf_s_off: 'אירוע פיזי',
+  tf_s_desc: 'יש תיאור',
 });

@@ -20,4 +20,5 @@ window.I18N.extend('es', {
   fp_running: 'Analizando…',
   fp_mark_reviewed: 'Revisada',
   fp_mark_dismissed: 'Descartar',
+  fp_alarm: 'Aviso: en las últimas 24 horas la revisión de juego limpio no se completó en ninguna de las {n} partidas entre cuentas. Revisa el registro del servidor.',
 });

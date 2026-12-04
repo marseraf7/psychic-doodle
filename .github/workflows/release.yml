@@ -1,0 +1,71 @@
+# Phát hành bản tải về cho trang giới thiệu (caro/about.html): APK Android + bộ cài Windows / macOS / Linux lên GitHub Release.
+# Cách dùng: đẩy tag  git tag v1.0.0 && git push origin v1.0.0  – hoặc chạy tay (Actions → Phát hành → Run workflow, nhập tag).
+# Tên file cố định (Caro-Android.apk, Caro-Windows-x64-setup.exe…) để link
+#   https://github.com/marseraf7/psychic-doodle/releases/latest/download/<tên>
+# luôn trỏ tới bản mới nhất mà không phải sửa trang.
+# Chưa ký: Android dùng APK đã ký nếu có đủ Secrets CARO_KEYSTORE_* (app/README.md), không thì APK debug (cài được, nhưng mỗi
+# lần phát hành khoá debug khác nhau → phải gỡ bản cũ trước); Windows / macOS chưa có chứng chỉ → hệ điều hành cảnh báo
+# (trang giới thiệu có hướng dẫn mở).
+name: Phát hành
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag phát hành (vd. v1.0.0) – tạo mới ở commit đang chọn nếu chưa có'
+        required: true
+
+concurrency:
+  group: release-${{ github.ref }}-${{ inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  # Kiểm tag trước khi dựng (dựng desktop mất cả tiếng – sai tag thì báo ngay)
+  check:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - run: |
+          echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$' || { echo "::error::Tag phải dạng v1.2.3 (nhận: $TAG)"; exit 1; }
+
+  android:
+    needs: check
+    uses: ./.github/workflows/app.yml
+    with:
+      only_build: true
+    secrets: inherit
+
+  desktop:
+    needs: check
+    uses: ./.github/workflows/desktop.yml
+    secrets: inherit
+
+  publish:
+    name: Đăng GitHub Release
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # tạo Release + tải file lên
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          path: dl
+      - name: Đổi sang tên cố định + mã băm
+        run: node .github/scripts/release-files.js dl out
+      - name: Tạo Release (hoặc cập nhật file nếu tag đã có Release)
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* --target "$GITHUB_SHA" --title "Caro x Gomoku $TAG" --notes-file out.notes.md
+          fi

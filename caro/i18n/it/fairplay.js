@@ -18,4 +18,5 @@ window.I18N.extend('it', {
   fp_running: 'Analisi in corso…',
   fp_mark_reviewed: 'Controllata',
   fp_mark_dismissed: 'Archivia',
+  fp_alarm: 'Attenzione: nelle ultime 24 ore il controllo del fair play non è stato completato per nessuna delle {n} partite tra account. Controlla il log del server.',
 });

@@ -17,4 +17,5 @@ window.I18N.extend('cs', {
   fp_running: 'Analyzuji…',
   fp_mark_reviewed: 'Zkontrolováno',
   fp_mark_dismissed: 'Zamítnout',
+  fp_alarm: 'Upozornění: za posledních 24 hodin se kontrola fair play ani jednou nedokončila (partií mezi účty: {n}). Zkontrolujte protokol serveru.',
 });

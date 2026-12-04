@@ -425,6 +425,14 @@ body.replay #banner { display: none; }
 /* Đang bị cấm tìm trận (bỏ ván nhiều): dòng nhắc + đếm ngược ngay dưới lưới ô (match.js) */
 .qm-ban { margin: 6px 0 0; color: var(--danger, #d64545); font-size: var(--fs-sm); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
 .qm-ban[hidden] { display: none; }
+/* Hàng chờ có thông tin + gợi ý khi chờ lâu (match.js): chữ xuống dòng được, nút xuống hàng khi hẹp (390px) */
+.qm-info { margin-block: 6px 0; font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.qm-info[hidden], .qm-hint[hidden] { display: none; }
+.qm-hint { margin-block-start: 8px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.qm-hint p { margin: 0 0 8px; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.qm-hint-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.qm-hint-btns button { flex: 1 1 auto; min-width: 0; white-space: normal; text-align: center; }
+.qm-hint-btns button[hidden] { display: none; }
 .qm-float b { font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; }
 .spinner {
   width: 18px; height: 18px; flex: none; border-radius: 50%;

@@ -120,4 +120,8 @@ window.I18N.extend('id', {
   srv_tour_cancelled: '{name} dibatalkan',
   srv_tour_finished: '{name} selesai – juara: {winner}',
   lb_unranked: 'Kamu belum masuk peringkat: ratingmu masih belum pasti (deviasi {rd}, harus ≤ {need}) – mainkan beberapa permainan ber-rating lagi',
+  tf_more: 'Opsi lainnya',
+  tf_s_checkin: 'Check-in',
+  tf_s_off: 'Acara offline',
+  tf_s_desc: 'Ada deskripsi',
 });

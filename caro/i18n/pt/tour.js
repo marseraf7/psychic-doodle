@@ -120,4 +120,8 @@ window.I18N.extend('pt', {
   srv_tour_cancelled: '{name} foi cancelado',
   srv_tour_finished: '{name} terminou – campeão: {winner}',
   lb_unranked: 'Você ainda não está no ranking: seu rating ainda é incerto (desvio {rd}, precisa de ≤ {need}) – jogue mais algumas partidas valendo rating',
+  tf_more: 'Mais opções',
+  tf_s_checkin: 'Check-in',
+  tf_s_off: 'Evento presencial',
+  tf_s_desc: 'Com descrição',
 });

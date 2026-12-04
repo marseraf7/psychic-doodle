@@ -42,6 +42,8 @@ class Hub {
     this.invites = new Map();
     this.offlineAt = new Map(); // pid -> thời điểm mất kết nối
     this.forfeitTimers = new Map(); // pid -> hẹn giờ xử thua khi mất kết nối
+    this.reconnectHist = { s5: 0, s15: 0, s30: 0, s60: 0, s90: 0, gone: 0 }; // rớt mạng giữa ván: nối lại sau ≤5/15/30/60/90 s, hoặc quá hạn (xử thua / huỷ) – /api/stats
+    this.heals = { clock: 0, forfeit: 0, stale: 0 }; // người gác (liveness.js): số lần phải dựng lại hẹn giờ của ván – /api/stats
     this.fails = new Map();
     this.queue = new Map(); // pid -> { pid, timeLimit, since }: hàng chờ tìm trận nhanh
     this.matchTimer = null;
@@ -169,7 +171,9 @@ class Hub {
 
   cameOnline(pid) {
     this.offlineAt.delete(pid);
-    clearTimeout(this.forfeitTimers.get(pid));
+    const ft = this.forfeitTimers.get(pid);
+    if (ft && ft.armedAt) this.noteReconnect(Date.now() - ft.armedAt); // nối lại trong hạn: đo thời gian rớt (docs/danh-gia-12-khai-niem-laplace)
+    clearTimeout(ft);
     this.forfeitTimers.delete(pid);
     const room = this.roomFor(pid);
     if (room) this.broadcastRoom(room);
@@ -186,8 +190,8 @@ class Hub {
     this.dequeue(pid);
     const room = this.roomFor(pid);
     if (room) {
+      this.armForfeit(room, pid); // trước khi phát: roomView cần hạn xử thua để gửi offlineLeftMs
       this.broadcastRoom(room);
-      this.armForfeit(room, pid);
     }
     // Lời mời chưa trả lời của người này bị huỷ.
     for (const inv of [...this.invites.values()]) {
@@ -206,6 +210,7 @@ class Hub {
       this.forfeitTimers.delete(pid);
       if (this.closed || this.isOnline(pid) || this.rooms.get(room.code) !== room) return;
       if (!room.active || room.gameNo !== game || !room.has(pid)) return;
+      this.reconnectHist.gone++;
       const opp = room.opponentOf(pid);
       if (opp && !this.isOnline(opp.id) && !room.tour) {
         // Cả hai cùng mất kết nối (#140): huỷ ván thay vì xử thua người rớt trước — ván không ai
@@ -223,6 +228,8 @@ class Hub {
       this.afterChange(room);
     }, this.T.OFFLINE_FORFEIT_MS);
     t.unref?.();
+    t.armedAt = Date.now();
+    t.dueAt = t.armedAt + this.T.OFFLINE_FORFEIT_MS; // roomView gửi phần còn lại cho client đếm ngược
     this.forfeitTimers.set(pid, t);
   }
 
@@ -388,6 +395,8 @@ class Hub {
     this.safeTimer('corrBeat', () => this.corrBeat(now)); // nhịp sống + bù thời gian máy chủ treo (corr.js) – trước khi quét hết giờ
     this.corrSweep(now); // ván chơi theo lượt quá hạn (corr.js – C1)
     this.srcSweep(now); // thống kê nguồn người chơi: dọn dữ liệu cũ mỗi ngày (sources.js)
+    this.safeTimer('liveGuard', () => this.liveGuard(now)); // người gác: ván đang chạy phải có hẹn giờ kết thúc nó (liveness.js)
+    this.safeTimer('fpWatch', () => this.fpWatch(now)); // soát chơi đẹp gãy im lặng: có ván mà không lần nào chạy xong (fairplay.js)
     for (const room of [...this.rooms.values()]) {
       for (const p of [...room.players]) {
         const off = this.offlineAt.get(p.id);

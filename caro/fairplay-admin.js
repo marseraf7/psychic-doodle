@@ -14,7 +14,7 @@
   const esc = F.esc;
   const dlg = F.dialog('fp-dlg', 'fp_title', 'shield');
   const body = dlg.body;
-  let status = 'open', items = [], busy = null, openN = 0;
+  let status = 'open', items = [], busy = null, openN = 0, alarm = null;
 
   const isAdmin = () => !!(N.state.me && N.state.me.admin);
   function ensureRow() { if (isAdmin()) F.row('more-fairplay', 'fp_title', 'shield', open, { online: true }); }
@@ -23,7 +23,7 @@
 
   function open() { dlg.open(); load(); }
   function load() { body.innerHTML = '<p class="hint">…</p>'; N.send({ t: 'fpQueue', status }); }
-  N.on('fpQueue', (m) => { items = m.items || []; openN = m.open || 0; if (dlg.isOpen()) render(); });
+  N.on('fpQueue', (m) => { items = m.items || []; openN = m.open || 0; alarm = m.alarm || null; if (dlg.isOpen()) render(); });
   N.on('fpSaved', (m) => {
     const it = items.find((x) => x.id === m.id);
     if (it && m.stats) it.stats = m.stats;
@@ -53,7 +53,8 @@
           ${it.status === 'open' ? `<button type="button" class="ghost sm" data-fpm="reviewed" data-id="${it.id}">${esc(T('fp_mark_reviewed'))}</button>
           <button type="button" class="ghost sm" data-fpm="dismissed" data-id="${it.id}">${esc(T('fp_mark_dismissed'))}</button>` : ''}
         </div></li>`).join('');
-    body.innerHTML = `<p class="hint">${esc(T('fp_hint'))}</p>
+    // Công tắc người chết (máy chủ fairplay.js · fpWatch): có ván mà đường soát chưa chạy xong lần nào → báo cho quản trị viên
+    body.innerHTML = `${alarm ? `<p class="err" role="alert">${esc(T('fp_alarm', { n: alarm.games }))}</p>` : ''}<p class="hint">${esc(T('fp_hint'))}</p>
       <div class="row lad-tabs" role="group">${tabs}</div>
       <p class="hint">${esc(T('fp_open_n', { n: openN }))}</p>
       ${rows ? `<ul class="fp-list">${rows}</ul>` : `<p class="hint">${esc(T('fp_empty'))}</p>`}`;

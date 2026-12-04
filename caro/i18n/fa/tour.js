@@ -120,4 +120,8 @@ window.I18N.extend('fa', {
   srv_tour_cancelled: '{name} لغو شد',
   srv_tour_finished: '{name} تمام شد – قهرمان: {winner}',
   lb_unranked: 'هنوز رتبه ندارید: رتبه‌بندی شما هنوز نامطمئن است (انحراف {rd}، باید ≤ {need} باشد) – چند بازی امتیازدار دیگر بازی کنید',
+  tf_more: 'گزینه‌های بیشتر',
+  tf_s_checkin: 'ثبت حضور',
+  tf_s_off: 'رویداد حضوری',
+  tf_s_desc: 'دارای توضیح',
 });

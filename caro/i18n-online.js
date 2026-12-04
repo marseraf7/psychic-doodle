@@ -96,6 +96,12 @@
     move_unconfirmed: 'Máy chủ chưa nhận nước đi này nên bàn cờ đã được đồng bộ lại',
     offline_only_link: 'Bản này chỉ chơi offline, không vào phòng online được',
     unrated: 'Ván này không tính Elo (kết thúc quá sớm, hoặc hôm nay hai bạn đã đấu đủ 5 ván tính điểm)',
+    opp_off_left: 'Đối thủ mất kết nối. Nếu không quay lại, bạn thắng sau {t}',
+    qm_info: 'Người khác đang tìm: {n} · dải Elo ±{w}',
+    qm_slow: 'Chờ hơi lâu rồi. Thử cách khác:',
+    qm_h_any: 'Tìm mọi mức thời gian',
+    qm_h_room: 'Mở phòng công khai',
+    qm_h_bot: 'Chơi với máy trong lúc chờ',
   });
 
   // ================================================================ English
@@ -187,6 +193,12 @@
     move_unconfirmed: 'The server has not confirmed your move – the board was resynced',
     offline_only_link: 'This copy is offline-only; online rooms are not available',
     unrated: 'This game is not rated (it ended too early, or you have already played 5 rated games against each other today)',
+    opp_off_left: 'Opponent disconnected. If they don\'t return, you win in {t}',
+    qm_info: 'Other players searching: {n} · Elo range ±{w}',
+    qm_slow: 'Taking a while. Try something else:',
+    qm_h_any: 'Search any time control',
+    qm_h_room: 'Open a public room',
+    qm_h_bot: 'Play the computer while you wait',
   });
 
   // ================================================================ Русский
@@ -278,6 +290,12 @@
     move_unconfirmed: 'Сервер не подтвердил ход — доска синхронизирована заново',
     offline_only_link: 'Эта версия работает только офлайн, онлайн-комнаты недоступны',
     unrated: 'Партия не учтена в рейтинге (закончилась слишком рано или вы уже сыграли друг с другом 5 рейтинговых партий сегодня)',
+    opp_off_left: 'Соперник отключился. Если он не вернётся, вы победите через {t}',
+    qm_info: 'Другие ищут: {n} · диапазон Elo ±{w}',
+    qm_slow: 'Ждём долго. Попробуйте другое:',
+    qm_h_any: 'Искать с любым контролем',
+    qm_h_room: 'Создать открытую комнату',
+    qm_h_bot: 'Сыграть с компьютером, пока ждёте',
   });
 
   // ================================================================ 中文
@@ -369,5 +387,11 @@
     move_unconfirmed: '服务器未确认你的落子——已重新同步棋盘',
     offline_only_link: '当前版本仅支持离线游戏，无法加入在线房间',
     unrated: '本局不计 Elo 积分（结束得太早，或你们今天已经进行了 5 局计分对局）',
+    opp_off_left: '对手已掉线。若未回来，{t} 后你将获胜',
+    qm_info: '其他正在找对局的人：{n} · Elo 范围 ±{w}',
+    qm_slow: '等了有一会儿了，试试别的办法：',
+    qm_h_any: '匹配任意用时',
+    qm_h_room: '创建公开房间',
+    qm_h_bot: '等待期间先和电脑对弈',
   });
 })();
