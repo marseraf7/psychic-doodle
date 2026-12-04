@@ -32,6 +32,7 @@ const { makeApiV1 } = require('./api-v1-http.js'); // API công khai v1 + OpenAP
 const { makeBroadcastPage } = require('./broadcast-page.js'); // Tường thuật giải đấu (C3)
 const { makeDomainMove } = require('./domain-move.js'); // chuyển tên miền không mất dữ liệu
 const Seo = require('./seo.js'); // canonical, hreflang, JSON-LD, robots.txt, sitemap.xml
+const { makeRelease } = require('./release.js'); // bản cài tải về mới nhất (trang giới thiệu about.html)
 
 const STATIC_DIR = path.resolve(__dirname, '..', '..', 'caro');
 const PNG_CACHE = 300;
@@ -84,6 +85,8 @@ const MIME = {
   '.json': 'application/json',
   '.webmanifest': 'application/manifest+json',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.mp4': 'video/mp4',
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
@@ -109,7 +112,7 @@ function origin(req) {
   return proto + '://' + host;
 }
 
-function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0' }) {
+function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0', release = makeRelease({ repo: process.env.CARO_RELEASE_REPO }) }) {
   const B = bundle ? makeBundle(STATIC_DIR) : null; // gộp mã trang chính (web-bundle.js)
   const rum = new Rum(); // số đo tốc độ từ máy người chơi (rum.js)
   const move = makeDomainMove({ clientIp }); // tên miền cũ → tên mới (domain-move.js)
@@ -336,6 +339,11 @@ function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0' }) {
       if (wait) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(wait) });
       const c = hub.counts();
       return json(res, 200, { players: c.players, games: c.games, reconnect: hub.reconnectHist, heals: hub.heals }, { 'cache-control': 'no-cache' }); // reconnect: phân bố thời gian rớt mạng giữa ván (hub/lobby.js noteReconnect); heals: người gác dựng lại hẹn giờ ván (hub/liveness.js)
+    }
+    if (url === '/api/release') {
+      const wait = hit(apiHits, clientIp(req), API_RATE, 60000, Date.now());
+      if (wait) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(wait) });
+      return release.get().then((d) => json(res, 200, d, { 'cache-control': 'public, max-age=300' }));
     }
     if (url === '/api/leaderboard' || url === '/api/storm/leaderboard' || /^\/api\/player\/[a-z0-9_.]{3,20}$/i.test(url)) return serveApi(url, u.searchParams, req, res);
     // Lược đồ JSON cấu hình giải đấu Offline (chatbot AI / công cụ ngoài – caro/otour-spec-io.js) + các mẫu giải làm ví dụ
