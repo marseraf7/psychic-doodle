@@ -1,0 +1,23 @@
+// Polish (pl) – bản dịch của caro/i18n-recap.js (docs/dich/pl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('pl', {
+  rc_title: 'Podsumowanie',
+  rc_t_month: 'Miesiąc',
+  rc_t_year: 'Rok',
+  rc_year: 'Rok {y}',
+  rc_prev: 'Poprzedni okres',
+  rc_next: 'Następny okres',
+  rc_empty: 'W tym okresie nie ma jeszcze partii.',
+  rc_dl: 'Remisy / porażki',
+  rc_streak: 'Najdłuższa seria wygranych',
+  rc_days: 'Dni gry',
+  rc_pz: 'Rozwiązane zagadki',
+  rc_storm: 'Rekord Storm',
+  rc_fav_rule: 'Ulubione zasady: {rule} (partie: {n})',
+  rc_fav_pool: 'Ulubione tempo gry: {pool} (partie: {n})',
+  rc_best: 'Najlepsza wygrana: z {name} (punkty: {r})',
+  rc_best_anon: 'Najlepsza wygrana: z przeciwnikiem z rankingiem {r}',
+  rc_opp: 'Najczęstszy przeciwnik: {name} (partie: {n})',
+  rc_note: 'Na podstawie partii zapisanych na Twoim koncie. Zagadki i Storm pochodzą z tego urządzenia. Nazwy przeciwników są widoczne tylko wtedy, gdy oboje publicznie udostępniacie historię partii. Miesiące, lata i dni gry zależą od strefy czasowej Twojego urządzenia.',
+  rc_note_local: 'Na podstawie partii zapisanych na tym urządzeniu. Miesiące, lata i dni gry zależą od strefy czasowej Twojego urządzenia.',
+  rc_share: 'Udostępnij obraz podsumowania',
+});
