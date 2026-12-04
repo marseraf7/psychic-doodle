@@ -1,0 +1,36 @@
+{
+  "label": "Polski",
+  "host": "twoja-domena",
+  "title": "Caro x Gomoku – publiczne API",
+  "back": "Wróć do gry",
+  "h1": "Publiczne API (v1)",
+  "meta": "Dane JSON tylko do odczytu dla stron internetowych, botów Discord / Telegram i narzędzi statystycznych.",
+  "chips": ["Tylko odczyt", "Bez klucza", "Otwarty CORS", "OpenAPI 3.1"],
+  "rules_h": "Zasady ogólne",
+  "rules": [
+    "Bazowy adres URL: <code>/api/v1</code> (ta sama domena co ta strona).",
+    "Każdy adres IP może wykonać <strong>120 żądań na minutę</strong>; po przekroczeniu limitu otrzymasz <code>429</code> z nagłówkiem <code>Retry-After</code> (w sekundach).",
+    "Każda odpowiedź zawiera <code>ETag</code>: odeślij go w <code>If-None-Match</code>, aby otrzymać <code>304</code> (bez ponownego pobierania).",
+    "Błędy zawsze wyglądają tak: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Żadnych danych prywatnych: e-maili, znajomych, zablokowanych graczy, urządzeń. Ostatnie partie są zwracane tylko wtedy, gdy historia partii gracza jest publiczna; turnieje prywatne, klubowe i robocze nie są dostępne."
+  ],
+  "nota_h": "Notacja pól",
+  "nota": "Plansza jest nieograniczona. Pola są nazwane na ramce 15×15 wokół środka: kolumny a…o od lewej do prawej, rzędy 1…15 od dołu do góry, a środek to <code>h8</code>; poza ramką numeracja jest kontynuowana (kolumny p, q…, rzędy 16…, rzędy 0, -1…). W JSON ruch to <code>[x, y]</code>: x rośnie w prawo, y rośnie w dół, a <code>[0, 0]</code> = h8.",
+  "ep_h": "Punkty końcowe",
+  "col": ["Ścieżka", "Zwraca"],
+  "ex_h": "Przykłady",
+  "spec": "Pełny opis (OpenAPI 3.1):",
+  "eps": [
+    "Profil publiczny: ranking dla każdego tempa gry, zwycięstwa / porażki / remisy, wyniki turniejów",
+    "Historia rankingu: <code>[czas w ms, ranking]</code> dla każdej kategorii",
+    "Ostatnie partie (<code>?max=1…50</code>); niepubliczna historia partii → <code>\"hidden\": true</code>",
+    "Jedna partia według identyfikatora udostępnienia (jak link do powtórki)",
+    "Partia w formie tekstu podobnego do PGN w notacji Caro",
+    "Informacje o publicznym turnieju",
+    "Klasyfikacja turnieju",
+    "50 najlepszych graczy (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Transmisja turnieju: partie w toku, klasyfikacja, ostatnie wyniki (<code>key</code> = identyfikator turnieju; offline: <code>o.</code> + identyfikator)",
+    "Zagadka dnia (zmienia się o 0:00 czasu wietnamskiego; <code>?date=YYYY-MM-DD</code>)",
+    "Dokument OpenAPI 3.1"
+  ]
+}

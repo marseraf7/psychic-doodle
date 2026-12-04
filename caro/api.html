@@ -774,6 +774,182 @@ curl -H 'If-None-Match: W/"…"' 'https://&lt;نطاقك&gt;/api/v1/leaderboard?
     </div>
   </section>
 
+  <section id="pl" lang="pl" data-label="Polski" data-title="Caro x Gomoku – publiczne API" data-back="Wróć do gry" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Publiczne API (v1)</h1>
+      <p class="meta">Dane JSON tylko do odczytu dla stron internetowych, botów Discord / Telegram i narzędzi statystycznych.</p>
+      <ul class="chips"><li>Tylko odczyt</li><li>Bez klucza</li><li>Otwarty CORS</li><li>OpenAPI 3.1</li></ul>
+    </header>
+    <div class="card">
+      <h2>Zasady ogólne</h2>
+      <ul class="list"><li><span>Bazowy adres URL: <code>/api/v1</code> (ta sama domena co ta strona).</span></li><li><span>Każdy adres IP może wykonać <strong>120 żądań na minutę</strong>; po przekroczeniu limitu otrzymasz <code>429</code> z nagłówkiem <code>Retry-After</code> (w sekundach).</span></li><li><span>Każda odpowiedź zawiera <code>ETag</code>: odeślij go w <code>If-None-Match</code>, aby otrzymać <code>304</code> (bez ponownego pobierania).</span></li><li><span>Błędy zawsze wyglądają tak: <code>{"error": "not_found", "message": "Not found"}</code>.</span></li><li><span>Żadnych danych prywatnych: e-maili, znajomych, zablokowanych graczy, urządzeń. Ostatnie partie są zwracane tylko wtedy, gdy historia partii gracza jest publiczna; turnieje prywatne, klubowe i robocze nie są dostępne.</span></li></ul>
+    </div>
+    <div class="card">
+      <h2>Notacja pól</h2>
+      <p>Plansza jest nieograniczona. Pola są nazwane na ramce 15×15 wokół środka: kolumny a…o od lewej do prawej, rzędy 1…15 od dołu do góry, a środek to <code>h8</code>; poza ramką numeracja jest kontynuowana (kolumny p, q…, rzędy 16…, rzędy 0, -1…). W JSON ruch to <code>[x, y]</code>: x rośnie w prawo, y rośnie w dół, a <code>[0, 0]</code> = h8.</p>
+    </div>
+    <div class="card">
+      <h2>Punkty końcowe</h2>
+      <div class="api-scroll">
+        <table class="api-table">
+          <thead><tr><th scope="col">Ścieżka</th><th scope="col">Zwraca</th></tr></thead>
+          <tbody>
+          <tr><td><code>GET /api/v1/player/{username}</code></td><td>Profil publiczny: ranking dla każdego tempa gry, zwycięstwa / porażki / remisy, wyniki turniejów</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/rating-history</code></td><td>Historia rankingu: <code>[czas w ms, ranking]</code> dla każdej kategorii</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/games</code></td><td>Ostatnie partie (<code>?max=1…50</code>); niepubliczna historia partii → <code>"hidden": true</code></td></tr>
+          <tr><td><code>GET /api/v1/game/{id}</code></td><td>Jedna partia według identyfikatora udostępnienia (jak link do powtórki)</td></tr>
+          <tr><td><code>GET /api/v1/game/{id}.txt</code></td><td>Partia w formie tekstu podobnego do PGN w notacji Caro</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}</code></td><td>Informacje o publicznym turnieju</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}/standings</code></td><td>Klasyfikacja turnieju</td></tr>
+          <tr><td><code>GET /api/v1/leaderboard</code></td><td>50 najlepszych graczy (<code>?pool=bullet|blitz|rapid|classical</code>)</td></tr>
+          <tr><td><code>GET /api/v1/broadcast/{key}</code></td><td>Transmisja turnieju: partie w toku, klasyfikacja, ostatnie wyniki (<code>key</code> = identyfikator turnieju; offline: <code>o.</code> + identyfikator)</td></tr>
+          <tr><td><code>GET /api/v1/puzzle/daily</code></td><td>Zagadka dnia (zmienia się o 0:00 czasu wietnamskiego; <code>?date=YYYY-MM-DD</code>)</td></tr>
+          <tr><td><code>GET /api/v1/openapi.json</code></td><td>Dokument OpenAPI 3.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pełny opis (OpenAPI 3.1): <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a></p>
+    </div>
+    <div class="card">
+      <h2>Przykłady</h2>
+      <pre class="api-pre">curl https://&lt;twoja-domena&gt;/api/v1/player/an_nguyen
+curl https://&lt;twoja-domena&gt;/api/v1/game/AbCdEf12.txt
+curl -H 'If-None-Match: W/"…"' 'https://&lt;twoja-domena&gt;/api/v1/leaderboard?pool=blitz'</pre>
+    </div>
+  </section>
+
+  <section id="uk" lang="uk" data-label="Українська" data-title="Caro x Gomoku – публічний API" data-back="Повернутися до гри" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>Публічний API (v1)</h1>
+      <p class="meta">Дані JSON лише для читання для вебсайтів, ботів Discord / Telegram та інструментів статистики.</p>
+      <ul class="chips"><li>Лише читання</li><li>Без ключа</li><li>Відкритий CORS</li><li>OpenAPI 3.1</li></ul>
+    </header>
+    <div class="card">
+      <h2>Загальні правила</h2>
+      <ul class="list"><li><span>Базова адреса: <code>/api/v1</code> (той самий домен, що й ця сторінка).</span></li><li><span>Кожна IP-адреса може робити <strong>120 запитів на хвилину</strong>; понад цей ліміт ви отримаєте <code>429</code> із заголовком <code>Retry-After</code> (секунди).</span></li><li><span>Кожна відповідь містить <code>ETag</code>: надішліть його назад у <code>If-None-Match</code>, щоб отримати <code>304</code> (без повторного завантаження).</span></li><li><span>Помилки завжди мають такий вигляд: <code>{"error": "not_found", "message": "Not found"}</code>.</span></li><li><span>Жодних приватних даних: електронна пошта, друзі, заблоковані гравці, пристрої. Останні партії повертаються лише тоді, коли історія партій гравця публічна; приватні, клубні чи чернеткові турніри недоступні.</span></li></ul>
+    </div>
+    <div class="card">
+      <h2>Позначення клітинок</h2>
+      <p>Дошка безмежна. Клітинки названо на рамці 15×15 навколо центру: стовпці a…o зліва направо, рядки 1…15 знизу догори, а центр – <code>h8</code>; за межами рамки лічба триває далі (стовпці p, q…, рядки 16…, рядки 0, -1…). У JSON хід записується як <code>[x, y]</code>: x зростає праворуч, y зростає донизу, а <code>[0, 0]</code> = h8.</p>
+    </div>
+    <div class="card">
+      <h2>Кінцеві точки</h2>
+      <div class="api-scroll">
+        <table class="api-table">
+          <thead><tr><th scope="col">Шлях</th><th scope="col">Що повертає</th></tr></thead>
+          <tbody>
+          <tr><td><code>GET /api/v1/player/{username}</code></td><td>Публічний профіль: рейтинг за контролем часу, перемоги / поразки / нічиї, результати турнірів</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/rating-history</code></td><td>Історія рейтингу: <code>[час у мс, рейтинг]</code> за категоріями</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/games</code></td><td>Останні партії (<code>?max=1…50</code>); непублічна історія партій → <code>"hidden": true</code></td></tr>
+          <tr><td><code>GET /api/v1/game/{id}</code></td><td>Одна партія за її ID для поширення (як посилання на повтор)</td></tr>
+          <tr><td><code>GET /api/v1/game/{id}.txt</code></td><td>Партія в текстовому форматі, схожому на PGN, із нотацією Caro</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}</code></td><td>Відомості про публічний турнір</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}/standings</code></td><td>Турнірна таблиця</td></tr>
+          <tr><td><code>GET /api/v1/leaderboard</code></td><td>50 найкращих гравців (<code>?pool=bullet|blitz|rapid|classical</code>)</td></tr>
+          <tr><td><code>GET /api/v1/broadcast/{key}</code></td><td>Пряма трансляція турніру: партії, що тривають, таблиця, останні результати (<code>key</code> = ID турніру; офлайн: <code>o.</code> + ID)</td></tr>
+          <tr><td><code>GET /api/v1/puzzle/daily</code></td><td>Задача дня (змінюється о 0:00 за в'єтнамським часом; <code>?date=YYYY-MM-DD</code>)</td></tr>
+          <tr><td><code>GET /api/v1/openapi.json</code></td><td>Документ OpenAPI 3.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Повний опис (OpenAPI 3.1): <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a></p>
+    </div>
+    <div class="card">
+      <h2>Приклади</h2>
+      <pre class="api-pre">curl https://&lt;ваш-домен&gt;/api/v1/player/an_nguyen
+curl https://&lt;ваш-домен&gt;/api/v1/game/AbCdEf12.txt
+curl -H 'If-None-Match: W/"…"' 'https://&lt;ваш-домен&gt;/api/v1/leaderboard?pool=blitz'</pre>
+    </div>
+  </section>
+
+  <section id="he" lang="he" data-label="עברית" data-title="Caro x Gomoku – ממשק API ציבורי" data-back="חזרה למשחק" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>ממשק API ציבורי (<bdi>v1</bdi>)</h1>
+      <p class="meta">נתוני JSON לקריאה בלבד עבור אתרים, בוטים של Discord / Telegram וכלי סטטיסטיקה.</p>
+      <ul class="chips"><li>לקריאה בלבד</li><li>אין צורך במפתח</li><li>CORS פתוח</li><li>OpenAPI 3.1</li></ul>
+    </header>
+    <div class="card">
+      <h2>כללים כלליים</h2>
+      <ul class="list"><li><span>כתובת בסיס: <bdi><code>/api/v1</code></bdi> (אותו דומיין של העמוד הזה).</span></li><li><span>כל כתובת IP רשאית לשלוח <strong>120 בקשות לדקה</strong>; מעבר לכך מתקבל <bdi><code>429</code></bdi> עם <bdi><code>Retry-After</code></bdi> (בשניות).</span></li><li><span>כל תגובה נושאת <bdi><code>ETag</code></bdi>: אפשר לשלוח אותו בחזרה ב-<bdi><code>If-None-Match</code></bdi> ולקבל <bdi><code>304</code></bdi> (בלי הורדה חוזרת).</span></li><li><span>שגיאות נראות תמיד כך: <bdi><code>{"error": "not_found", "message": "Not found"}</code></bdi>.</span></li><li><span>אין נתונים פרטיים: אימייל, חברים, שחקנים חסומים, מכשירים. משחקים אחרונים מוחזרים רק כשהיסטוריית המשחקים של השחקן ציבורית; טורנירים פרטיים, של מועדונים וטיוטות אינם זמינים.</span></li></ul>
+    </div>
+    <div class="card">
+      <h2>סימון המשבצות</h2>
+      <p>הלוח אינו מוגבל. המשבצות נקראות לפי מסגרת של <bdi>15×15</bdi> סביב המרכז: עמודות <bdi>a…o</bdi> משמאל לימין, שורות <bdi>1…15</bdi> מלמטה למעלה, והמרכז הוא <bdi><code>h8</code></bdi>; מחוץ למסגרת הספירה נמשכת (עמודות <bdi>p, q…</bdi>, שורות <bdi>16…</bdi>, שורות <bdi>0, -1…</bdi>). ב-JSON מהלך נכתב <bdi><code>[x, y]</code></bdi>: x גדל ימינה, y גדל כלפי מטה, ו-<bdi><code>[0, 0]</code></bdi> = <bdi>h8</bdi>.</p>
+    </div>
+    <div class="card">
+      <h2>נקודות קצה</h2>
+      <div class="api-scroll">
+        <table class="api-table">
+          <thead><tr><th scope="col">נתיב</th><th scope="col">מה מוחזר</th></tr></thead>
+          <tbody>
+          <tr><td><code>GET /api/v1/player/{username}</code></td><td>פרופיל ציבורי: דירוג לפי קצב משחק, ניצחונות / הפסדים / תיקו, תוצאות טורנירים</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/rating-history</code></td><td>היסטוריית דירוג: <bdi><code>[time ms, rating]</code></bdi> לכל קטגוריה</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/games</code></td><td>משחקים אחרונים (<bdi><code>?max=1…50</code></bdi>); היסטוריית משחקים לא ציבורית ← <bdi><code>"hidden": true</code></bdi></td></tr>
+          <tr><td><code>GET /api/v1/game/{id}</code></td><td>משחק אחד לפי מזהה שיתוף (כמו קישור לצפייה חוזרת)</td></tr>
+          <tr><td><code>GET /api/v1/game/{id}.txt</code></td><td>משחק כטקסט דמוי PGN בסימון Caro</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}</code></td><td>מידע על טורניר ציבורי</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}/standings</code></td><td>טבלת הטורניר</td></tr>
+          <tr><td><code>GET /api/v1/leaderboard</code></td><td>50 השחקנים המובילים (<bdi><code>?pool=bullet|blitz|rapid|classical</code></bdi>)</td></tr>
+          <tr><td><code>GET /api/v1/broadcast/{key}</code></td><td>שידור הטורניר: משחקים מתנהלים, טבלה ותוצאות אחרונות (<bdi><code>key</code></bdi> = מזהה הטורניר; אופליין: <bdi><code>o.</code></bdi> + המזהה)</td></tr>
+          <tr><td><code>GET /api/v1/puzzle/daily</code></td><td>חידת היום (מתחלפת ב-<bdi>0:00</bdi> שעון וייטנאם; <bdi><code>?date=YYYY-MM-DD</code></bdi>)</td></tr>
+          <tr><td><code>GET /api/v1/openapi.json</code></td><td>מסמך OpenAPI 3.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>תיאור מלא (OpenAPI 3.1): <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a></p>
+    </div>
+    <div class="card">
+      <h2>דוגמאות</h2>
+      <pre class="api-pre">curl https://&lt;הדומיין-שלך&gt;/api/v1/player/an_nguyen
+curl https://&lt;הדומיין-שלך&gt;/api/v1/game/AbCdEf12.txt
+curl -H 'If-None-Match: W/"…"' 'https://&lt;הדומיין-שלך&gt;/api/v1/leaderboard?pool=blitz'</pre>
+    </div>
+  </section>
+
+  <section id="fa" lang="fa" data-label="فارسی" data-title="Caro x Gomoku – API عمومی" data-back="بازگشت به بازی" data-brand="Caro x Gomoku">
+    <header class="hero">
+      <h1>API عمومی (<bdi>v1</bdi>)</h1>
+      <p class="meta">داده‌های JSON فقط‌خواندنی برای وب‌سایت‌ها، ربات‌های Discord / Telegram و ابزارهای آمار.</p>
+      <ul class="chips"><li>فقط‌خواندنی</li><li>بدون کلید</li><li>CORS باز</li><li>OpenAPI 3.1</li></ul>
+    </header>
+    <div class="card">
+      <h2>قواعد کلی</h2>
+      <ul class="list"><li><span>نشانی پایه: <bdi><code>/api/v1</code></bdi> (همان دامنه‌ای که این صفحه روی آن نمایش داده می‌شود).</span></li><li><span>برای هر نشانی IP حداکثر <strong>120 درخواست در دقیقه</strong> مجاز است؛ اگر بیشتر شود، کد <bdi><code>429</code></bdi> را همراه با <bdi><code>Retry-After</code></bdi> (به ثانیه) می‌گیرید.</span></li><li><span>هر پاسخ یک سرآیند <bdi><code>ETag</code></bdi> دارد: آن را در <bdi><code>If-None-Match</code></bdi> دوباره بفرستید تا <bdi><code>304</code></bdi> بگیرید (بدون دانلود دوباره).</span></li><li><span>خطاها همیشه به این شکل می‌آیند: <bdi><code>{"error": "not_found", "message": "Not found"}</code></bdi>.</span></li><li><span>هیچ داده خصوصی در کار نیست: ایمیل، دوستان، بازیکنان مسدود‌شده و دستگاه‌ها. بازی‌های اخیر فقط وقتی برگردانده می‌شوند که تاریخچهٔ بازی‌های بازیکن عمومی باشد؛ مسابقه‌های خصوصی، مسابقه‌های باشگاه‌ها و پیش‌نویس‌ها در دسترس نیستند.</span></li></ul>
+    </div>
+    <div class="card">
+      <h2>نشانه‌گذاری خانه‌ها</h2>
+      <p>صفحه نامحدود است. خانه‌ها بر اساس یک قاب <bdi>15×15</bdi> دور مرکز نام‌گذاری می‌شوند: ستون‌های <bdi>a…o</bdi> از چپ به راست، ردیف‌های <bdi>1…15</bdi> از پایین به بالا و مرکز <bdi><code>h8</code></bdi> است؛ بیرون از قاب شمارش ادامه می‌یابد (ستون‌های <bdi>p, q…</bdi>، ردیف‌های <bdi>16…</bdi> و ردیف‌های <bdi>0, -1…</bdi>). در JSON حرکت به شکل <bdi><code>[x, y]</code></bdi> نوشته می‌شود: x به سمت راست و y به سمت پایین زیاد می‌شود و <bdi><code>[0, 0]</code></bdi> = <bdi>h8</bdi>.</p>
+    </div>
+    <div class="card">
+      <h2>نقطه‌های پایانی</h2>
+      <div class="api-scroll">
+        <table class="api-table">
+          <thead><tr><th scope="col">مسیر</th><th scope="col">چه چیزی برمی‌گرداند</th></tr></thead>
+          <tbody>
+          <tr><td><code>GET /api/v1/player/{username}</code></td><td>نمایهٔ عمومی: رتبه‌بندی به تفکیک زمان‌بندی، تعداد بردها / باخت‌ها / مساوی‌ها، نتیجه‌های مسابقه‌ها</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/rating-history</code></td><td>تاریخچهٔ رتبه‌بندی: <bdi><code>[time ms, rating]</code></bdi> برای هر دسته</td></tr>
+          <tr><td><code>GET /api/v1/player/{username}/games</code></td><td>بازی‌های اخیر (<bdi><code>?max=1…50</code></bdi>)؛ اگر تاریخچهٔ بازی‌ها عمومی نباشد ← <bdi><code>"hidden": true</code></bdi></td></tr>
+          <tr><td><code>GET /api/v1/game/{id}</code></td><td>یک بازی با شناسهٔ اشتراک‌گذاری (مثل پیوند بازپخش)</td></tr>
+          <tr><td><code>GET /api/v1/game/{id}.txt</code></td><td>بازی به‌صورت متنی شبیه PGN با نشانه‌گذاری Caro</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}</code></td><td>اطلاعات یک مسابقهٔ عمومی</td></tr>
+          <tr><td><code>GET /api/v1/tournament/{id}/standings</code></td><td>جدول رده‌بندی مسابقه</td></tr>
+          <tr><td><code>GET /api/v1/leaderboard</code></td><td>50 بازیکن برتر (<bdi><code>?pool=bullet|blitz|rapid|classical</code></bdi>)</td></tr>
+          <tr><td><code>GET /api/v1/broadcast/{key}</code></td><td>پخش زندهٔ مسابقه: بازی‌های در جریان، رده‌بندی و تازه‌ترین نتیجه‌ها (<bdi><code>key</code></bdi> = شناسهٔ مسابقه؛ حضوری: <bdi><code>o.</code></bdi> + شناسه)</td></tr>
+          <tr><td><code>GET /api/v1/puzzle/daily</code></td><td>معمای امروز (ساعت <bdi>0:00</bdi> به وقت ویتنام عوض می‌شود؛ <bdi><code>?date=YYYY-MM-DD</code></bdi>)</td></tr>
+          <tr><td><code>GET /api/v1/openapi.json</code></td><td>سند OpenAPI 3.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>توضیح کامل (OpenAPI 3.1): <a href="/api/v1/openapi.json"><code>/api/v1/openapi.json</code></a></p>
+    </div>
+    <div class="card">
+      <h2>نمونه‌ها</h2>
+      <pre class="api-pre">curl https://&lt;دامنهٔ شما&gt;/api/v1/player/an_nguyen
+curl https://&lt;دامنهٔ شما&gt;/api/v1/game/AbCdEf12.txt
+curl -H 'If-None-Match: W/"…"' 'https://&lt;دامنهٔ شما&gt;/api/v1/leaderboard?pool=blitz'</pre>
+    </div>
+  </section>
+
   <footer class="foot"><span id="foot-brand">Caro x Gomoku</span><a href="/api/v1/openapi.json">OpenAPI 3.1</a></footer>
 </main>
 <script src="langs.js"></script>

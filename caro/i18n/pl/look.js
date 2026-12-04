@@ -1,0 +1,21 @@
+// Polish (pl) – bản dịch của caro/i18n-look.js (docs/dich/pl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('pl', {
+  board_style: 'Plansza',
+  board_color: 'Kolor planszy',
+  board_paper: 'Papier (zależnie od motywu)',
+  board_wood: 'Drewno',
+  board_green: 'Zielony',
+  board_blue: 'Niebieski',
+  board_night: 'Noc',
+  piece_style: 'Pionki',
+  pieces_classic: 'Cienkie X/O',
+  pieces_bold: 'Grube X/O',
+  pieces_stones: 'Czarne / białe kamienie',
+  sound_style: 'Styl dźwięku',
+  sound_classic: 'Domyślny',
+  sound_wood: 'Stukot drewna',
+  sound_soft: 'Delikatny',
+  set_g_game: 'Gra',
+  set_g_display: 'Wygląd',
+  set_g_sound: 'Dźwięk i sterowanie',
+});
