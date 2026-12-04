@@ -64,7 +64,7 @@ jobs:
           for f in /etc/apt/sources.list.d/*; do if grep -qs packages.microsoft.com "$f"; then sudo rm -f "$f"; fi; done
           npx playwright install --with-deps ${{ matrix.browser }}
       - name: Bộ nhớ đệm mạng Rapfi
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/rapfi-nets
           key: rapfi-nets-e32ad77

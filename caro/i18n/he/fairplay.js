@@ -1,0 +1,20 @@
+// Hebrew (he) – bản dịch của caro/i18n-fairplay.js (docs/dich/he.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('he', {
+  fp_title: 'בדיקת משחק הוגן',
+  fp_hint: 'משחקים לבדיקה. המספרים לעיון בלבד: שום דבר לא נענש אוטומטית, מנהל מחליט.',
+  fp_open_n: 'ממתינים לבדיקה: {n} משחקים',
+  fp_empty: 'אין משחקים ברשימה הזו.',
+  fp_st_open: 'לבדיקה',
+  fp_st_reviewed: 'נבדקו',
+  fp_st_dismissed: 'נדחו',
+  fp_st_all: 'הכול',
+  fp_why_blur: 'עזב את הלשונית לעיתים קרובות',
+  fp_why_tour_top: 'לוח עליון בטורניר',
+  fp_why_report: 'דווח על רמאות',
+  fp_blur: 'עזב את הלשונית {n} פעמים, {s} שנ\'',
+  fp_stats: 'התאמה למנוע {m}% · ירידה ממוצעת {l}% · דיוק {a}% ({n} מהלכים)',
+  fp_analyze: 'השוואה למנוע',
+  fp_running: 'מנתח…',
+  fp_mark_reviewed: 'נבדק',
+  fp_mark_dismissed: 'דחייה',
+});

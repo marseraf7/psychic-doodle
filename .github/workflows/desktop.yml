@@ -91,7 +91,7 @@ jobs:
       # ------------------------------------------------------------ Rapfi gốc + mạng NNUE
       - name: Mạng NNUE Rapfi (CC0, ~40 MB) – bộ nhớ đệm
         id: nets
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/rapfi-networks
           key: rapfi-networks-${{ env.RAPFI_NETS_COMMIT }}

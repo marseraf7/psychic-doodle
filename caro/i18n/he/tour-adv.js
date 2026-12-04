@@ -1,0 +1,22 @@
+// Hebrew (he) – bản dịch của caro/i18n-tour-adv.js (docs/dich/he.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('he', {
+  tadv_settings: 'הגדרות מתקדמות',
+  tadv_title: 'הגדרות מתקדמות',
+  tadv_back_quick: 'טופס מהיר',
+  tadv_tab_basic: 'פרטים בסיסיים',
+  tadv_tab_format: 'פורמט',
+  tadv_tab_games: 'משחקים',
+  tadv_tab_reg: 'הרשמה וצ\'ק-אין',
+  tadv_tab_access: 'נראות וגישה',
+  tadv_help_basic: 'השם והתיאור מופיעים ברשימת הטורנירים ובדף הטורניר.',
+  tadv_help_format: 'בחרו תבנית מוכנה או שלבו עד 3 שלבים. מספר המשחקים והזמן המשוער מתעדכנים בזמן אמת בתחתית.',
+  tadv_help_games: 'חל על כל משחקי הטורניר.',
+  tadv_help_reg: 'שעת התחלה, מכסת שחקנים, צ\'ק-אין לפני ההתחלה וזריעה.',
+  tadv_help_access: 'מי רואה את הטורניר ברשימה ומי יכול להצטרף.',
+  draft_reset: 'איפוס',
+  tour_name_required: 'נא לתת שם לטורניר.',
+  tour_bad_max: 'מכסת השחקנים חייבת להיות בין {lo} ל-{hi}.',
+  est_line: '≈ {m} משחקים · {w} סבבים · כ-{t} (עם {n} שחקנים)',
+  est_arena: 'זירה · {t} · עד {n} שחקנים',
+  est_hm: '{h} שע\' {m} דק\'',
+});
