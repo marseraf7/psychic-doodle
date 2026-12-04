@@ -18,4 +18,6 @@ window.I18N.extend('fr', {
   set_g_game: 'Partie',
   set_g_display: 'Affichage',
   set_g_sound: 'Son et commandes',
+  set_motion: 'Réduire les animations',
+  set_motion_hint: 'Désactive les animations des pions, de la ligne gagnante, de la rotation et du déplacement du plateau. Suit par défaut le réglage de votre appareil.',
 });

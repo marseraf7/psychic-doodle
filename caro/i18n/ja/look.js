@@ -18,4 +18,6 @@ window.I18N.extend('ja', {
   set_g_game: '対局',
   set_g_display: '表示',
   set_g_sound: 'サウンドと操作',
+  set_motion: '動きを減らす',
+  set_motion_hint: '石、勝ちのライン、回転、盤面の移動のアニメーションをオフにします。初期設定は端末の設定に従います。',
 });
