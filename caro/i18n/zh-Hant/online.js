@@ -88,4 +88,9 @@ window.I18N.extend('zh-Hant', {
   offline_only_link: '目前版本僅支援離線遊戲，無法加入線上房間',
   unrated: '本局不計 Elo 積分（結束得太早，或你們今天已經進行了 5 局計分對局）',
   opp_off_left: '對手已斷線。若未回來，{t} 後你將獲勝',
+  qm_info: '其他正在尋找對局的人：{n} · Elo 範圍 ±{w}',
+  qm_slow: '等了一陣子了，試試其他辦法：',
+  qm_h_any: '配對任意用時',
+  qm_h_room: '建立公開房間',
+  qm_h_bot: '等待期間先與電腦對弈',
 });

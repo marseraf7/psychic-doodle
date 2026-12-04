@@ -1221,3 +1221,54 @@ test('P1: nối lại quá hạn thì không có trường đếm ngược và b
   assert.ok(r.reconnect && typeof r.reconnect.s5 === 'number' && typeof r.players === 'number' && typeof r.games === 'number');
   b.close();
 });
+
+test('P2: hàng chờ có n = số người khác hợp giờ, báo lại khi có người vào/ra; hai ô giờ khác nhau không đếm lẫn nhau', () => {
+  const hub = app.hub;
+  const sent = [];
+  const realSend = hub.send;
+  hub.send = (pid, m) => { sent.push([pid, m]); };
+  try {
+    hub.queue.clear();
+    const add = (pid, timeLimit, clock) => {
+      hub.queue.set(pid, { pid, timeLimit, clock, key: clock ? 'c' + clock : String(timeLimit), pool: null, since: Date.now(), sitter: false });
+      return hub.queueMsg(pid);
+    };
+    const m0 = add('g_a', 0, '3+2');
+    assert.strictEqual(m0.state, 'searching');
+    assert.strictEqual(m0.n, 0, 'một mình: chưa có ai hợp');
+    assert.deepStrictEqual([m0.base, m0.step, m0.slow], [150, 25, 45000], 'dải Elo và ngưỡng gợi ý do máy chủ quyết');
+    assert.strictEqual(add('g_b', 0, '10+0').n, 0, 'ô giờ khác không tính');
+    assert.strictEqual(hub.queueMsg('g_a').n, 0, 'A vẫn không thấy B');
+    // C cùng ô với A: A được báo n=1
+    sent.length = 0;
+    assert.strictEqual(add('g_c', 0, '3+2').n, 1);
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]), [['g_a', 1]], 'chỉ người có n đổi mới được báo (B và C không)');
+    // D chọn "sao cũng được": hợp với tất cả
+    sent.length = 0;
+    assert.strictEqual(add('g_d', -1, null).n, 3);
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]).sort(), [['g_a', 2], ['g_b', 1], ['g_c', 2]]);
+    // D rời: mọi người trở lại như cũ
+    sent.length = 0;
+    hub.queue.delete('g_d');
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]).sort(), [['g_a', 1], ['g_b', 0], ['g_c', 1]]);
+    assert.strictEqual(hub.queueMsg('nobody').state, 'idle');
+  } finally {
+    hub.send = realSend;
+    hub.queue.clear();
+  }
+});
+
+test('P2: người chơi thật vào hàng chờ nhận n; người thứ hai cùng ô vào thì ghép được (n không làm hỏng việc ghép)', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  a.send({ t: 'quickMatch', timeLimit: 20 });
+  const q = await a.wait('queue', (m) => m.state === 'searching');
+  assert.strictEqual(q.n, 0);
+  assert.strictEqual(typeof q.base, 'number');
+  b.send({ t: 'quickMatch', timeLimit: 20 });
+  await a.wait('room', (m) => m.room && m.room.players.length === 2, 3000); // ghép được
+  a.close(); b.close();
+});

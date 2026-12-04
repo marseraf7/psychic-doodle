@@ -88,4 +88,9 @@ window.I18N.extend('es', {
   offline_only_link: 'Esta copia solo funciona sin conexión; las salas en línea no están disponibles',
   unrated: 'Esta partida no puntúa (terminó demasiado pronto o ya se han jugado hoy 5 partidas puntuables entre los dos)',
   opp_off_left: 'Tu rival se desconectó. Si no vuelve, ganas en {t}',
+  qm_info: 'Otros buscando: {n} · rango de Elo ±{w}',
+  qm_slow: 'Está tardando. Prueba otra cosa:',
+  qm_h_any: 'Buscar con cualquier control de tiempo',
+  qm_h_room: 'Abrir una sala pública',
+  qm_h_bot: 'Jugar contra el ordenador mientras esperas',
 });

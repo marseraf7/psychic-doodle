@@ -88,4 +88,9 @@ window.I18N.extend('it', {
   offline_only_link: 'Questa copia funziona solo offline: le stanze online non sono disponibili',
   unrated: 'Questa partita non conta per il rating (è finita troppo presto, oppure oggi avete già giocato 5 partite valide tra voi)',
   opp_off_left: 'L’avversario si è disconnesso. Se non torna, vinci tra {t}',
+  qm_info: 'Altri giocatori in ricerca: {n} · intervallo Elo ±{w}',
+  qm_slow: 'Ci sta volendo un po’. Prova un’altra strada:',
+  qm_h_any: 'Cerca con qualsiasi tempo di gioco',
+  qm_h_room: 'Apri una stanza pubblica',
+  qm_h_bot: 'Gioca contro il computer mentre aspetti',
 });

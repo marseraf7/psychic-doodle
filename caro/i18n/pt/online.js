@@ -88,4 +88,9 @@ window.I18N.extend('pt', {
   offline_only_link: 'Esta cópia funciona só offline; as salas online não estão disponíveis',
   unrated: 'Esta partida não vale rating (terminou cedo demais ou vocês já jogaram 5 partidas valendo rating hoje)',
   opp_off_left: 'O adversário desconectou. Se não voltar, você vence em {t}',
+  qm_info: 'Outros à procura: {n} · faixa de Elo ±{w}',
+  qm_slow: 'Está demorando. Experimente outra opção:',
+  qm_h_any: 'Procurar com qualquer controle de tempo',
+  qm_h_room: 'Abrir uma sala pública',
+  qm_h_bot: 'Jogar contra o computador enquanto espera',
 });
