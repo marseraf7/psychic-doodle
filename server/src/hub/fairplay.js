@@ -9,6 +9,9 @@
  *      được Rapfi nên phần so với máy cờ chạy trên trình duyệt của quản trị viên khi mở hàng chờ (fairplay-admin.js, bộ phân
  *      tích song song an-pool.js) rồi gửi kết quả về (fpResult) – tỉ lệ trùng nước máy cờ, mức tụt khả năng thắng trung bình.
  *  (c) Trang quản trị: fpQueue / fpResult / fpMark (requireAdmin, như admin.js / playban.js).
+ *  (d) Công tắc người chết (P5, docs/danh-gia-12-khai-niem-laplace mục 12): đếm riêng số ván giữa hai tài khoản đã lưu (rooms.js
+ *      settle) và số lần fpOnSettle chạy xong. Có ≥ FP_ALARM_GAMES ván trong cửa sổ 24 giờ mà chưa lần nào chạy xong → đường soát
+ *      đã gãy im lặng: ghi log lỗi, hàng chờ quản trị (fpQueue.alarm) hiện cảnh báo. Giữ tới khi đường soát chạy xong lại được một lần.
  * Ghi trong chính sách quyền riêng tư (privacy.html): dữ liệu gì, để làm gì.
  */
 'use strict';
@@ -20,6 +23,7 @@ const STEP_N = 3, STEP_MS = 5 * 60 * 1000; // trần mỗi tin
 const BLUR_N = 8, BLUR_MS = 90 * 1000;
 const TOP_BOARDS = 3;
 const STATUSES = ['open', 'reviewed', 'dismissed'];
+const FP_WINDOW_MS = 24 * 3600 * 1000, FP_ALARM_GAMES = 10;
 
 const num = (v, hi) => Math.max(0, Math.min(hi, Math.round(Number(v)) || 0));
 
@@ -48,7 +52,7 @@ class Fairplay {
    */
   fpOnSettle(room, share, rated) {
     try {
-      if (!share) return;
+      if (!share) return; // ván không lưu được: không tính là chạy xong (công tắc người chết sẽ thấy)
       const fp = room.fp && room.fp.g === room.gameNo ? room.fp : null;
       if (fp && (fp[1].n || fp[2].n)) {
         this.store.fpSaveBlur(share, fp[1], fp[2]);
@@ -56,9 +60,30 @@ class Fairplay {
       }
       if (rated && room.tour && this.fpTopBoard(room)) this.store.fpEnqueue(share, 'tour_top');
       if (room.fpRep === room.gameNo) this.store.fpEnqueue(share, 'report');
+      this.fpTallyOf().ok++;
     } catch (e) {
+      this.fpTallyOf().errors++;
       console.error('[fairplay] lỗi lưu ván:', e);
     }
+  }
+
+  /** Bộ đếm của cửa sổ hiện tại: { since, games (ván giữa hai tài khoản đã lưu), ok (fpOnSettle chạy xong), errors }. */
+  fpTallyOf(now = Date.now()) {
+    if (!this.fpTally) this.fpTally = { since: now, games: 0, ok: 0, errors: 0 };
+    return this.fpTally;
+  }
+
+  /** rooms.js settle: vừa lưu một ván giữa hai tài khoản (đếm ở chỗ lưu ván, độc lập với lời gọi fpOnSettle). */
+  fpNoteGame() { this.fpTallyOf().games++; }
+
+  /** sweep() mỗi phút: có ván mà đường soát không chạy xong lần nào → báo động; hết cửa sổ 24 giờ thì đếm lại. */
+  fpWatch(now = Date.now()) {
+    const t = this.fpTallyOf(now);
+    if (t.games >= FP_ALARM_GAMES && t.ok === 0) {
+      if (!this.fpAlarm || this.fpAlarm.since !== t.since) console.error(`[fairplay] CẢNH BÁO: ${t.games} ván giữa hai tài khoản từ ${new Date(t.since).toISOString()} mà soát chơi đẹp chưa chạy xong lần nào (lỗi: ${t.errors})`);
+      this.fpAlarm = { since: t.since, games: t.games, errors: t.errors };
+    } else if (t.ok > 0) this.fpAlarm = null; // đường soát chạy lại được: tắt báo động
+    if (now - t.since >= FP_WINDOW_MS) this.fpTally = { since: now, games: 0, ok: 0, errors: 0 };
   }
 
   /** Ván của giải mà một trong hai người đang ở TOP_BOARDS hạng đầu (Arena: theo điểm; giải khác: theo hạt giống). */
@@ -92,7 +117,7 @@ class Fairplay {
   on_fpQueue(conn, { status } = {}) {
     this.requireAdmin(conn);
     const st = [...STATUSES, 'all'].includes(status) ? status : 'open';
-    conn.send({ t: 'fpQueue', status: st, items: this.store.fpQueue(st), open: this.store.fpOpenCount() });
+    conn.send({ t: 'fpQueue', status: st, items: this.store.fpQueue(st), open: this.store.fpOpenCount(), alarm: this.fpAlarm || null });
   }
 
   /** Kết quả so với máy cờ do trình duyệt quản trị viên tính: { 1: { n, match, loss, acc }, 2: {…}, engine }. */
@@ -112,4 +137,4 @@ class Fairplay {
   }
 }
 
-module.exports = { Fairplay, BLUR_N, BLUR_MS, TOP_BOARDS };
+module.exports = { Fairplay, BLUR_N, BLUR_MS, TOP_BOARDS, FP_WINDOW_MS, FP_ALARM_GAMES };

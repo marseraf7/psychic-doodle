@@ -27,6 +27,13 @@ class Lobby {
     return this.countsAt;
   }
 
+  /** Ghi lại một lần rớt mạng giữa ván rồi nối lại trong hạn (ms) vào bảng phân bố – chọn hạn xử thua theo số đo, không đoán. */
+  noteReconnect(ms) {
+    const h = this.reconnectHist;
+    const sec = ms / 1000;
+    h[sec <= 5 ? 's5' : sec <= 15 ? 's15' : sec <= 30 ? 's30' : sec <= 60 ? 's60' : 's90']++;
+  }
+
   /** Độ trễ vòng lặp sự kiện của máy chủ (ms, trung bình gần đây): máy chủ bận thì số này tăng. */
   serverLag() {
     if (!this.loopMon) {

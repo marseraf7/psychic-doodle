@@ -120,4 +120,8 @@ window.I18N.extend('ja', {
   srv_tour_cancelled: '{name}は中止されました',
   srv_tour_finished: '{name}が終了しました。優勝：{winner}',
   lb_unranked: 'まだランキング外です：レーティングが不確定です（偏差 {rd}、{need}以下が必要）。レーティング対局をもう少し打ってください',
+  tf_more: 'その他のオプション',
+  tf_s_checkin: 'チェックイン',
+  tf_s_off: 'オフライン大会',
+  tf_s_desc: '説明あり',
 });

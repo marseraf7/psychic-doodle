@@ -17,4 +17,5 @@ window.I18N.extend('id', {
   fp_running: 'Menganalisis…',
   fp_mark_reviewed: 'Sudah ditinjau',
   fp_mark_dismissed: 'Abaikan',
+  fp_alarm: 'Peringatan: dalam 24 jam terakhir, tinjauan fair play belum selesai untuk satu pun dari {n} permainan antar akun. Periksa log server.',
 });

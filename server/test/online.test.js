@@ -1180,3 +1180,95 @@ test('chỉ tin X-Forwarded-For khi kết nối đến từ proxy (chính máy c
     assert.strictEqual(fromProxy(a), false, String(a));
   }
 });
+
+test('P1: đối thủ rớt mạng → phòng có offlineLeftMs giảm dần; nối lại trong hạn thì mất trường và ghi vào bảng phân bố', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  await a.req({ t: 'createRoom', side: 'first' }, 'room');
+  await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
+  const code = a.room.code, pa = a.me.id;
+  const before = { ...app.hub.reconnectHist };
+  a.close();
+  const m = await b.wait('room', (x) => x.room && x.room.players.some((p) => p.id === pa && p.online === false));
+  const first = m.room.players.find((p) => p.id === pa).offlineLeftMs;
+  assert.ok(first > 0 && first <= 200, 'phần còn lại nằm trong hạn xử thua (200ms trong test): ' + first);
+  assert.strictEqual(m.room.players.find((p) => p.id !== pa).offlineLeftMs, undefined, 'người còn online không có trường này');
+  await sleep(60);
+  const later = app.hub.roomView(app.hub.rooms.get(code)).players.find((p) => p.id === pa).offlineLeftMs;
+  assert.ok(later < first, `giảm dần theo thời gian thật: ${first} → ${later}`);
+  // Nối lại trong hạn: không còn đếm ngược, ván vẫn chạy
+  const backWait = b.wait('room', (x) => x.room && x.room.players.every((p) => p.online));
+  const a2 = await Client.open({ guestKey: a.guestKey });
+  const back = await backWait;
+  assert.strictEqual(back.room.players.some((p) => 'offlineLeftMs' in p), false);
+  assert.strictEqual(back.room.winner, null, 'chưa bị xử thua');
+  const h = app.hub.reconnectHist;
+  assert.ok(h.s5 + h.s15 + h.s30 + h.s60 + h.s90 >= before.s5 + before.s15 + before.s30 + before.s60 + before.s90 + 1, 'một lần nối lại được ghi (bộ đếm dùng chung với các phòng khác của file test)');
+  a2.close(); b.close();
+});
+
+test('P1: nối lại quá hạn thì không có trường đếm ngược và bị tính "gone"; /api/stats có bảng phân bố', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  await a.req({ t: 'createRoom', side: 'first' }, 'room');
+  await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
+  const gone = app.hub.reconnectHist.gone;
+  a.close();
+  const end = await b.wait('room', (x) => x.room && x.room.reason === 'timeout', 3000);
+  assert.strictEqual(end.room.players.some((p) => 'offlineLeftMs' in p), false, 'ván đã xong: không còn đếm ngược');
+  assert.ok(app.hub.reconnectHist.gone >= gone + 1, 'quá hạn được ghi (≥: phòng rớt mạng của test khác cũng có thể hết hạn cùng lúc)');
+  const r = await (await fetch(base + '/api/stats')).json();
+  assert.ok(r.reconnect && typeof r.reconnect.s5 === 'number' && typeof r.players === 'number' && typeof r.games === 'number');
+  b.close();
+});
+
+test('P2: hàng chờ có n = số người khác hợp giờ, báo lại khi có người vào/ra; hai ô giờ khác nhau không đếm lẫn nhau', () => {
+  const hub = app.hub;
+  const sent = [];
+  const realSend = hub.send;
+  hub.send = (pid, m) => { sent.push([pid, m]); };
+  try {
+    hub.queue.clear();
+    const add = (pid, timeLimit, clock) => {
+      hub.queue.set(pid, { pid, timeLimit, clock, key: clock ? 'c' + clock : String(timeLimit), pool: null, since: Date.now(), sitter: false });
+      return hub.queueMsg(pid);
+    };
+    const m0 = add('g_a', 0, '3+2');
+    assert.strictEqual(m0.state, 'searching');
+    assert.strictEqual(m0.n, 0, 'một mình: chưa có ai hợp');
+    assert.deepStrictEqual([m0.base, m0.step, m0.slow], [150, 25, 45000], 'dải Elo và ngưỡng gợi ý do máy chủ quyết');
+    assert.strictEqual(add('g_b', 0, '10+0').n, 0, 'ô giờ khác không tính');
+    assert.strictEqual(hub.queueMsg('g_a').n, 0, 'A vẫn không thấy B');
+    // C cùng ô với A: A được báo n=1
+    sent.length = 0;
+    assert.strictEqual(add('g_c', 0, '3+2').n, 1);
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]), [['g_a', 1]], 'chỉ người có n đổi mới được báo (B và C không)');
+    // D chọn "sao cũng được": hợp với tất cả
+    sent.length = 0;
+    assert.strictEqual(add('g_d', -1, null).n, 3);
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]).sort(), [['g_a', 2], ['g_b', 1], ['g_c', 2]]);
+    // D rời: mọi người trở lại như cũ
+    sent.length = 0;
+    hub.queue.delete('g_d');
+    hub.queueChanged();
+    assert.deepStrictEqual(sent.map(([p, m]) => [p, m.n]).sort(), [['g_a', 1], ['g_b', 0], ['g_c', 1]]);
+    assert.strictEqual(hub.queueMsg('nobody').state, 'idle');
+  } finally {
+    hub.send = realSend;
+    hub.queue.clear();
+  }
+});
+
+test('P2: người chơi thật vào hàng chờ nhận n; người thứ hai cùng ô vào thì ghép được (n không làm hỏng việc ghép)', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  a.send({ t: 'quickMatch', timeLimit: 20 });
+  const q = await a.wait('queue', (m) => m.state === 'searching');
+  assert.strictEqual(q.n, 0);
+  assert.strictEqual(typeof q.base, 'number');
+  b.send({ t: 'quickMatch', timeLimit: 20 });
+  await a.wait('room', (m) => m.room && m.room.players.length === 2, 3000); // ghép được
+  a.close(); b.close();
+});

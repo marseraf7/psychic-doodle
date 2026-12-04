@@ -18,4 +18,6 @@ window.I18N.extend('tr', {
   set_g_game: 'Oyun',
   set_g_display: 'Görünüm',
   set_g_sound: 'Ses ve kontroller',
+  set_motion: 'Hareketi azalt',
+  set_motion_hint: 'Taş, kazanma çizgisi, döndürme ve tahta kaydırma animasyonlarını kapatır. Varsayılan olarak cihaz ayarını izler.',
 });

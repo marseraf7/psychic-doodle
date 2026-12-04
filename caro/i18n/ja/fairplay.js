@@ -17,4 +17,5 @@ window.I18N.extend('ja', {
   fp_running: '解析中…',
   fp_mark_reviewed: '審査済みにする',
   fp_mark_dismissed: '対象外にする',
+  fp_alarm: '警告：過去 24 時間にアカウント同士の対局が {n} 局ありましたが、フェアプレーの審査は一度も完了していません。サーバーのログを確認してください。',
 });

@@ -120,4 +120,8 @@ window.I18N.extend('de', {
   srv_tour_cancelled: '{name} wurde abgesagt',
   srv_tour_finished: '{name} ist beendet – Sieger: {winner}',
   lb_unranked: 'Du bist noch nicht platziert: Deine Wertung ist noch unsicher (Abweichung {rd}, nötig ≤ {need}) – spiele ein paar weitere gewertete Partien',
+  tf_more: 'Weitere Optionen',
+  tf_s_checkin: 'Check-in',
+  tf_s_off: 'Offline-Veranstaltung',
+  tf_s_desc: 'Mit Beschreibung',
 });

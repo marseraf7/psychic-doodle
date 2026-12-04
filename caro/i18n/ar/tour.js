@@ -120,4 +120,8 @@ window.I18N.extend('ar', {
   srv_tour_cancelled: 'أُلغيت {name}',
   srv_tour_finished: 'انتهت {name} – البطل: {winner}',
   lb_unranked: 'لم يتم ترتيبك بعد: تصنيفك لا يزال غير مؤكد (الانحراف {rd}، والمطلوب ≤ {need}) – العب بضع ألعاب مصنّفة أخرى',
+  tf_more: 'خيارات أخرى',
+  tf_s_checkin: 'تأكيد الحضور',
+  tf_s_off: 'حدث حضوري',
+  tf_s_desc: 'يوجد وصف',
 });

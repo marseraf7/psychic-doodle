@@ -120,4 +120,8 @@ window.I18N.extend('cs', {
   srv_tour_cancelled: '{name}: zrušeno',
   srv_tour_finished: '{name}: konec – vítěz: {winner}',
   lb_unranked: 'Zatím nejsi v žebříčku: tvůj rating je ještě nejistý (odchylka {rd}, potřeba ≤ {need}) – odehraj pár dalších hodnocených partií',
+  tf_more: 'Další možnosti',
+  tf_s_checkin: 'Prezence',
+  tf_s_off: 'Offline akce',
+  tf_s_desc: 'Má popis',
 });

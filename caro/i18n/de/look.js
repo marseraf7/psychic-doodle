@@ -18,4 +18,6 @@ window.I18N.extend('de', {
   set_g_game: 'Spiel',
   set_g_display: 'Anzeige',
   set_g_sound: 'Ton & Bedienung',
+  set_motion: 'Bewegung reduzieren',
+  set_motion_hint: 'Schaltet die Animationen von Steinen, Gewinnlinie, Drehung und Brettverschiebung aus. Standardmäßig gilt die Einstellung deines Geräts.',
 });

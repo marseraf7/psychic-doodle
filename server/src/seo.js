@@ -92,6 +92,8 @@ function sitemapXml(paths) {
     .concat(`<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(base + p)}"/>`).join('');
   const urls = [`<url><loc>${xmlEsc(base + '/')}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq><priority>1.0</priority>${alt('/')}</url>`];
   for (const l of SHOWN) urls.push(`<url><loc>${xmlEsc(base + withLang('/', l))}</loc><changefreq>daily</changefreq><priority>0.9</priority>${alt('/')}</url>`);
+  // Trang giới thiệu + tải app (about.html): đổi ngôn ngữ bằng ?lang= như trang chủ → có hreflang
+  urls.push(`<url><loc>${xmlEsc(base + '/about.html')}</loc><changefreq>weekly</changefreq><priority>0.8</priority>${alt('/about.html')}</url>`);
   for (const p of STATIC_PAGES) urls.push(`<url><loc>${xmlEsc(base + p)}</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>`);
   const seen = new Set();
   for (const p of paths || []) {

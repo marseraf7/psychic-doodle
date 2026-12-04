@@ -18,4 +18,6 @@ window.I18N.extend('es', {
   set_g_game: 'Partida',
   set_g_display: 'Pantalla',
   set_g_sound: 'Sonido y controles',
+  set_motion: 'Reducir movimiento',
+  set_motion_hint: 'Desactiva las animaciones de las fichas, la línea ganadora, el giro y el desplazamiento del tablero. Por defecto sigue el ajuste de tu dispositivo.',
 });

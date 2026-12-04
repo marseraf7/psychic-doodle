@@ -20,6 +20,7 @@
     fp_running: 'Đang phân tích…',
     fp_mark_reviewed: 'Đã xem',
     fp_mark_dismissed: 'Bỏ qua',
+    fp_alarm: 'Cảnh báo: trong 24 giờ qua đã có {n} ván giữa hai tài khoản nhưng soát chơi đẹp chưa chạy xong lần nào. Hãy xem nhật ký máy chủ.',
   });
   I.extend('en', {
     fp_title: 'Fair play review',
@@ -39,6 +40,7 @@
     fp_running: 'Analyzing…',
     fp_mark_reviewed: 'Reviewed',
     fp_mark_dismissed: 'Dismiss',
+    fp_alarm: 'Warning: in the past 24 hours, fair play review has not finished for any of {n} games between accounts. Check the server log.',
   });
   I.extend('ru', {
     fp_title: 'Проверка честной игры',
@@ -58,6 +60,7 @@
     fp_running: 'Идёт анализ…',
     fp_mark_reviewed: 'Проверено',
     fp_mark_dismissed: 'Отклонить',
+    fp_alarm: 'Внимание: за последние 24 часа проверка честной игры не завершилась ни разу (партий между аккаунтами: {n}). Проверьте журнал сервера.',
   });
   I.extend('zh', {
     fp_title: '公平对局审查',
@@ -77,5 +80,6 @@
     fp_running: '分析中…',
     fp_mark_reviewed: '已复查',
     fp_mark_dismissed: '忽略',
+    fp_alarm: '警告：过去 24 小时内有 {n} 局账号之间的对局，但公平对局审查一次也没有完成。请查看服务器日志。',
   });
 })();

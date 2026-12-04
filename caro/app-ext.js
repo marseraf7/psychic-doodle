@@ -133,7 +133,7 @@
         const bs = watch ? X : side;
         const as = (s) => {
           const p = room.players.find((q) => q.id === (s === X ? room.seats.x : room.seats.o));
-          return { side: s, name: p ? p.name : '…', rating: p && p.rating, prov: p && p.prov, offline: !!p && p.online === false, me: !watch && s === side,
+          return { side: s, name: p ? p.name : '…', rating: p && p.rating, prov: p && p.prov, offline: !!p && p.online === false, offLeft: p && p.offlineLeftMs, rt: room._rt, me: !watch && s === side,
             uid: p && typeof p.id === 'string' && p.id.startsWith('u_') ? p.id.slice(2) : null, av: (p && p.av) || 0 };
         };
         bottom = as(bs);
