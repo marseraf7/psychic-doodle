@@ -23,6 +23,6 @@
     "@capgo/capacitor-social-login": "8.5.11"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.5.2"
+    "@capacitor/cli": "8.6.3"
   }
 }
