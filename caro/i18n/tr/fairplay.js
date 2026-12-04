@@ -17,4 +17,5 @@ window.I18N.extend('tr', {
   fp_running: 'Analiz ediliyor…',
   fp_mark_reviewed: 'İncelendi',
   fp_mark_dismissed: 'Reddet',
+  fp_alarm: 'Uyarı: son 24 saatte hesaplar arasında {n} oyun oynandı ama adil oyun incelemesi bir kez bile tamamlanmadı. Sunucu günlüğünü kontrol edin.',
 });

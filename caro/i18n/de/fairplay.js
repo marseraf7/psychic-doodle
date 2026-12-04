@@ -18,4 +18,5 @@ window.I18N.extend('de', {
   fp_running: 'Analyse läuft…',
   fp_mark_reviewed: 'Geprüft',
   fp_mark_dismissed: 'Verwerfen',
+  fp_alarm: 'Warnung: In den letzten 24 Stunden wurde die Fairplay-Prüfung für keine der {n} Partien zwischen Konten abgeschlossen. Prüfe das Serverprotokoll.',
 });

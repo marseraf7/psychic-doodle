@@ -6,16 +6,18 @@ name: Desktop Caro (Tauri – thí điểm)
 
 on:
   push:
+    branches: ['**'] # không chạy riêng khi đẩy tag: tag v… do release.yml gọi lại
     paths: ['desktop/**', '.github/workflows/desktop.yml']
   pull_request:
     paths: ['desktop/**', '.github/workflows/desktop.yml']
   workflow_dispatch:
+  workflow_call: # release.yml: dựng bộ cài để đăng lên GitHub Release
 
 permissions:
   contents: read
 
 concurrency:
-  group: desktop-${{ github.ref }}
+  group: desktop-${{ github.workflow }}-${{ github.ref }} # tên workflow: lượt gọi từ release.yml không huỷ lượt thường
   cancel-in-progress: true
 
 env:

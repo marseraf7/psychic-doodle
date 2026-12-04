@@ -18,4 +18,6 @@ window.I18N.extend('pl', {
   set_g_game: 'Gra',
   set_g_display: 'Wygląd',
   set_g_sound: 'Dźwięk i sterowanie',
+  set_motion: 'Ogranicz ruch',
+  set_motion_hint: 'Wyłącza animacje kamieni, linii zwycięstwa, obracania i przesuwania planszy. Domyślnie obowiązuje ustawienie urządzenia.',
 });

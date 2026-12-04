@@ -152,12 +152,16 @@
     return `<form id="tf" class="tform">
       <div class="tf-top"><p class="note">${esc(T('review_note_tour'))}</p><button type="button" class="ghost sm" data-act="tourReset">${icon('retry')}${esc(T('draft_reset'))}</button></div>
       ${K.tplRow ? K.tplRow() : ''}
-      ${fields(['name', 'desc', 'preset'])}
+      ${fields(['name', 'preset'])}
       <p class="hint" id="tf-fmt-hint"></p>
       <button type="button" class="ghost adv-btn" id="tf-adv" data-act="tourAdv" hidden>${icon('sliders')}${esc(T('tadv_settings'))}</button>
       <div id="tf-stages" class="only-ko" hidden></div>
       <p class="est" id="tf-est" aria-live="polite"></p>
-      ${fields(['start', 'time', 'opening', 'rule', 'minutes', 'seeding', 'checkin', 'rated', 'max', 'offline', 'access'])}
+      ${fields(['start', 'time', 'minutes', 'rated', 'max', 'access'])}
+      <!-- Tầng 2: ô ít khi đổi gom vào một khối gập; dòng tóm tắt cho biết đang chọn gì mà không phải mở (P4) -->
+      <details class="fold" id="tf-more"><summary><span>${esc(T('tf_more'))}</span><small id="tf-more-sum"></small></summary>
+        <div class="tf-more-body">${fields(['desc', 'opening', 'rule', 'seeding', 'checkin', 'offline'])}</div>
+      </details>
       <p class="err" id="tf-err"></p>
       <button class="primary wide">${esc(T('tour_submit'))}</button>
     </form>`;
@@ -173,6 +177,19 @@
     const drawStages = () => { if (box) box.innerHTML = SE.html(F.stages, !!ids.full, { max: F.d && F.d.max }); };
     // Chỉ ghi khi đổi (dòng aria-live: trình đọc màn hình không đọc lại câu giống hệt)
     const showEst = () => { const el = $(ids.est), t = estimateText(); if (el && el.textContent !== t) el.textContent = t; };
+    // Dòng tóm tắt của khối "Tuỳ chọn khác" (chỉ form nhanh có): lựa chọn đang áp dụng ở các ô trong khối
+    const sum = form.querySelector('#tf-more-sum');
+    const showMore = () => {
+      if (!sum) return;
+      const d = F.d, ko = F.preset !== 'arena', off = ko && !!d.offline, p = [];
+      if (!off) p.push(T('opening_' + d.opening), T('grule_' + d.rule));
+      if (ko) p.push(T('seed_' + d.seeding));
+      if (ko && !off && d.checkin) p.push(T('tf_s_checkin'));
+      if (off) p.push(T('tf_s_off'));
+      if (String(d.desc || '').trim()) p.push(T('tf_s_desc'));
+      const t = p.join(' · ');
+      if (sum.textContent !== t) sum.textContent = t;
+    };
     const sync = () => {
       const ko = F.preset !== 'arena';
       if (form.preset) form.preset.value = F.preset;
@@ -188,6 +205,7 @@
       if (ids.adv && $(ids.adv)) $(ids.adv).hidden = F.preset !== 'custom';
       if (form.max) { form.max.max = 512; form.max.min = ko ? 3 : 2; }
       showEst();
+      showMore();
     };
     drawStages();
     if (form.preset) {
@@ -210,6 +228,7 @@
       if (k !== 'max' && k !== 'name' && k !== 'desc') return;
       collect(form, true);
       if (k === 'max') showEst();
+      if (k === 'desc') showMore();
     });
     if (box) {
       // Sửa một giai đoạn
@@ -267,6 +286,8 @@
   /** Đưa con trỏ tới ô lỗi (ô ngày giờ: ô ngày đang hiện, không phải ô ẩn giữ giá trị). */
   function focusField(el) {
     if (!el || !el.focus) return;
+    const more = el.closest && el.closest('details'); // ô lỗi nằm trong khối gập (Tuỳ chọn khác) → mở ra rồi mới đưa con trỏ vào
+    if (more && !more.open) more.open = true;
     const box = el.type === 'hidden' && el.closest('[data-dt]');
     (box ? box.querySelector('.dt-d') : el).focus();
   }

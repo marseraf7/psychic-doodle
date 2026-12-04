@@ -36,7 +36,7 @@
     }
     function turn() {
       if (pending) { commit(); void getComputedStyle(canvas).transform; } // đang quay dở: xong nấc cũ, áp kiểu rồi quay tiếp
-      if (reduce && reduce.matches) { q = (q + 1) % 4; requestDraw(); return; }
+      if (window.CaroMotion ? window.CaroMotion.reduced : reduce && reduce.matches) { q = (q + 1) % 4; requestDraw(); return; } // giảm hiệu ứng: xoay ngay, không trượt
       pending = { timer: setTimeout(commit, ROT_MS + 40) }; // phòng khi transitionend không tới (tab ẩn…)
       canvas.style.transition = `transform ${ROT_MS}ms cubic-bezier(0.2, 0.7, 0.3, 1)`;
       canvas.style.transform = 'rotate(90deg)';

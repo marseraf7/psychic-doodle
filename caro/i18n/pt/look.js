@@ -18,4 +18,6 @@ window.I18N.extend('pt', {
   set_g_game: 'Jogo',
   set_g_display: 'Exibição',
   set_g_sound: 'Som e controles',
+  set_motion: 'Reduzir movimento',
+  set_motion_hint: 'Desativa as animações das peças, da linha vencedora, da rotação e do deslocamento do tabuleiro. Por padrão segue a configuração do seu dispositivo.',
 });

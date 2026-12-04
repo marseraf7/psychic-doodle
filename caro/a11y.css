@@ -39,3 +39,11 @@ body:has(#pl-bot:not([hidden])) #a11y-panel { bottom: 152px; }
 .a11y-opt input { margin-top: 4px; flex: 0 0 auto; }
 .a11y-opt span { min-width: 0; }
 .a11y-opt small { display: block; color: var(--muted); }
+
+/* Giảm hiệu ứng (motion.js): theo cài đặt người chơi, mặc định theo prefers-reduced-motion của thiết bị. Chuyển động CSS gần như bỏ hết;
+   vòng quay "đang tải" chỉ chậm lại (phải còn báo hiệu đang làm việc). Phần vẽ trên canvas do board-view.js tự bỏ. */
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}
+body.reduce-motion .spinner { animation-duration: 3s !important; animation-iteration-count: infinite !important; }

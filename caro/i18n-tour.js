@@ -128,6 +128,10 @@
     srv_tour_cancelled: 'Giải {name} đã bị huỷ',
     srv_tour_finished: 'Giải {name} đã kết thúc. Vô địch: {winner}',
     lb_unranked: 'Bạn chưa có tên trên bảng vì điểm chưa ổn định (độ lệch {rd}, cần ≤ {need}). Hãy chơi thêm vài ván tính điểm.',
+    tf_more: 'Tuỳ chọn khác',
+    tf_s_checkin: 'Điểm danh',
+    tf_s_off: 'Giải ngoài đời',
+    tf_s_desc: 'Có mô tả',
   });
 
   // ================================================================ English
@@ -252,6 +256,10 @@
     srv_tour_cancelled: '{name} was cancelled',
     srv_tour_finished: '{name} is over – champion: {winner}',
     lb_unranked: 'You are not ranked yet: your rating is still uncertain (deviation {rd}, needs ≤ {need}) – play a few more rated games',
+    tf_more: 'More options',
+    tf_s_checkin: 'Check-in',
+    tf_s_off: 'Offline event',
+    tf_s_desc: 'Has description',
   });
 
   // ================================================================ Русский
@@ -376,6 +384,10 @@
     srv_tour_cancelled: 'Турнир {name} отменён',
     srv_tour_finished: 'Турнир {name} завершён, победитель: {winner}',
     lb_unranked: 'Вас пока нет в рейтинге: рейтинг ещё неточный (отклонение {rd}, нужно ≤ {need}) — сыграйте ещё несколько рейтинговых партий',
+    tf_more: 'Другие параметры',
+    tf_s_checkin: 'Подтверждение участия',
+    tf_s_off: 'Офлайн-турнир',
+    tf_s_desc: 'Есть описание',
   });
 
   // ================================================================ 中文
@@ -500,5 +512,9 @@
     srv_tour_cancelled: '{name} 已取消',
     srv_tour_finished: '{name} 已结束——冠军：{winner}',
     lb_unranked: '你还未上榜：等级分还不够稳定（偏差 {rd}，需要 ≤ {need}）——再下几盘计分对局',
+    tf_more: '更多选项',
+    tf_s_checkin: '签到',
+    tf_s_off: '线下赛事',
+    tf_s_desc: '已填简介',
   });
 })();
