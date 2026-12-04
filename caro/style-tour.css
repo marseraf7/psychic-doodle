@@ -120,6 +120,11 @@ details.card[open] summary { margin-bottom: 8px; }
 #tf-stages:not([hidden]) { display: flex; flex-direction: column; gap: 8px; }
 details.fold { border-top: 1px solid var(--panel-border); padding-top: 8px; }
 details.fold > summary { cursor: pointer; font-size: var(--fs-sm); padding: 2px 0 6px; }
+/* Form tạo giải nhanh – khối "Tuỳ chọn khác": tên khối giữ nguyên, dòng tóm tắt cắt "…" khi dài */
+#tf-more > summary { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+#tf-more > summary > span { flex: none; font-weight: var(--fw-semibold); }
+#tf-more > summary > small { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+#tf-more .tf-more-body { display: flex; flex-direction: column; gap: 10px; padding-block-start: 4px; }
 .tour-body h6 { margin: 8px 0 4px; font-size: var(--fs-xs); color: var(--muted); font-weight: var(--fw-semibold); text-transform: uppercase; }
 .br-h { margin: 12px 0 4px; font-size: var(--fs-sm); color: var(--text); font-weight: var(--fw-bold); }
 .mlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }

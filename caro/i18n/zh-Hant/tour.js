@@ -120,4 +120,8 @@ window.I18N.extend('zh-Hant', {
   srv_tour_cancelled: '{name} 已取消',
   srv_tour_finished: '{name} 已結束——冠軍：{winner}',
   lb_unranked: '你還未上榜：等級分還不夠穩定（偏差 {rd}，需要 ≤ {need}）——再下幾盤計分對局',
+  tf_more: '更多選項',
+  tf_s_checkin: '簽到',
+  tf_s_off: '線下賽事',
+  tf_s_desc: '已填簡介',
 });

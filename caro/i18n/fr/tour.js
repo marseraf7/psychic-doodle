@@ -120,4 +120,8 @@ window.I18N.extend('fr', {
   srv_tour_cancelled: '{name} a été annulé',
   srv_tour_finished: '{name} est terminé – champion : {winner}',
   lb_unranked: 'Vous n’êtes pas encore classé : votre cote est encore incertaine (écart {rd}, il faut ≤ {need}) – jouez encore quelques parties classées',
+  tf_more: 'Plus d’options',
+  tf_s_checkin: 'Confirmation de présence',
+  tf_s_off: 'Événement en présentiel',
+  tf_s_desc: 'Avec description',
 });

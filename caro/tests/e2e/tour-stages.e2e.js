@@ -24,7 +24,7 @@ const { setup, play, roomOf, sleep } = require('./helpers.js');
     await boss.fill('#tf input[name=name]', name);
     await boss.selectOption('#tf select[name=preset]', preset); await sleep(100);
     await edit();
-    await boss.uncheck('#tf input[name=checkin]');
+    await boss.$eval('#tf-more', (e) => { e.open = true; }); await boss.uncheck('#tf input[name=checkin]');
   }
   async function joinAll(name) {
     for (const p of ps) {

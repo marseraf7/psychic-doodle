@@ -120,4 +120,8 @@ window.I18N.extend('tr', {
   srv_tour_cancelled: 'İptal edildi: {name}',
   srv_tour_finished: '{name} bitti – şampiyon: {winner}',
   lb_unranked: 'Henüz sıralamada değilsin: puanın hâlâ belirsiz (sapma {rd}, ≤ {need} gerekir) – birkaç puanlı oyun daha oyna',
+  tf_more: 'Diğer seçenekler',
+  tf_s_checkin: 'Giriş onayı',
+  tf_s_off: 'Yüz yüze etkinlik',
+  tf_s_desc: 'Açıklaması var',
 });
