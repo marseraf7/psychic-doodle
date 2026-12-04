@@ -87,4 +87,5 @@ window.I18N.extend('pt', {
   move_unconfirmed: 'O servidor não confirmou sua jogada – o tabuleiro foi ressincronizado',
   offline_only_link: 'Esta cópia funciona só offline; as salas online não estão disponíveis',
   unrated: 'Esta partida não vale rating (terminou cedo demais ou vocês já jogaram 5 partidas valendo rating hoje)',
+  opp_off_left: 'O adversário desconectou. Se não voltar, você vence em {t}',
 });

@@ -87,4 +87,5 @@ window.I18N.extend('cs', {
   move_unconfirmed: 'Server nepotvrdil tvůj tah – deska byla znovu synchronizována',
   offline_only_link: 'Tato kopie je jen offline; online místnosti nejsou k dispozici',
   unrated: 'Tato partie není hodnocená (skončila příliš brzy, nebo jste spolu dnes už odehráli 5 hodnocených partií)',
+  opp_off_left: 'Soupeř se odpojil. Pokud se nevrátí, za {t} vyhrajete',
 });

@@ -87,4 +87,5 @@ window.I18N.extend('zh-Hant', {
   move_unconfirmed: '伺服器未確認你的落子——已重新同步棋盤',
   offline_only_link: '目前版本僅支援離線遊戲，無法加入線上房間',
   unrated: '本局不計 Elo 積分（結束得太早，或你們今天已經進行了 5 局計分對局）',
+  opp_off_left: '對手已斷線。若未回來，{t} 後你將獲勝',
 });

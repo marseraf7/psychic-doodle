@@ -87,4 +87,5 @@ window.I18N.extend('id', {
   move_unconfirmed: 'Server belum mengonfirmasi langkahmu – papan disinkronkan ulang',
   offline_only_link: 'Salinan ini hanya untuk offline; ruang online tidak tersedia',
   unrated: 'Permainan ini tidak masuk rating (berakhir terlalu cepat, atau kalian sudah memainkan 5 permainan ber-rating hari ini)',
+  opp_off_left: 'Lawan terputus. Jika tidak kembali, kamu menang dalam {t}',
 });

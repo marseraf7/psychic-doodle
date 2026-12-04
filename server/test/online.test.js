@@ -1180,3 +1180,44 @@ test('chỉ tin X-Forwarded-For khi kết nối đến từ proxy (chính máy c
     assert.strictEqual(fromProxy(a), false, String(a));
   }
 });
+
+test('P1: đối thủ rớt mạng → phòng có offlineLeftMs giảm dần; nối lại trong hạn thì mất trường và ghi vào bảng phân bố', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  await a.req({ t: 'createRoom', side: 'first' }, 'room');
+  await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
+  const code = a.room.code, pa = a.me.id;
+  const before = { ...app.hub.reconnectHist };
+  a.close();
+  const m = await b.wait('room', (x) => x.room && x.room.players.some((p) => p.id === pa && p.online === false));
+  const first = m.room.players.find((p) => p.id === pa).offlineLeftMs;
+  assert.ok(first > 0 && first <= 200, 'phần còn lại nằm trong hạn xử thua (200ms trong test): ' + first);
+  assert.strictEqual(m.room.players.find((p) => p.id !== pa).offlineLeftMs, undefined, 'người còn online không có trường này');
+  await sleep(60);
+  const later = app.hub.roomView(app.hub.rooms.get(code)).players.find((p) => p.id === pa).offlineLeftMs;
+  assert.ok(later < first, `giảm dần theo thời gian thật: ${first} → ${later}`);
+  // Nối lại trong hạn: không còn đếm ngược, ván vẫn chạy
+  const backWait = b.wait('room', (x) => x.room && x.room.players.every((p) => p.online));
+  const a2 = await Client.open({ guestKey: a.guestKey });
+  const back = await backWait;
+  assert.strictEqual(back.room.players.some((p) => 'offlineLeftMs' in p), false);
+  assert.strictEqual(back.room.winner, null, 'chưa bị xử thua');
+  const h = app.hub.reconnectHist;
+  assert.ok(h.s5 + h.s15 + h.s30 + h.s60 + h.s90 >= before.s5 + before.s15 + before.s30 + before.s60 + before.s90 + 1, 'một lần nối lại được ghi (bộ đếm dùng chung với các phòng khác của file test)');
+  a2.close(); b.close();
+});
+
+test('P1: nối lại quá hạn thì không có trường đếm ngược và bị tính "gone"; /api/stats có bảng phân bố', async () => {
+  const a = await Client.open();
+  const b = await Client.open();
+  await a.req({ t: 'createRoom', side: 'first' }, 'room');
+  await b.req({ t: 'joinRoom', code: a.room.code, password: a.room.password }, 'room');
+  const gone = app.hub.reconnectHist.gone;
+  a.close();
+  const end = await b.wait('room', (x) => x.room && x.room.reason === 'timeout', 3000);
+  assert.strictEqual(end.room.players.some((p) => 'offlineLeftMs' in p), false, 'ván đã xong: không còn đếm ngược');
+  assert.ok(app.hub.reconnectHist.gone >= gone + 1, 'quá hạn được ghi (≥: phòng rớt mạng của test khác cũng có thể hết hạn cùng lúc)');
+  const r = await (await fetch(base + '/api/stats')).json();
+  assert.ok(r.reconnect && typeof r.reconnect.s5 === 'number' && typeof r.players === 'number' && typeof r.games === 'number');
+  b.close();
+});

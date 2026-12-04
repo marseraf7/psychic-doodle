@@ -86,6 +86,17 @@
       }, OPT_CONFIRM_MS);
     }
 
+    /** Đối thủ vừa rớt mạng giữa ván: báo một lần, kèm số giây còn lại trước khi mình được xử thắng (P1). */
+    function noteOppDropped(prev, room, me, watch) {
+      if (watch || !toast || room.winner) return;
+      const opp = room.players.find((p) => p.id !== me);
+      if (!opp || opp.offlineLeftMs == null) return;
+      const po = prev && prev.gameNo === room.gameNo && prev.players.find((p) => p.id === opp.id);
+      if (po && po.online === false) return; // đã báo rồi
+      const s = Math.ceil(opp.offlineLeftMs / 1000);
+      toast(T('opp_off_left', { t: Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }), 5000);
+    }
+
     /** Dựng lại bàn cờ theo trạng thái phòng từ máy chủ. */
     function applyRoom(room, me, watch) {
       const prev = state.online && state.online.room;
@@ -99,6 +110,8 @@
       state.winCells = room.winCells;
       state.pending = null;
       state.thinking = false;
+      if (room._rt == null) room._rt = performance.now(); // lúc nhận phòng: gốc đếm ngược offlineLeftMs (player-strips.js); dựng lại cùng phòng (resyncLocal) không đặt lại
+      noteOppDropped(prev, room, me, watch);
       state.online = { room, me, side: watch ? 0 : side, watch: !!watch };
       state.clock = room.turnLeft != null && !room.winner ? { endsAt: performance.now() + room.turnLeft, local: false } : null;
       state.clocks = room.clocks ? { ...room.clocks, running: room.winner ? 0 : room.clocks.running, at: performance.now() } : null;

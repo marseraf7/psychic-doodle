@@ -335,7 +335,7 @@ function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0' }) {
       const wait = hit(apiHits, clientIp(req), API_RATE, 60000, Date.now());
       if (wait) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(wait) });
       const c = hub.counts();
-      return json(res, 200, { players: c.players, games: c.games }, { 'cache-control': 'no-cache' });
+      return json(res, 200, { players: c.players, games: c.games, reconnect: hub.reconnectHist }, { 'cache-control': 'no-cache' }); // reconnect: phân bố thời gian rớt mạng giữa ván (hub/lobby.js noteReconnect)
     }
     if (url === '/api/leaderboard' || url === '/api/storm/leaderboard' || /^\/api\/player\/[a-z0-9_.]{3,20}$/i.test(url)) return serveApi(url, u.searchParams, req, res);
     // Lược đồ JSON cấu hình giải đấu Offline (chatbot AI / công cụ ngoài – caro/otour-spec-io.js) + các mẫu giải làm ví dụ

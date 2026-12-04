@@ -87,4 +87,5 @@ window.I18N.extend('it', {
   move_unconfirmed: 'Il server non ha confermato la tua mossa: la scacchiera è stata risincronizzata',
   offline_only_link: 'Questa copia funziona solo offline: le stanze online non sono disponibili',
   unrated: 'Questa partita non conta per il rating (è finita troppo presto, oppure oggi avete già giocato 5 partite valide tra voi)',
+  opp_off_left: 'L’avversario si è disconnesso. Se non torna, vinci tra {t}',
 });

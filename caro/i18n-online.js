@@ -96,6 +96,7 @@
     move_unconfirmed: 'Máy chủ chưa nhận nước đi này nên bàn cờ đã được đồng bộ lại',
     offline_only_link: 'Bản này chỉ chơi offline, không vào phòng online được',
     unrated: 'Ván này không tính Elo (kết thúc quá sớm, hoặc hôm nay hai bạn đã đấu đủ 5 ván tính điểm)',
+    opp_off_left: 'Đối thủ mất kết nối. Nếu không quay lại, bạn thắng sau {t}',
   });
 
   // ================================================================ English
@@ -187,6 +188,7 @@
     move_unconfirmed: 'The server has not confirmed your move – the board was resynced',
     offline_only_link: 'This copy is offline-only; online rooms are not available',
     unrated: 'This game is not rated (it ended too early, or you have already played 5 rated games against each other today)',
+    opp_off_left: 'Opponent disconnected. If they don\'t return, you win in {t}',
   });
 
   // ================================================================ Русский
@@ -278,6 +280,7 @@
     move_unconfirmed: 'Сервер не подтвердил ход — доска синхронизирована заново',
     offline_only_link: 'Эта версия работает только офлайн, онлайн-комнаты недоступны',
     unrated: 'Партия не учтена в рейтинге (закончилась слишком рано или вы уже сыграли друг с другом 5 рейтинговых партий сегодня)',
+    opp_off_left: 'Соперник отключился. Если он не вернётся, вы победите через {t}',
   });
 
   // ================================================================ 中文
@@ -369,5 +372,6 @@
     move_unconfirmed: '服务器未确认你的落子——已重新同步棋盘',
     offline_only_link: '当前版本仅支持离线游戏，无法加入在线房间',
     unrated: '本局不计 Elo 积分（结束得太早，或你们今天已经进行了 5 局计分对局）',
+    opp_off_left: '对手已掉线。若未回来，{t} 后你将获胜',
   });
 })();

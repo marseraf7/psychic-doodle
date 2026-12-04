@@ -87,4 +87,5 @@ window.I18N.extend('es', {
   move_unconfirmed: 'El servidor no ha confirmado tu jugada: se ha resincronizado el tablero',
   offline_only_link: 'Esta copia solo funciona sin conexión; las salas en línea no están disponibles',
   unrated: 'Esta partida no puntúa (terminó demasiado pronto o ya se han jugado hoy 5 partidas puntuables entre los dos)',
+  opp_off_left: 'Tu rival se desconectó. Si no vuelve, ganas en {t}',
 });

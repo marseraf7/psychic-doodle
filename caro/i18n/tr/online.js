@@ -87,4 +87,5 @@ window.I18N.extend('tr', {
   move_unconfirmed: 'Sunucu hamleni onaylamadı – tahta yeniden eşitlendi',
   offline_only_link: 'Bu kopya yalnızca çevrimdışı çalışır; online odalar kullanılamıyor',
   unrated: 'Bu oyun puansız (çok erken bitti ya da bugün birbirinizle zaten 5 puanlı oyun oynadınız)',
+  opp_off_left: 'Rakibin bağlantısı koptu. Dönmezse {t} sonra kazanırsın',
 });

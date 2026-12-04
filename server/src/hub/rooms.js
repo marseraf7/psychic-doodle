@@ -29,6 +29,9 @@ class Rooms {
     v.pool = pool;
     for (const p of v.players) {
       p.online = this.isOnline(p.id);
+      // Mất kết nối giữa ván: còn bao lâu nữa thì bị xử thua (tương đối như turnLeft – không phụ thuộc đồng hồ máy khách)
+      const ft = !p.online && room.active ? this.forfeitTimers.get(p.id) : null;
+      if (ft && ft.dueAt) p.offlineLeftMs = Math.max(0, ft.dueAt - Date.now());
       const u = uidOf(p.id) && this.store.users.get(uidOf(p.id));
       if (u) { const r = R.ratingIn(u, pool); p.rating = r.r; p.prov = r.prov; }
     }

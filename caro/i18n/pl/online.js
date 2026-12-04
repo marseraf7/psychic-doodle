@@ -87,4 +87,5 @@ window.I18N.extend('pl', {
   move_unconfirmed: 'Serwer nie potwierdził Twojego ruchu – plansza została zsynchronizowana',
   offline_only_link: 'Ta kopia działa tylko offline; pokoje online są niedostępne',
   unrated: 'Ta partia nie jest rankingowa (skończyła się zbyt wcześnie albo rozegraliście dziś już 5 partii rankingowych)',
+  opp_off_left: 'Przeciwnik został rozłączony. Jeśli nie wróci, wygrasz za {t}',
 });
