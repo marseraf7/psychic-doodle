@@ -1,0 +1,20 @@
+// Ukrainian (uk) – bản dịch của caro/i18n-fairplay.js (docs/dich/uk.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('uk', {
+  fp_title: 'Перевірка чесної гри',
+  fp_hint: 'Партії для перевірки. Числа лише довідкові: нічого не карається автоматично, рішення ухвалює адміністратор.',
+  fp_open_n: 'Чекає перевірки партій: {n}',
+  fp_empty: 'У цьому списку немає партій.',
+  fp_st_open: 'До перевірки',
+  fp_st_reviewed: 'Перевірено',
+  fp_st_dismissed: 'Відхилено',
+  fp_st_all: 'Усі',
+  fp_why_blur: 'Часто залишав вкладку',
+  fp_why_tour_top: 'Перша дошка турніру',
+  fp_why_report: 'Скарга на шахрайство',
+  fp_blur: 'залишав вкладку {n} р., {s} с',
+  fp_stats: 'збіг із рушієм {m}% · середнє падіння {l}% · точність {a}% (ходів: {n})',
+  fp_analyze: 'Порівняти з рушієм',
+  fp_running: 'Аналізуємо…',
+  fp_mark_reviewed: 'Перевірено',
+  fp_mark_dismissed: 'Відхилити',
+});

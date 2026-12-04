@@ -81,7 +81,7 @@ const LONG = 'Giải giao hữu mùa đông các câu lạc bộ phía Bắc m�
         if (ins.length >= 2) { await ins[0].fill('2'); await ins[1].fill('1'); await ins[1].press('Enter'); await sleep(1200); }
         await boss.click('[data-act="otScoreClose"]').catch(() => {}); await sleep(300);
         await boss.click('.ot-tabs [data-tab="more"]'); await sleep(700);
-        ok(await boss.evaluate(() => { const li = document.querySelector('.ot-log li'); if (!li) return false; const a = li.children[0].getBoundingClientRect(), b = li.children[1].getBoundingClientRect(); return b.left - a.right >= 6 || b.top > a.top; }), 'R4: nhật ký – người ghi và nội dung cách nhau');
+        ok(await boss.evaluate(() => { const li = document.querySelector('.ot-log li'); if (!li) return false; const a = li.children[0].getBoundingClientRect(), b = li.children[1].getBoundingClientRect(); const rtl = getComputedStyle(li).direction === 'rtl'; return (rtl ? a.left - b.right : b.left - a.right) >= 6 || b.top > a.top; /* RTL (he, fa, ar): người ghi nằm bên phải nội dung */ }), 'R4: nhật ký – người ghi và nội dung cách nhau');
         report(`${id} [more + nhật ký]`, await audit(boss));
       }
       await boss.click('[data-act="otScoreClose"]').catch(() => {}); await sleep(300);
