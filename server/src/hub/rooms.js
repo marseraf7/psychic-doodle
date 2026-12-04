@@ -324,6 +324,7 @@ class Rooms {
         xId: ux && ux.id, oId: uo && uo.id, xName: name(xPid), oName: name(oPid),
         winner: room.winner, reason: room.reason, moves,
       });
+      if (ux && uo && ux !== uo) this.fpNoteGame(); // công tắc người chết của soát chơi đẹp: đếm ở chỗ lưu ván (fairplay.js · fpWatch)
       if (ux && uo && ux !== uo) this.fpOnSettle(room, room.lastShare, rated); // soát chơi đẹp (fairplay.js) – hàng chờ "rời tab nhiều" / "bàn đầu" chỉ ván tính điểm
     }
     if (moves.length) this.srcGames([xPid, oPid]); // thống kê nguồn: số ván (sources.js)

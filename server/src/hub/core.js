@@ -43,6 +43,7 @@ class Hub {
     this.offlineAt = new Map(); // pid -> thời điểm mất kết nối
     this.forfeitTimers = new Map(); // pid -> hẹn giờ xử thua khi mất kết nối
     this.reconnectHist = { s5: 0, s15: 0, s30: 0, s60: 0, s90: 0, gone: 0 }; // rớt mạng giữa ván: nối lại sau ≤5/15/30/60/90 s, hoặc quá hạn (xử thua / huỷ) – /api/stats
+    this.heals = { clock: 0, forfeit: 0, stale: 0 }; // người gác (liveness.js): số lần phải dựng lại hẹn giờ của ván – /api/stats
     this.fails = new Map();
     this.queue = new Map(); // pid -> { pid, timeLimit, since }: hàng chờ tìm trận nhanh
     this.matchTimer = null;
@@ -394,6 +395,8 @@ class Hub {
     this.safeTimer('corrBeat', () => this.corrBeat(now)); // nhịp sống + bù thời gian máy chủ treo (corr.js) – trước khi quét hết giờ
     this.corrSweep(now); // ván chơi theo lượt quá hạn (corr.js – C1)
     this.srcSweep(now); // thống kê nguồn người chơi: dọn dữ liệu cũ mỗi ngày (sources.js)
+    this.safeTimer('liveGuard', () => this.liveGuard(now)); // người gác: ván đang chạy phải có hẹn giờ kết thúc nó (liveness.js)
+    this.safeTimer('fpWatch', () => this.fpWatch(now)); // soát chơi đẹp gãy im lặng: có ván mà không lần nào chạy xong (fairplay.js)
     for (const room of [...this.rooms.values()]) {
       for (const p of [...room.players]) {
         const off = this.offlineAt.get(p.id);

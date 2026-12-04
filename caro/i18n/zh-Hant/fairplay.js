@@ -17,4 +17,5 @@ window.I18N.extend('zh-Hant', {
   fp_running: '分析中…',
   fp_mark_reviewed: '已複查',
   fp_mark_dismissed: '忽略',
+  fp_alarm: '警告：過去 24 小時內有 {n} 局帳號之間的對局，但公平對局審查一次也沒有完成。請查看伺服器日誌。',
 });

@@ -97,7 +97,11 @@ class Auth {
     // Không có tài khoản / chỉ đăng nhập Google: đếm lần sai TRƯỚC (như passOk), rồi vẫn băm giả cho thời gian trả lời
     // giống tài khoản thật (I-1) – không dò được tên nào tồn tại
     if (!user || !user.pass) { this.fail(rules); await dummyCheckPassword(password); throw E('bad_login'); }
-    if (!(await this.passOk(rules, password, user.pass))) throw E('bad_login');
+    const pass = user.pass;
+    if (!(await this.passOk(rules, password, pass))) throw E('bad_login');
+    // Quy ước await (P5): trạng thái đọc trước lần chờ phải còn đúng sau lần chờ. Trong lúc băm, tài khoản bị xoá hoặc vừa đổi /
+    // đặt lại mật khẩu (thường vì mật khẩu cũ đã lộ) thì không cấp phiên theo mật khẩu cũ.
+    if (this.store.users.get(user.id) !== user || user.pass !== pass) throw E('bad_login');
     this.loginConn(conn, user);
   }
 
@@ -177,13 +181,15 @@ class Auth {
     const me = this.requireUser(conn);
     if (typeof next !== 'string' || next.length < 6 || next.length > 100) throw E('short_password');
     if (weakPassword(next, me.username)) throw E('weak_password');
-    if (me.pass) {
+    const old = me.pass;
+    if (old) {
       const rules = [['pw:' + me.id, 8]];
       this.limit(rules);
-      if (!(await this.passOk(rules, current, me.pass))) throw E('wrong_password');
+      if (!(await this.passOk(rules, current, old))) throw E('wrong_password');
     }
     const pass = await hashPassword(next);
     if (this.store.users.get(me.id) !== me) throw E('need_account'); // tài khoản bị xoá trong lúc băm
+    if (me.pass !== old) throw E('wrong_password'); // mật khẩu vừa đổi ở nơi khác trong lúc băm: mật khẩu "hiện tại" đã kiểm không còn đúng
     me.pass = pass;
     this.store.touch(me);
     this.store.dropOtherSessions(me.id, conn.token); // đăng xuất các thiết bị khác
@@ -210,8 +216,10 @@ class Auth {
     if (me.pass) {
       const rules = [['pw:' + me.id, 8]];
       this.limit(rules);
-      if (!(await this.passOk(rules, password, me.pass))) throw E('wrong_password');
+      const old = me.pass;
+      if (!(await this.passOk(rules, password, old))) throw E('wrong_password');
       if (this.store.users.get(me.id) !== me) throw E('need_account');
+      if (me.pass !== old) throw E('wrong_password'); // đổi mật khẩu ở nơi khác trong lúc băm
     }
     const owner = email && this.store.byEmail.get(email);
     if (owner && owner !== me) throw E('email_taken');
@@ -309,8 +317,10 @@ class Auth {
     const rules = [['del:' + me.id, 8]];
     this.limit(rules);
     if (me.pass) {
-      if (!(await this.passOk(rules, password, me.pass))) throw E('wrong_password');
+      const old = me.pass;
+      if (!(await this.passOk(rules, password, old))) throw E('wrong_password');
       if (this.store.users.get(me.id) !== me) return; // đã xoá ở thiết bị khác trong lúc băm
+      if (me.pass !== old) throw E('wrong_password'); // đổi mật khẩu ở nơi khác trong lúc băm: mật khẩu cũ không xoá được tài khoản
     } else if (String(confirm || '').trim().toLowerCase() !== me.username) {
       this.fail(rules);
       throw E('confirm_username');

@@ -44,6 +44,7 @@
  *   host-login.js  – Đăng nhập bằng Telegram / VK Mini App: kiểm dữ liệu khởi chạy có chữ ký, liên kết / hủy liên kết
  *   terms.js       – Đồng ý Điều khoản dịch vụ: kiểm phiên bản lúc tạo tài khoản, acceptTerms cho tài khoản cũ
  *   data-export.js – Xuất dữ liệu cá nhân (GDPR Điều 15 / 20): exportData → một JSON mọi dữ liệu của chính mình, 1 lần / 10 phút (store-export.js)
+ *   liveness.js    – người gác: ván đang chạy phải có hẹn giờ kết thúc nó (hết lượt / mất kết nối); lệch thì dựng lại, đếm heals
  * Mỗi phần là một lớp chỉ chứa phương thức; ở đây gộp tất cả vào Hub.prototype.
  * Tin nhắn loại X do phương thức on_X xử lý. Không phụ thuộc thư viện WebSocket:
  * mỗi kết nối chỉ cần có conn.send(obj) và conn.ip.
@@ -57,6 +58,7 @@ const { Devices } = require('./devices.js');
 const { Rooms } = require('./rooms.js');
 const { Challenges } = require('./challenges.js');
 const { Matchmaking } = require('./matchmaking.js');
+const { Liveness } = require('./liveness.js');
 const { Clubs } = require('./clubs.js');
 const { ClubManage } = require('./club-manage.js');
 const { ClubTalk } = require('./club-talk.js');
@@ -117,7 +119,7 @@ const { Terms } = require('./terms.js'); // đồng ý Điều khoản dịch v�
 const { DataExport } = require('./data-export.js'); // xuất dữ liệu cá nhân (gói tuân thủ)
 const { compareVersions, verifyGoogleToken } = require('./shared.js');
 
-for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Reports, ReportsAdmin, MoneyFlag, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin, Terms, DataExport]) {
+for (const part of [Auth, Social, History, Devices, Rooms, Challenges, Matchmaking, Liveness, Clubs, ClubManage, ClubTalk, ClubBattle, Tournaments, TourRun, Arena, Bracket, BracketMark, TourReg, TourScore, TourManage, TourFun, TourTpl, TourNotes, TourOpts, TourImg, TourArrange, OTour, OTourRun, OTourUndo, OTourRace, OTourLeague, OTourSched, OTourGames, OTourNext, OTourMulti, OTourLazy, OTourDisc, OTourAi, TourPush, Admin, Reports, ReportsAdmin, MoneyFlag, Watch, Profile, Playban, Api, ApiV1, Corr, Broadcast, Classroom, Og, Progress, Disputes, Evals, Lobby, AvatarPart, Insights, League, Fairplay, Recap, Sources, WeeklyCup, HostLogin, Terms, DataExport]) {
   for (const name of Object.getOwnPropertyNames(part.prototype)) {
     if (name === 'constructor') continue;
     if (Object.prototype.hasOwnProperty.call(Hub.prototype, name)) throw new Error('Hub: trùng phương thức ' + name);

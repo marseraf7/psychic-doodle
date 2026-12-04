@@ -18,4 +18,5 @@ window.I18N.extend('fr', {
   fp_running: 'Analyse en cours…',
   fp_mark_reviewed: 'Examinée',
   fp_mark_dismissed: 'Écarter',
+  fp_alarm: 'Attention : au cours des dernières 24 heures, le contrôle du fair-play n’a abouti pour aucune des {n} parties entre comptes. Consultez le journal du serveur.',
 });

@@ -67,7 +67,7 @@ test('pong: số người online (mỗi người một lần dù mở nhiều k�
   const st = await (await fetch(url.replace('ws:', 'http:').replace('/ws', '/api/stats'))).json();
   assert.strictEqual(st.players, 2);
   assert.strictEqual(st.games, 1);
-  assert.deepStrictEqual(Object.keys(st).sort(), ['games', 'players', 'reconnect']); // reconnect: bảng phân bố rớt mạng giữa ván (P1) – chỉ số đếm, không lộ ai
+  assert.deepStrictEqual(Object.keys(st).sort(), ['games', 'heals', 'players', 'reconnect']); // reconnect: bảng phân bố rớt mạng giữa ván (P1); heals: người gác (P5) – chỉ số đếm, không lộ ai
   // Đã giữ số đếm: gọi dồn không đếm lại
   b.close();
   await new Promise((r) => setTimeout(r, 50));

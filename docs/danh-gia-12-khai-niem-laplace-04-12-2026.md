@@ -112,7 +112,7 @@ Mỗi việc là một PR nhỏ. Chuỗi giao diện mới đủ vi / en / ru / 
 | `hub/stages-knock.js:85` | Không áp dụng: gọi sau khi một trận xong; `cur` lấy từ vòng hiện tại. |
 | `hub/otour-multi.js:130`, `stages-weekly.js:92`, `league-core.js:44`, `storm-verify.js:55` | Đã có chốt chặn (`ss.length`, `!f.length`, `run.length >= SUSPECT_RUN`, `!line.length`). |
 | `hub/classroom.js:228` | Đường rỗng là hợp lệ (gốc cây) – không phải bẫy. |
-| `hub/stages-golf.js:81,139`, `stages-circuit.js:107`, `stages-backyard.js:38`, `stages-weekly.js:104,119` | **Chưa xác minh sâu** – cần xem tập `eligible` / `events` có thể rỗng khi cấu hình sai không. Việc cho P5. |
+| `hub/stages-golf.js:81,139`, `stages-circuit.js:107`, `stages-backyard.js:38`, `stages-weekly.js:104,119` | **Đã xác minh ở P5** (mục 8): không chỗ nào là bẫy. |
 
 Không thấy lỗi "đúng rỗng" đang gây hại trong số đã xem. Quy ước nên ghi vào checklist review: **mọi `every` dùng để kết luận
 "đã xong / hợp lệ / sạch" phải đi kèm điều kiện tập không rỗng hoặc có chú thích vì sao tập luôn có phần tử.**
@@ -143,3 +143,42 @@ Không thấy lỗi "đúng rỗng" đang gây hại trong số đã xem. Quy ư
 - Làm theo thứ tự P1 → P2 → P3 → P4 → P5 → P6 (mỗi việc một PR), hay chỉ chọn một vài việc?
 - Ngưỡng chờ ghép trận để hiện lối thoát (khởi điểm 45 giây) và hạn rớt mạng (giữ 90 giây): chấp nhận số khởi điểm rồi đo lại bằng `rum.js`?
 - Form tạo giải: tầng 1 giữ đúng 5 ô như đề xuất, hay thêm / bớt ô?
+
+## 8. Kết quả P5 (04/12/2026)
+
+**Người gác** (`server/src/hub/liveness.js`, gọi từ `sweep()` mỗi phút). Bất biến: ván đang chạy có hạn lượt thì phải có hẹn giờ cho
+đúng hạn đó (`room.clockAt === room.turnEndsAt`) và hạn chưa qua quá 5 giây; người rớt mạng giữa ván phải có hẹn giờ xử thua.
+Lệch thì dựng lại hẹn giờ, ghi log `[hub] người gác`, đếm vào `/api/stats.heals` (`clock`, `forfeit`, `stale`). Đường bình thường
+không bao giờ cần người gác: test khẳng định `heals` bằng 0 sau mọi kịch bản ngẫu nhiên. Nếu số này trên máy chủ thật khác 0 là
+có nhánh code làm mất hẹn giờ – tìm theo mã phòng trong log.
+
+**Test tính chất** (`server/test/liveness.test.js`, Hub thật + CSDL trong bộ nhớ + đồng hồ giả `mock.timers`, ~3,5 giây):
+- 200 kịch bản ngẫu nhiên × 40 bước (tạo phòng / vào phòng / đi nước / chọn Swap2 / rớt mạng / nối lại / đầu hàng / cho thêm giờ /
+  chờ), 5 loại thời gian (10 s, 30 s, 1+0, 3+2, không giới hạn), phòng công khai có hạn nước đầu: sau mỗi bước không có ván nào
+  thiếu hẹn giờ;
+- 80 kịch bản rồi không ai thao tác nữa: ván có giờ kết thúc trong hạn; 80 kịch bản rồi cả hai rớt mạng: mọi ván kết thúc trong
+  hạn xử thua (90 giây);
+- kiểm chính bộ test bằng lỗi gài: bỏ `armForfeit` khi rớt mạng → 266/367 bài đỏ; bỏ `broadcastRoom` sau "cho thêm giờ" → 19 bài đỏ.
+
+**Quy ước `await`** (mục 10): *trạng thái đọc trước lần chờ phải được kiểm lại sau lần chờ, trước khi ghi*. Rà mọi chỗ `await` ở
+`server/src`:
+
+| Chỗ | Kết quả |
+|---|---|
+| `auth.js` `on_login` | **Sửa**: trong lúc băm mật khẩu mà tài khoản bị xoá / đổi hoặc đặt lại mật khẩu thì không cấp phiên theo mật khẩu cũ. |
+| `auth.js` `on_changePassword`, `on_setEmail`, `on_deleteAccount` | **Sửa**: mật khẩu đổi ở nơi khác trong lúc băm → báo sai mật khẩu, không ghi đè. Test `await-race.test.js` (đỏ trên code cũ). |
+| `auth.js` `on_register`, `on_reset` | Đã kiểm lại sau lần băm (tên đã có người lấy / tài khoản bị xoá); mã đặt lại bị tiêu ngay khi đúng. |
+| `auth.js` `on_google`, `host-login.js` | Mọi trạng thái đọc sau lần chờ; kiểm `conn.gone`. |
+| `otour-ai.js` | Sau lần chờ chỉ gửi trả lời, không ghi trạng thái chung; bộ đếm giới hạn tăng trước, cờ bận gỡ trong `finally`. |
+
+**Fair-play (mục 12):** công tắc người chết trong `hub/fairplay.js` (`fpWatch`, gọi từ `sweep()`): đếm riêng số ván giữa hai tài
+khoản đã lưu (ở chỗ lưu ván, `rooms.js settle`) và số lần `fpOnSettle` chạy xong; ≥ 10 ván trong cửa sổ 24 giờ mà chưa lần nào chạy
+xong → log `[fairplay] CẢNH BÁO`, trang Soát chơi đẹp của quản trị viên hiện dải cảnh báo (`fp_alarm`, đủ 21 ngôn ngữ). Test
+`fairplay-watch.test.js`; `fairplay.e2e.js` thêm tiền điều kiện "ván đem so máy cờ có ≥ 5 nước" và kiểm dải cảnh báo ở 390 px.
+
+**`every` chưa xác minh (mục 4):** `stages-circuit.js:107`, `stages-weekly.js:119` – tập rỗng đã bị loại bởi điều kiện "đã bắt
+đầu" trước đó; `stages-backyard.js:38` – chốt `events.length >= MAX_YARDS`; `stages-weekly.js:104` – `bottom` = 0 thì "đã xong"
+là đúng nghĩa, `final` ≥ 1; `stages-golf.js:139` – mọi người đã rút lui / bị cắt thì vòng xong là đúng; `stages-golf.js:81` – chỉ
+gặp tập rỗng khi `eligible` cắt danh sách để lấy chỉ số, không dùng kết quả `all`. Checklist review: mọi `every` dùng để kết luận
+"đã xong / hợp lệ / sạch" phải kèm điều kiện tập không rỗng hoặc chú thích vì sao tập luôn có phần tử.
+
