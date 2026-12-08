@@ -145,7 +145,7 @@ window.I18N.extend('te', {
   adm_queue: 'క్యూలో',
   adm_users: 'ఖాతాలు',
   adm_rss: 'మెమరీ',
-  adm_heap: 'JS heap',
+  adm_heap: 'JS హీప్',
   adm_slow: 'నెమ్మదైన హ్యాండ్లర్లు (≥ 50 ms)',
   adm_none: 'ఏదీ లేదు',
   adm_count: 'రకం వారీగా సందేశాలు',
