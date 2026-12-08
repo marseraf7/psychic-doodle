@@ -1,8 +1,8 @@
 // Filipino (fil) – bản dịch của caro/i18n-otour-golf.js (docs/dich/fil.md). Bản dịch máy / AI, chưa có người bản xứ soát.
 window.I18N.extend('fil', {
   sport_golf: 'Golf',
-  fmt_stroke_play: 'Golf stroke play',
-  race_golf: 'Golf stroke play (kabuuang palo)',
+  fmt_stroke_play: 'Stroke play sa golf',
+  race_golf: 'Stroke play sa golf (kabuuang palo)',
   race_name_golf: 'Golf na may {n} round',
   tpl_masters: 'Estilong The Masters (golf)',
   tpl_masters_d: 'Mga 90 inimbitahang golfer, 4 na round × 18 hole sa par 72, niraranggo ayon sa kabuuang palo kumpara sa par. Pagkatapos ng round 2, ang top 50 at mga katabla lang ang magpapatuloy, dala ang kanilang iskor. Ang tabla sa una ay mapupunta sa sudden-death playoff sa hole 18, saka hole 10, salitan hanggang may manalo. Ilalagay ng organizer ang kabuuang palo bawat round (o lilipat sa paglalagay bawat hole).',
@@ -45,7 +45,7 @@ window.I18N.extend('fil', {
   golf_birdie: 'Birdie',
   golf_par0: 'Par',
   golf_bogey: 'Bogey',
-  golf_dbl: 'Double bogey+',
+  golf_dbl: 'Double bogey pataas',
   golf_hardest: 'Pinakamahirap na hole: hole {h} (karaniwang +{d} sa par).',
   golf_strokes: 'Palo',
   golf_save: 'I-save ang iskor ng round',

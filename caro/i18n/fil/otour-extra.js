@@ -12,7 +12,7 @@ window.I18N.extend('fil', {
   opt_pu_per_hint: 'Ginagamit lang kapag ski jumping ang naunang yugto (indibidwal na Gundersen Nordic combined: 1 puntos = 4 segundo).',
   pu_info_jump: 'bawat puntos na nahuhuli sa talon = {s} segundo',
   ds_pu_per: 'pagkatapos ng ski jumping: bawat puntos na nahuhuli = {s} segundo',
-  by_assist: 'assist',
+  by_assist: 'tulong',
   by_assist_hint: 'Huminto sa loop kung saan ang nanalo lang ang nakatapos',
   mtg_title: 'Draft {n}',
   mtg_note: 'Magbubukas ang bawat manlalaro ng {n} pack, pipili ng isang card at ipapasa ang natitira.',
