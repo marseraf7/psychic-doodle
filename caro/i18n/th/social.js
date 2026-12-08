@@ -145,7 +145,7 @@ window.I18N.extend('th', {
   adm_queue: 'ในคิว',
   adm_users: 'บัญชี',
   adm_rss: 'หน่วยความจำ',
-  adm_heap: 'JS heap',
+  adm_heap: 'ฮีป JS',
   adm_slow: 'ตัวจัดการที่ช้า (≥ 50 ms)',
   adm_none: 'ไม่มี',
   adm_count: 'ข้อความตามประเภท',
