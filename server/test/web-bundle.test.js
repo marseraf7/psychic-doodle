@@ -123,8 +123,8 @@ test('boot chọn ngôn ngữ như i18n.js và chèn gói đúng chỗ (sau kh�
     return { lang: win.CARO_PACK, wrote };
   };
   assert.strictEqual(run('ru', ['en-US']).lang, 'ru', 'ngôn ngữ đã lưu thắng ngôn ngữ trình duyệt');
-  assert.strictEqual(run(null, ['fr-FR', 'zh-CN']).lang, 'zh', 'ngôn ngữ trình duyệt đầu tiên có hỗ trợ');
-  assert.strictEqual(run('xx', ['fr']).lang, 'vi', 'không khớp: tiếng Việt');
+  assert.strictEqual(run(null, ['sv-SE', 'zh-CN']).lang, 'zh', 'ngôn ngữ trình duyệt đầu tiên có hỗ trợ');
+  assert.strictEqual(run('xx', ['sv']).lang, 'vi', 'không khớp: tiếng Việt');
   // Bản cổng game (portal-config.js): chưa chọn thì CARO_LANG0 (tiếng Anh), không theo trình duyệt; đã chọn thì giữ
   assert.strictEqual(run(null, ['vi-VN'], 'en').lang, 'en');
   assert.strictEqual(run('ru', ['vi-VN'], 'en').lang, 'ru');
@@ -132,7 +132,7 @@ test('boot chọn ngôn ngữ như i18n.js và chèn gói đúng chỗ (sau kh�
   // Tiếng Trung: Đài Loan / Hồng Kông / Hant → phồn thể; đại lục / Singapore / Hans → giản thể (langs.js fromTag)
   for (const t of ['zh-TW', 'zh-HK', 'zh-Hant', 'zh-Hant-TW', 'zh-MO']) assert.strictEqual(run(null, [t]).lang, 'zh-Hant', t);
   for (const t of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans', 'zh-Hans-HK']) assert.strictEqual(run(null, [t]).lang, 'zh', t);
-  assert.strictEqual(run(null, ['fr-FR', 'ja-JP']).lang, 'ja');
+  assert.strictEqual(run(null, ['sv-SE', 'ja-JP']).lang, 'ja');
   assert.strictEqual(run(null, ['ko-KR']).lang, 'ko');
   assert.strictEqual(run(null, ['cs-CZ']).lang, 'cs');
   assert.strictEqual(run('zh-Hant', ['en']).lang, 'zh-Hant', 'đã lưu zh-Hant');
