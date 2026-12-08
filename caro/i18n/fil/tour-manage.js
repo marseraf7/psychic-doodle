@@ -56,7 +56,7 @@ window.I18N.extend('fil', {
   mg_saved: 'Na-save',
   mg_pairs: 'Mga pares ng round 1',
   mg_schedule: 'Iskedyul ng mga round',
-  mg_schedule_hint: 'Planong oras at lugar ng bawat round – makikita sa pahina ng torneo at sa match sheet.',
+  mg_schedule_hint: 'Planong oras at lugar ng bawat round – makikita sa pahina ng torneo at sa sheet ng laban.',
   mg_news: 'Mga anunsyo',
   mg_news_ph: 'Mensahe sa mga manlalaro…',
   mg_news_post: 'I-post ang anunsyo',

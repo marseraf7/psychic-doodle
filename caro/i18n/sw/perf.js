@@ -15,7 +15,7 @@ window.I18N.extend('sw', {
   perf_js: 'Faili za JS',
   perf_js_v: 'Faili {n} · KB {kb} kupitia mtandao',
   perf_long: 'Kazi ndefu zaidi ya CPU',
-  perf_sw: 'Service worker',
+  perf_sw: 'Mhudumu wa usuli (service worker)',
   perf_yes: 'Ndiyo',
   perf_no: 'Hapana',
   perf_copy: 'Nakili',

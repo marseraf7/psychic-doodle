@@ -45,7 +45,7 @@ window.I18N.extend('sw', {
   golf_birdie: 'Birdie',
   golf_par0: 'Par',
   golf_bogey: 'Bogey',
-  golf_dbl: 'Double bogey+',
+  golf_dbl: 'Double bogey au zaidi',
   golf_hardest: 'Shimo gumu zaidi: shimo {h} (wastani +{d} juu ya par).',
   golf_strokes: 'Mipigo',
   golf_save: 'Hifadhi alama za raundi',

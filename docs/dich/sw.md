@@ -17,17 +17,17 @@ Tạo bằng `node server/scripts/new-lang.js add sw` (dữ liệu CLDR qua ICU 
 | Tiếng Anh | Kiswahili | Ghi chú |
 | --- | --- | --- |
 | Caro | Caro | giữ chữ Latin; lần đầu giải thích "Caro (cờ năm quân kiểu Việt Nam)" |
-| Gomoku / Renju | | |
+| Gomoku / Renju | Gomoku / Renju | giữ nguyên |
 | X / O (quân) | X / O | giữ nguyên |
-| five in a row | | |
-| undo | | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại" |
-| resign | | |
-| draw | | |
-| rematch | | |
-| tournament / bracket / round | | |
-| rating (Elo) | | |
-| puzzle | | |
-| room / room code | | |
+| five in a row | tano mfululizo | "4 mfululizo", "5 mfululizo" trong luật |
+| undo | rudisha hatua | nghĩa "hoàn tác nước vừa đi", không phải "chơi lại"; nước đi = hatua |
+| resign | jisalimishe | "amejisalimisha" (đã đầu hàng) |
+| draw | sare | |
+| rematch | mchezo wa marudiano | |
+| tournament / bracket / round | mashindano / ratiba ya mtoano / raundi | bracket ngắn: "ratiba"; knockout = mtoano; seed = nafasi (ya upangaji) |
+| rating (Elo) | kiwango (Elo) | |
+| puzzle | fumbo (số nhiều: mafumbo) | Puzzle Storm = Dhoruba ya Mafumbo |
+| room / room code | chumba / msimbo wa chumba | |
 
 ## Số nhiều
 
@@ -37,10 +37,10 @@ Intl.PluralRules; thiếu dạng thì dùng khoá gốc.
 
 ## Danh sách việc
 
-- [ ] Điền bảng thuật ngữ ở trên.
-- [ ] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/sw/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
+- [x] Điền bảng thuật ngữ ở trên.
+- [x] Dịch từng file `caro/i18n-<chủ đề>.js` → `caro/i18n/sw/<chủ đề>.js`; thêm tên chủ đề vào `i18n_files` của `core.js`.
 - [ ] Đủ hết thì `i18n_files: 'all'`.
-- [ ] Chữ phía máy chủ `server/src/i18n/sw.js` (mẫu `server/src/i18n/ja.js`).
+- [x] Chữ phía máy chủ `server/src/i18n/sw.js` (mẫu `server/src/i18n/ja.js`).
 - [ ] Trang tĩnh privacy / connector / licenses / api (xem `docs/van-phong-4-ngon-ngu.md`, mục "Thêm ngôn ngữ").
 - [ ] Phông theo chữ viết nếu chữ Latn thiếu trên máy phổ biến (Claude – `caro/lang-scripts.css`).
 - [ ] Bài thử: `cd server && node --test test/i18n-langs.test.js test/i18n-script.test.js` xanh.

@@ -14,4 +14,11 @@ window.I18N.extend('sw', {
   src_games: 'Michezo mtandaoni',
   src_empty: 'Bado hakuna data.',
   src_na: '–',
+  src_about: 'Ukurasa wa Kuhusu (jaribio la kichwa)',
+  src_about_hint: 'Kila kifaa kinapata kichwa A, B au C kwa nasibu. Viwango ni kwa kila mtazamo wa ukurasa; hesabu za jumla tu, hakuna vidakuzi, hakuna anwani za IP zinazohifadhiwa.',
+  src_about_v: 'Kichwa',
+  src_about_view: 'Mitazamo',
+  src_about_try: 'Alijaribu ubao',
+  src_about_play: 'Alibofya Cheza',
+  src_about_dl: 'Alibofya kupakua',
 });
