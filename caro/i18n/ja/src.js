@@ -14,4 +14,11 @@ window.I18N.extend('ja', {
   src_games: 'オンライン対局',
   src_empty: 'まだデータはありません。',
   src_na: '–',
+  src_about: '紹介ページ（見出しテスト）',
+  src_about_hint: '各端末に見出しA・B・Cのいずれかをランダムに表示します。割合は閲覧数に対する値です。集計値のみで、Cookieは使わず、IPアドレスも保存しません。',
+  src_about_v: '見出し',
+  src_about_view: '閲覧数',
+  src_about_try: '盤面を試した',
+  src_about_play: '「対局」を押した',
+  src_about_dl: 'ダウンロードを押した',
 });

@@ -14,4 +14,11 @@ window.I18N.extend('zh-Hant', {
   src_games: '線上對局',
   src_empty: '暫無資料。',
   src_na: '–',
+  src_about: '介紹頁（標題測試）',
+  src_about_hint: '每台裝置隨機看到標題 A、B 或 C。比例按瀏覽次數計算；只記總數，不用 Cookie，不儲存 IP。',
+  src_about_v: '標題',
+  src_about_view: '瀏覽',
+  src_about_try: '試玩棋盤',
+  src_about_play: '點擊「對戰」',
+  src_about_dl: '點擊下載',
 });

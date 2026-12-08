@@ -14,4 +14,11 @@ window.I18N.extend('de', {
   src_games: 'Online-Partien',
   src_empty: 'Noch keine Daten.',
   src_na: '–',
+  src_about: 'Infoseite (Überschriften-Test)',
+  src_about_hint: 'Jedes Gerät bekommt zufällig Überschrift A, B oder C. Anteile beziehen sich auf die Seitenaufrufe; nur Gesamtzahlen, keine Cookies, keine IP-Adressen gespeichert.',
+  src_about_v: 'Überschrift',
+  src_about_view: 'Aufrufe',
+  src_about_try: 'Brett ausprobiert',
+  src_about_play: '„Spielen“ geklickt',
+  src_about_dl: 'Download geklickt',
 });

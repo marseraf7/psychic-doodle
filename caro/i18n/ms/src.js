@@ -14,4 +14,11 @@ window.I18N.extend('ms', {
   src_games: "Permainan dalam talian",
   src_empty: "Belum ada data.",
   src_na: "–",
+  src_about: "Halaman pengenalan (ujian tajuk)",
+  src_about_hint: "Setiap peranti mendapat tajuk A, B atau C secara rawak. Kadar dikira bagi setiap paparan halaman; hanya kiraan keseluruhan, tanpa kuki, tiada alamat IP disimpan.",
+  src_about_v: "Tajuk",
+  src_about_view: "Paparan",
+  src_about_try: "Mencuba papan",
+  src_about_play: "Menekan “Main”",
+  src_about_dl: "Menekan muat turun",
 });

@@ -14,4 +14,11 @@ window.I18N.extend('nl', {
   src_games: 'Onlinepartijen',
   src_empty: 'Nog geen gegevens.',
   src_na: '–',
+  src_about: 'Introductiepagina (koptest)',
+  src_about_hint: 'Elk apparaat krijgt willekeurig kop A, B of C. Percentages zijn per paginaweergave; alleen totalen, geen cookies, er worden geen IP-adressen opgeslagen.',
+  src_about_v: 'Kop',
+  src_about_view: 'Weergaven',
+  src_about_try: 'Bord uitgeprobeerd',
+  src_about_play: 'Op ‘Spelen’ geklikt',
+  src_about_dl: 'Op downloaden geklikt',
 });

@@ -14,4 +14,11 @@ window.I18N.extend('es', {
   src_games: 'Partidas en línea',
   src_empty: 'Aún no hay datos.',
   src_na: '–',
+  src_about: 'Página de presentación (prueba de titulares)',
+  src_about_hint: 'Cada dispositivo recibe al azar el titular A, B o C. Los porcentajes se calculan sobre las visitas a la página; solo recuentos totales, sin cookies ni direcciones IP guardadas.',
+  src_about_v: 'Titular',
+  src_about_view: 'Visitas',
+  src_about_try: 'Probaron el tablero',
+  src_about_play: 'Pulsaron «Jugar»',
+  src_about_dl: 'Pulsaron descargar',
 });

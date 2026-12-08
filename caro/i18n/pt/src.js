@@ -14,4 +14,11 @@ window.I18N.extend('pt', {
   src_games: 'Partidas online',
   src_empty: 'Ainda sem dados.',
   src_na: '–',
+  src_about: 'Página de apresentação (teste de títulos)',
+  src_about_hint: 'Cada dispositivo recebe ao acaso o título A, B ou C. As taxas são calculadas por visualização; só contagens totais, sem cookies, nenhum endereço IP é armazenado.',
+  src_about_v: 'Título',
+  src_about_view: 'Visualizações',
+  src_about_try: 'Testaram o tabuleiro',
+  src_about_play: 'Clicaram em “Jogar”',
+  src_about_dl: 'Clicaram em baixar',
 });

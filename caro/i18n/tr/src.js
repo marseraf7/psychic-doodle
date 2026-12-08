@@ -14,4 +14,11 @@ window.I18N.extend('tr', {
   src_games: 'Online oyunlar',
   src_empty: 'Henüz veri yok.',
   src_na: '–',
+  src_about: 'Tanıtım sayfası (başlık testi)',
+  src_about_hint: 'Her cihaz rastgele A, B ya da C başlığını görür. Oranlar sayfa görüntülemesine göredir; yalnızca toplam sayılar, çerez yok, IP adresi saklanmaz.',
+  src_about_v: 'Başlık',
+  src_about_view: 'Görüntüleme',
+  src_about_try: 'Tahtayı denedi',
+  src_about_play: '“Oyna”ya bastı',
+  src_about_dl: 'İndir’e bastı',
 });
