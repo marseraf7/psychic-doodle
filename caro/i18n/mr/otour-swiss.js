@@ -29,6 +29,6 @@ window.I18N.extend('mr', {
   tpl_baku_open_d: "64 खेळाडू, 9 फेऱ्यांचा स्विस; वरच्या अर्ध्याला फक्त जोडीसाठी फेरी 1–3 मध्ये +1 आणि फेरी 4–5 मध्ये +0.5 आभासी गुण.",
   tpl_monrad_club: "Danish शेवटच्या फेरीसह Monrad बुद्धिबळ स्पर्धा",
   tpl_monrad_club_d: "20 खेळाडू, 7 Monrad फेऱ्या (क्रमवारीनुसार थेट, पुन्हा सामना टाळून); शेवटची फेरी Danish: 1ला 2ऱ्याशी.",
-  tpl_scrabble_koth: "Scrabble: King of the Hill",
+  tpl_scrabble_koth: "Scrabble: टेकडीचा राजा (King of the Hill)",
   tpl_scrabble_koth_d: "16 खेळाडू, फरकानुसार क्रमवारी असलेला 10 फेऱ्यांचा स्विस; शेवटच्या 2 फेऱ्या King of the Hill, स्थान पक्के केलेले खेळाडू वेगळे जोडले जातात (गिब्सनीकरण); वरच्या दोघांमध्ये best-of-5 अंतिम सामना.",
 });

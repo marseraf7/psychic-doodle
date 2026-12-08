@@ -1,0 +1,22 @@
+// Filipino (fil) – bản dịch của caro/i18n-tour-adv.js (docs/dich/fil.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fil', {
+  tadv_settings: 'Advanced na setting',
+  tadv_title: 'Advanced na setting',
+  tadv_back_quick: 'Mabilis na form',
+  tadv_tab_basic: 'Pangunahing impormasyon',
+  tadv_tab_format: 'Format',
+  tadv_tab_games: 'Mga laro',
+  tadv_tab_reg: 'Pagpaparehistro at check-in',
+  tadv_tab_access: 'Visibility at access',
+  tadv_help_basic: 'Lalabas ang pangalan at paglalarawan sa listahan ng torneo at sa pahina ng torneo.',
+  tadv_help_format: 'Pumili ng preset o pagsamahin ang hanggang 3 yugto. Live na nag-a-update sa ibaba ang bilang ng laban at tantiyang oras.',
+  tadv_help_games: 'Para sa bawat laro ng torneo.',
+  tadv_help_reg: 'Oras ng simula, limit ng manlalaro, check-in bago magsimula at seeding.',
+  tadv_help_access: 'Sino ang nakakakita ng torneo sa listahan at sino ang makakasali.',
+  draft_reset: 'I-reset',
+  tour_name_required: 'Pakibigyan ng pangalan ang torneo.',
+  tour_bad_max: 'Dapat nasa pagitan ng {lo} at {hi} ang limit ng manlalaro.',
+  est_line: '≈ {m} laban · {w} round · mga {t} (kung {n} manlalaro)',
+  est_arena: 'Arena · {t} · hanggang {n} manlalaro',
+  est_hm: '{h} oras {m} min',
+});

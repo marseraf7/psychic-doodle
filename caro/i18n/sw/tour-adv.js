@@ -1,0 +1,22 @@
+// Kiswahili (sw) – bản dịch của caro/i18n-tour-adv.js (docs/dich/sw.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('sw', {
+  tadv_settings: 'Mipangilio ya kina',
+  tadv_title: 'Mipangilio ya kina',
+  tadv_back_quick: 'Fomu ya haraka',
+  tadv_tab_basic: 'Taarifa za msingi',
+  tadv_tab_format: 'Muundo',
+  tadv_tab_games: 'Michezo',
+  tadv_tab_reg: 'Usajili na kuthibitisha uwepo',
+  tadv_tab_access: 'Mwonekano na ufikiaji',
+  tadv_help_basic: 'Jina na maelezo huonekana kwenye orodha ya mashindano na kwenye ukurasa wa mashindano.',
+  tadv_help_format: 'Chagua kiolezo au unganisha hadi hatua 3. Idadi ya mechi na muda unaokadiriwa husasishwa papo hapo chini.',
+  tadv_help_games: 'Inahusu kila mchezo wa mashindano.',
+  tadv_help_reg: 'Muda wa kuanza, kikomo cha wachezaji, kuthibitisha uwepo kabla ya kuanza na upangaji wa nafasi.',
+  tadv_help_access: 'Nani anaona mashindano kwenye orodha na nani anaweza kujiunga.',
+  draft_reset: 'Weka upya',
+  tour_name_required: 'Tafadhali yape mashindano jina.',
+  tour_bad_max: 'Kikomo cha wachezaji lazima kiwe kati ya {lo} na {hi}.',
+  est_line: '≈ mechi {m} · raundi {w} · takriban {t} (kwa wachezaji {n})',
+  est_arena: 'Arena · {t} · hadi wachezaji {n}',
+  est_hm: 'saa {h} dak {m}',
+});
