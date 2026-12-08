@@ -1,0 +1,21 @@
+// Filipino (fil) – bản dịch của caro/i18n-fairplay.js (docs/dich/fil.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fil', {
+  fp_title: "Pagsusuri ng fair play",
+  fp_hint: "Mga larong susuriin. Para sa sanggunian lang ang mga numero: walang awtomatikong parusa, admin ang magpapasya.",
+  fp_open_n: "Naghihintay ng pagsusuri: {n} laro",
+  fp_empty: "Walang laro sa listahang ito.",
+  fp_st_open: "Susuriin",
+  fp_st_reviewed: "Nasuri na",
+  fp_st_dismissed: "Ibinasura",
+  fp_st_all: "Lahat",
+  fp_why_blur: "Madalas umalis sa tab",
+  fp_why_tour_top: "Nangungunang board sa torneo",
+  fp_why_report: "Inireport dahil sa pandaraya",
+  fp_blur: "umalis sa tab nang {n} beses, {s} s",
+  fp_stats: "tugma sa engine {m}% · karaniwang bawas {l}% · katumpakan {a}% ({n} tira)",
+  fp_analyze: "Ikumpara sa engine",
+  fp_running: "Sinusuri…",
+  fp_mark_reviewed: "Nasuri na",
+  fp_mark_dismissed: "Ibasura",
+  fp_alarm: "Babala: sa nakaraang 24 oras, walang natapos na pagsusuri ng fair play para sa alinman sa {n} laro sa pagitan ng mga account. Tingnan ang server log.",
+});

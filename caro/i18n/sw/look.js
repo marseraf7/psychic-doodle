@@ -1,0 +1,23 @@
+// Kiswahili (sw) – bản dịch của caro/i18n-look.js (docs/dich/sw.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('sw', {
+  board_style: 'Ubao',
+  board_color: 'Rangi ya ubao',
+  board_paper: 'Karatasi (inafuata mandhari)',
+  board_wood: 'Mbao',
+  board_green: 'Kijani',
+  board_blue: 'Bluu',
+  board_night: 'Usiku',
+  piece_style: 'Kete',
+  pieces_classic: 'X/O nyembamba',
+  pieces_bold: 'X/O nzito',
+  pieces_stones: 'Mawe meusi / meupe',
+  sound_style: 'Mtindo wa sauti',
+  sound_classic: 'Chaguo-msingi',
+  sound_wood: 'Mgongo wa mbao',
+  sound_soft: 'Laini',
+  set_g_game: 'Mchezo',
+  set_g_display: 'Mwonekano',
+  set_g_sound: 'Sauti na vidhibiti',
+  set_motion: 'Punguza mwendo',
+  set_motion_hint: 'Huzima uhuishaji wa kete, mstari wa ushindi, kuzungusha na kusogeza ubao. Kwa chaguo-msingi hufuata mpangilio wa kifaa chako.',
+});

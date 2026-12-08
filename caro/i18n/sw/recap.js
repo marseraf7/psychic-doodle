@@ -1,0 +1,23 @@
+// Kiswahili (sw) – bản dịch của caro/i18n-recap.js (docs/dich/sw.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('sw', {
+  rc_title: 'Muhtasari',
+  rc_t_month: 'Mwezi',
+  rc_t_year: 'Mwaka',
+  rc_year: 'Mwaka {y}',
+  rc_prev: 'Kipindi kilichopita',
+  rc_next: 'Kipindi kijacho',
+  rc_empty: 'Bado hakuna michezo katika kipindi hiki.',
+  rc_dl: 'Sare / kushindwa',
+  rc_streak: 'Mfululizo mrefu zaidi wa ushindi',
+  rc_days: 'Siku za kucheza',
+  rc_pz: 'Mafumbo yaliyotatuliwa',
+  rc_storm: 'Rekodi ya Storm',
+  rc_fav_rule: 'Kanuni pendwa: {rule} (michezo {n})',
+  rc_fav_pool: 'Muda pendwa: {pool} (michezo {n})',
+  rc_best: 'Ushindi bora: dhidi ya {name} (pointi {r})',
+  rc_best_anon: 'Ushindi bora: dhidi ya mpinzani mwenye kiwango {r}',
+  rc_opp: 'Mpinzani uliyecheza naye zaidi: {name} (michezo {n})',
+  rc_note: 'Kulingana na michezo iliyohifadhiwa kwenye akaunti yako. Mafumbo na Storm yanatoka kwenye kifaa hiki. Majina ya wapinzani yanaonyeshwa tu ikiwa nyote wawili mnashiriki historia ya michezo hadharani. Miezi, miaka na siku za kucheza zinafuata saa za eneo la kifaa chako.',
+  rc_note_local: 'Kulingana na michezo iliyohifadhiwa kwenye kifaa hiki. Miezi, miaka na siku za kucheza zinafuata saa za eneo la kifaa chako.',
+  rc_share: 'Shiriki picha ya muhtasari',
+});

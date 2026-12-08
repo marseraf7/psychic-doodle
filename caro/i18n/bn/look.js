@@ -1,0 +1,23 @@
+// Bangla (bn) – bản dịch của caro/i18n-look.js (docs/dich/bn.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('bn', {
+  board_style: 'বোর্ড',
+  board_color: 'বোর্ডের রং',
+  board_paper: 'কাগজ (থিম অনুযায়ী)',
+  board_wood: 'কাঠ',
+  board_green: 'সবুজ',
+  board_blue: 'নীল',
+  board_night: 'রাত',
+  piece_style: 'গুটি',
+  pieces_classic: 'সরু X/O',
+  pieces_bold: 'মোটা X/O',
+  pieces_stones: 'কালো / সাদা পাথর',
+  sound_style: 'শব্দের ধরন',
+  sound_classic: 'ডিফল্ট',
+  sound_wood: 'কাঠের ঠকঠক',
+  sound_soft: 'মৃদু',
+  set_g_game: 'খেলা',
+  set_g_display: 'প্রদর্শন',
+  set_g_sound: 'শব্দ ও নিয়ন্ত্রণ',
+  set_motion: 'অ্যানিমেশন কমান',
+  set_motion_hint: 'গুটি, জয়ের সারি, ঘোরানো ও বোর্ড সরানোর অ্যানিমেশন বন্ধ করে। ডিফল্টে ডিভাইসের সেটিং মেনে চলে।',
+});

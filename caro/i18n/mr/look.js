@@ -1,0 +1,23 @@
+// Marathi (mr) – bản dịch của caro/i18n-look.js (docs/dich/mr.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('mr', {
+  board_style: 'पट',
+  board_color: 'पटाचा रंग',
+  board_paper: 'कागद (थीमनुसार)',
+  board_wood: 'लाकूड',
+  board_green: 'हिरवा',
+  board_blue: 'निळा',
+  board_night: 'रात्र',
+  piece_style: 'सोंगट्या',
+  pieces_classic: 'पातळ X/O',
+  pieces_bold: 'जाड X/O',
+  pieces_stones: 'काळे / पांढरे खडे',
+  sound_style: 'आवाजाची शैली',
+  sound_classic: 'डीफॉल्ट',
+  sound_wood: 'लाकडी ठोका',
+  sound_soft: 'मृदू',
+  set_g_game: 'खेळ',
+  set_g_display: 'दर्शन',
+  set_g_sound: 'आवाज आणि नियंत्रणे',
+  set_motion: 'हालचाल कमी करा',
+  set_motion_hint: 'सोंगट्या, विजयी ओळ, फिरवणे आणि पट सरकवण्याचे ॲनिमेशन बंद करते. डीफॉल्टनुसार तुमच्या डिव्हाइसच्या सेटिंगप्रमाणे चालते.',
+});

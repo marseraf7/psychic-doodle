@@ -1,0 +1,23 @@
+// Thai (th) – bản dịch của caro/i18n-look.js (docs/dich/th.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('th', {
+  board_style: 'กระดาน',
+  board_color: 'สีกระดาน',
+  board_paper: 'กระดาษ (ตามธีม)',
+  board_wood: 'ไม้',
+  board_green: 'เขียว',
+  board_blue: 'น้ำเงิน',
+  board_night: 'กลางคืน',
+  piece_style: 'หมาก',
+  pieces_classic: 'X/O เส้นบาง',
+  pieces_bold: 'X/O เส้นหนา',
+  pieces_stones: 'หมากดำ / ขาว',
+  sound_style: 'แบบเสียง',
+  sound_classic: 'ค่าเริ่มต้น',
+  sound_wood: 'เสียงเคาะไม้',
+  sound_soft: 'นุ่มนวล',
+  set_g_game: 'เกม',
+  set_g_display: 'การแสดงผล',
+  set_g_sound: 'เสียงและการควบคุม',
+  set_motion: 'ลดภาพเคลื่อนไหว',
+  set_motion_hint: 'ปิดภาพเคลื่อนไหวของหมาก เส้นชนะ การหมุน และการเลื่อนกระดาน โดยค่าเริ่มต้นจะตามการตั้งค่าของอุปกรณ์',
+});

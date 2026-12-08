@@ -1,0 +1,22 @@
+// Bangla (bn) – bản dịch của caro/i18n-tour-adv.js (docs/dich/bn.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('bn', {
+  tadv_settings: 'উন্নত সেটিং',
+  tadv_title: 'উন্নত সেটিং',
+  tadv_back_quick: 'দ্রুত ফর্ম',
+  tadv_tab_basic: 'মূল তথ্য',
+  tadv_tab_format: 'ফরম্যাট',
+  tadv_tab_games: 'খেলা',
+  tadv_tab_reg: 'নিবন্ধন ও চেক-ইন',
+  tadv_tab_access: 'দৃশ্যমানতা ও প্রবেশাধিকার',
+  tadv_help_basic: 'নাম ও বিবরণ টুর্নামেন্ট তালিকায় এবং টুর্নামেন্টের পেজে দেখা যায়।',
+  tadv_help_format: 'একটি প্রিসেট বেছে নিন বা সর্বোচ্চ 3টি পর্ব মেলান। ম্যাচের সংখ্যা ও আনুমানিক সময় নিচে সাথে সাথে আপডেট হয়।',
+  tadv_help_games: 'টুর্নামেন্টের প্রতিটি খেলায় প্রযোজ্য।',
+  tadv_help_reg: 'শুরুর সময়, খেলোয়াড়ের সীমা, শুরুর আগে চেক-ইন ও সিডিং।',
+  tadv_help_access: 'কে তালিকায় টুর্নামেন্ট দেখবে আর কে যোগ দিতে পারবে।',
+  draft_reset: 'রিসেট',
+  tour_name_required: 'টুর্নামেন্টের একটি নাম দিন।',
+  tour_bad_max: 'খেলোয়াড়ের সীমা {lo} থেকে {hi}-এর মধ্যে হতে হবে।',
+  est_line: '≈ {m} ম্যাচ · {w} রাউন্ড · প্রায় {t} ({n} জন খেলোয়াড় হলে)',
+  est_arena: 'অ্যারেনা · {t} · সর্বোচ্চ {n} জন খেলোয়াড়',
+  est_hm: '{h} ঘণ্টা {m} মিনিট',
+});

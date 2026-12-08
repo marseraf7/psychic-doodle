@@ -1,0 +1,22 @@
+// Urdu (ur) – bản dịch của caro/i18n-tour-adv.js (docs/dich/ur.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ur', {
+  tadv_settings: 'جدید سیٹنگز',
+  tadv_title: 'جدید سیٹنگز',
+  tadv_back_quick: 'فوری فارم',
+  tadv_tab_basic: 'بنیادی معلومات',
+  tadv_tab_format: 'فارمیٹ',
+  tadv_tab_games: 'کھیل',
+  tadv_tab_reg: 'رجسٹریشن اور چیک اِن',
+  tadv_tab_access: 'نمائش اور رسائی',
+  tadv_help_basic: 'نام اور تفصیل ٹورنامنٹ کی فہرست اور ٹورنامنٹ کے صفحے پر دکھائی دیتی ہے۔',
+  tadv_help_format: 'کوئی تیار شکل چنیں یا 3 مراحل تک ملائیں۔ میچوں کی تعداد اور اندازاً وقت نیچے فوراً اپ ڈیٹ ہوتے ہیں۔',
+  tadv_help_games: 'ٹورنامنٹ کے ہر کھیل پر لاگو۔',
+  tadv_help_reg: 'آغاز کا وقت، کھلاڑیوں کی حد، آغاز سے پہلے چیک اِن اور سیڈنگ۔',
+  tadv_help_access: 'فہرست میں ٹورنامنٹ کون دیکھتا ہے اور کون شامل ہو سکتا ہے۔',
+  draft_reset: 'ری سیٹ',
+  tour_name_required: 'براہِ کرم ٹورنامنٹ کا نام رکھیں۔',
+  tour_bad_max: 'کھلاڑیوں کی حد {lo} اور {hi} کے درمیان ہو۔',
+  est_line: '≈ {m} میچ · {w} راؤنڈ · تقریباً {t} ({n} کھلاڑیوں کے ساتھ)',
+  est_arena: 'ارینا · {t} · زیادہ سے زیادہ {n} کھلاڑی',
+  est_hm: '{h} گھنٹے {m} منٹ',
+});
