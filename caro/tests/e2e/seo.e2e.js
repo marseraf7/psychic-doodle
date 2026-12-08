@@ -16,7 +16,7 @@ const { setup } = require('./helpers');
   const errs = [];
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('pageerror', (e) => errs.push(e.message));
-  const N = 9; // 8 ngôn ngữ của caro/langs.js + x-default
+  const N = 13; // 12 ngôn ngữ của caro/langs.js + x-default
   for (const [l, html] of [['ru', 'ru'], ['en', 'en'], ['zh', 'zh-CN'], ['zh-Hant', 'zh-Hant'], ['ja', 'ja']]) {
     await p.goto(`${URL}/?lang=${l}`);
     await p.waitForFunction(() => window.I18N && window.CaroOnline, null, { timeout: 20000 });
