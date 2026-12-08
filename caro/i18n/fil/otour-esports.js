@@ -67,7 +67,7 @@ window.I18N.extend('fil', {
   esp_col_pick: 'Pick',
   esp_col_ban: 'Ban',
   esp_col_pres: 'Presensya',
-  esp_col_win: 'Win rate',
+  esp_col_win: 'Porsyento ng panalo',
   esp_mvp_top: 'Pinakamaraming MVP',
   srv_ot_g_off: 'Naka-off ang detalye ng laro ng esports sa torneong ito.',
   srv_ot_g_index: 'Hindi wastong laro (labas sa serye).',
@@ -86,5 +86,5 @@ window.I18N.extend('fil', {
   otlog_esp_cfg: 'Binago ang setting ng esports',
   ds_direct: 'direktang papasok ang top {n} na seed',
   ds_region: 'iniiwasan ng round 1 ang mga koponan mula sa parehong rehiyon',
-  ds_esp: 'Esports: draft {draft}, Fearless {fl}',
+  ds_esp: 'Esports: draft na {draft}, Fearless na {fl}',
 });
