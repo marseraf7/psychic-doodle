@@ -56,6 +56,8 @@ const { boardPng } = require('../../../server/src/png.js');
   await a.click('#tabbar [data-tab="home"]');
   await sleep(300);
   ok(await visible(a, '#tb-auth .tb-me'), 'đã đăng nhập: thanh trên hiện ảnh + tên');
+  await a.setViewportSize({ width: 1600, height: 800 }); // ô tìm hiện đủ từ 1520px (dưới đó thu về kính lúp – topbar.css)
+  await sleep(150);
   await a.fill('#tb-search', 'tb_b');
   await a.waitForSelector('#tb-tools .ps-list li[data-i]', { timeout: 3000 }).catch(() => {});
   const sug = await a.evaluate(() => [...document.querySelectorAll('#tb-tools .ps-list li[data-i] small')].map((s) => s.textContent));
