@@ -91,7 +91,7 @@ window.I18N.extend('fil', {
   learn_vct_sub: "Paghaluin ang three at four",
   learn_vct_task: "– hanapin ang kadena ng mga banta",
   learn_vct_card: "Caro ng Vietnam: panalong banta rin ang bukas na three. Gumamit ng three at four para laging kailangang humarang ng kalaban, hanggang magkaroon ka ng dalawang banta nang sabay.",
-  learn_renju43: "Renju: four-three",
+  learn_renju43: "Renju: four-three (4-3)",
   learn_renju43_sub: "Nananalo ang X sa 4-3, iniiwasan ang mga bawal na puwesto",
   learn_renju43_task: "– hanapin ang 4-3 (hindi ang 3-3)",
   learn_renju43_card: "Renju: bawal sa X ang 3-3 (minamarkahan ng pulang ✕ ang bawal na puwesto) pero pinapayagan ang 4-3. Hanapin ang kahong gumagawa ng four at bukas na three nang sabay.",
