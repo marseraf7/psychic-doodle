@@ -31,10 +31,10 @@
     { code: 'ja', name: '日本語', html: 'ja', intl: 'ja-JP', google: 'ja', og: 'ja_JP', fallback: 'en', dir: true, script: 'Jpan', status: 'mt-draft' },
     { code: 'ko', name: '한국어', html: 'ko', intl: 'ko-KR', google: 'ko', og: 'ko_KR', fallback: 'en', dir: true, script: 'Kore', status: 'mt-draft' },
     { code: 'cs', name: 'Čeština', html: 'cs', intl: 'cs-CZ', google: 'cs', og: 'cs_CZ', fallback: 'en', dir: true, script: 'Latn', status: 'mt-draft' },
-    { code: 'es', name: 'Español', html: 'es', intl: 'es-ES', google: 'es', og: 'es_ES', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
-    { code: 'pt', name: 'Português', html: 'pt', intl: 'pt-BR', google: 'pt', og: 'pt_BR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
-    { code: 'fr', name: 'Français', html: 'fr', intl: 'fr-FR', google: 'fr', og: 'fr_FR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
-    { code: 'de', name: 'Deutsch', html: 'de', intl: 'de-DE', google: 'de', og: 'de_DE', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'es', name: 'Español', html: 'es', intl: 'es-ES', google: 'es', og: 'es_ES', fallback: 'en', dir: true, script: 'Latn', status: 'mt-draft' },
+    { code: 'pt', name: 'Português', html: 'pt', intl: 'pt-BR', google: 'pt', og: 'pt_BR', fallback: 'en', dir: true, script: 'Latn', status: 'mt-draft' },
+    { code: 'fr', name: 'Français', html: 'fr', intl: 'fr-FR', google: 'fr', og: 'fr_FR', fallback: 'en', dir: true, script: 'Latn', status: 'mt-draft' },
+    { code: 'de', name: 'Deutsch', html: 'de', intl: 'de-DE', google: 'de', og: 'de_DE', fallback: 'en', dir: true, script: 'Latn', status: 'mt-draft' },
     { code: 'id', name: 'Indonesia', html: 'id', intl: 'id-ID', google: 'id', og: 'id_ID', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
     { code: 'tr', name: 'Türkçe', html: 'tr', intl: 'tr-TR', google: 'tr', og: 'tr_TR', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
     { code: 'it', name: 'Italiano', html: 'it', intl: 'it-IT', google: 'it', og: 'it_IT', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
@@ -44,6 +44,16 @@
     { code: 'uk', name: 'Українська', html: 'uk', intl: 'uk-UA', google: 'uk', og: 'uk_UA', fallback: 'en', dir: true, script: 'Cyrl', status: 'hidden' },
     { code: 'he', name: 'עברית', html: 'he', intl: 'he-IL', google: 'he', og: 'he_IL', fallback: 'en', dir: true, script: 'Hebr', rtl: true, status: 'hidden' },
     { code: 'fa', name: 'فارسی', html: 'fa', intl: 'fa-IR', google: 'fa', og: 'fa_IR', fallback: 'en', dir: true, script: 'Arab', rtl: true, status: 'hidden' },
+    { code: 'ur', name: 'اردو', html: 'ur', intl: 'ur-PK', google: 'ur', og: 'ur_PK', fallback: 'en', dir: true, script: 'Arab', rtl: true, status: 'hidden' },
+    { code: 'bn', name: 'বাংলা', html: 'bn', intl: 'bn-BD', google: 'bn', og: 'bn_BD', fallback: 'en', dir: true, script: 'Beng', status: 'hidden' },
+    { code: 'nl', name: 'Nederlands', html: 'nl', intl: 'nl-NL', google: 'nl', og: 'nl_NL', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'th', name: 'ไทย', html: 'th', intl: 'th-TH', google: 'th', og: 'th_TH', fallback: 'en', dir: true, script: 'Thai', status: 'hidden' },
+    { code: 'ms', name: 'Melayu', html: 'ms', intl: 'ms-MY', google: 'ms', og: 'ms_MY', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'sw', name: 'Kiswahili', html: 'sw', intl: 'sw-TZ', google: 'sw', og: 'sw_TZ', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
+    { code: 'ta', name: 'தமிழ்', html: 'ta', intl: 'ta-IN', google: 'ta', og: 'ta_IN', fallback: 'en', dir: true, script: 'Taml', status: 'hidden' },
+    { code: 'te', name: 'తెలుగు', html: 'te', intl: 'te-IN', google: 'te', og: 'te_IN', fallback: 'en', dir: true, script: 'Telu', status: 'hidden' },
+    { code: 'mr', name: 'मराठी', html: 'mr', intl: 'mr-IN', google: 'mr', og: 'mr_IN', fallback: 'en', dir: true, script: 'Deva', status: 'hidden' },
+    { code: 'fil', name: 'Filipino', html: 'fil', intl: 'fil-PH', google: 'fil', og: 'fil_PH', fallback: 'en', dir: true, script: 'Latn', status: 'hidden' },
     // @new-lang – server/scripts/new-lang.js chèn ngôn ngữ mới ngay trên dòng này (giữ nguyên dòng)
   ];
   for (const x of LIST) x.hreflang = x.hreflang || x.html;
@@ -57,7 +67,7 @@
    * server/test/i18n-langs.test.js bắt danh sách này khớp SHOWN). Viết không dùng biến ngoài: bản gộp chép nguyên hàm vào boot.js.
    */
   function fromTag(tag, codes) {
-    const all = codes || ['vi', 'en', 'ru', 'zh', 'zh-Hant', 'ja', 'ko', 'cs'];
+    const all = codes || ['vi', 'en', 'ru', 'zh', 'zh-Hant', 'ja', 'ko', 'cs', 'es', 'pt', 'fr', 'de'];
     const t = String(tag || '').trim().replace(/_/g, '-').toLowerCase();
     if (!t) return null;
     for (let i = 0; i < all.length; i++) if (all[i].toLowerCase() === t) return all[i];

@@ -28,8 +28,10 @@ Game cờ caro (Caro x Gomoku) chạy trên web, chơi mượt trên cả điệ
   ngôn ngữ một thư mục `i18n/<mã>/` (`core.js` + `<chủ đề>.js` soi gương từng file gốc, thiếu khoá thì tiếng Anh) –
   quy trình ở `docs/van-phong-4-ngon-ngu.md`.
 - Chế độ "chạm 2 lần để đánh" (bật sẵn trên điện thoại) để tránh bấm nhầm.
-- **Không dùng tài nguyên bên ngoài** (không CDN, không Google Fonts, không quảng cáo/analytics):
-  mọi thứ nằm trong thư mục này, nên không bị chặn ở Việt Nam hay Nga.
+- **Không dùng tài nguyên bên ngoài** (không CDN, không Google Fonts, không quảng cáo, không dịch vụ analytics bên thứ ba):
+  mọi thứ nằm trong thư mục này, nên không bị chặn ở Việt Nam hay Nga. Số liệu duy nhất là đếm gộp phía máy chủ của chính
+  game: nguồn người chơi (`server/src/hub/sources.js`) và lượt xem / bấm trên trang giới thiệu theo biến thể tiêu đề
+  (`server/src/about-stats.js`) – không cookie, không lưu IP; ghi rõ trong `privacy.html`.
   Có service worker nên đã mở một lần là chơi được cả khi mất mạng; có thể "Thêm vào màn hình chính".
 
 ## Chạy

@@ -1,0 +1,36 @@
+{
+  "label": "Bahasa Melayu",
+  "host": "domain-anda",
+  "title": "Caro x Gomoku – API awam",
+  "back": "Kembali ke permainan",
+  "h1": "API awam (v1)",
+  "meta": "Data JSON baca sahaja untuk laman web, bot Discord / Telegram dan alat statistik.",
+  "chips": ["Baca sahaja", "Tiada kunci", "CORS terbuka", "OpenAPI 3.1"],
+  "rules_h": "Peraturan umum",
+  "rules": [
+    "URL asas: <code>/api/v1</code> (domain yang sama dengan halaman ini).",
+    "Setiap alamat IP boleh membuat <strong>120 permintaan seminit</strong>; jika melebihi had, anda akan menerima <code>429</code> dengan pengepala <code>Retry-After</code> (dalam saat).",
+    "Setiap respons mengandungi <code>ETag</code>: hantar semula dalam <code>If-None-Match</code> untuk menerima <code>304</code> (tanpa memuat turun semula).",
+    "Ralat sentiasa kelihatan seperti ini: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Tiada data peribadi: e-mel, rakan, pemain yang disekat, peranti. Permainan terkini hanya dipulangkan jika sejarah permainan pemain itu awam; kejohanan peribadi, kelab dan draf tidak tersedia."
+  ],
+  "nota_h": "Tatatanda petak",
+  "nota": "Papan tidak terhad. Petak dinamakan pada bingkai 15×15 di sekeliling tengah: lajur a…o dari kiri ke kanan, baris 1…15 dari bawah ke atas, dan tengahnya ialah <code>h8</code>; di luar bingkai, penomboran diteruskan (lajur p, q…, baris 16…, baris 0, -1…). Dalam JSON, langkah ialah <code>[x, y]</code>: x bertambah ke kanan, y bertambah ke bawah, dan <code>[0, 0]</code> = h8.",
+  "ep_h": "Titik akhir",
+  "col": ["Laluan", "Memulangkan"],
+  "ex_h": "Contoh",
+  "spec": "Penerangan penuh (OpenAPI 3.1):",
+  "eps": [
+    "Profil awam: penarafan bagi setiap kawalan masa, menang / kalah / seri, keputusan kejohanan",
+    "Sejarah penarafan: <code>[masa dalam ms, penarafan]</code> bagi setiap kategori",
+    "Permainan terkini (<code>?max=1…50</code>); sejarah permainan bukan awam → <code>\"hidden\": true</code>",
+    "Satu permainan mengikut ID perkongsian (seperti pautan main semula)",
+    "Permainan dalam bentuk teks seperti PGN dengan tatatanda Caro",
+    "Maklumat kejohanan awam",
+    "Kedudukan kejohanan",
+    "50 pemain teratas (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Siaran langsung kejohanan: permainan sedang berlangsung, kedudukan, keputusan terkini (<code>key</code> = ID kejohanan; luar talian: <code>o.</code> + ID)",
+    "Teka-teki harian (bertukar pada 0:00 waktu Vietnam; <code>?date=YYYY-MM-DD</code>)",
+    "Dokumen OpenAPI 3.1"
+  ]
+}

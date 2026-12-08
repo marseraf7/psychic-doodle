@@ -91,7 +91,8 @@ Microsoft Terminology Collection; quy ước dịch thuật ngữ cờ của FID
 | double threat | nước đôi | đa tuyến |
 | forbidden move (Renju) | nước cấm | |
 | overline | quá năm | |
-| takeback | đi lại | |
+| takeback (xin đối thủ, ván online) | xin đi lại | |
+| undo (tự hoàn tác, ván với máy / trên máy) | hoàn tác | đi lại (Minh chọn 04/12/2026) |
 | premove | đặt sẵn nước đi | đặt trước nước đi |
 
 ## Tiếng Anh

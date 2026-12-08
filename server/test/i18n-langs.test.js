@@ -47,14 +47,14 @@ test('fromTag: zh-TW / zh-HK / Hant → phồn thể, zh-CN / zh-SG / Hans → g
   const want = {
     'zh-TW': 'zh-Hant', 'zh-HK': 'zh-Hant', 'zh-MO': 'zh-Hant', 'zh-Hant': 'zh-Hant', 'zh-Hant-TW': 'zh-Hant', zh_TW: 'zh-Hant', yue: 'zh-Hant',
     zh: 'zh', 'zh-CN': 'zh', 'zh-SG': 'zh', 'zh-Hans': 'zh', 'zh-Hans-HK': 'zh', 'ja-JP': 'ja', ja: 'ja', 'ko-KR': 'ko', 'cs-CZ': 'cs',
-    'en-US': 'en', en_GB: 'en', 'vi-VN': 'vi', 'ru-RU': 'ru', fr: null, '': null, 'zh-hant': 'zh-Hant', sk: null,
+    'en-US': 'en', en_GB: 'en', 'vi-VN': 'vi', 'ru-RU': 'ru', sv: null, '': null, 'zh-hant': 'zh-Hant', sk: null,
   };
   for (const [t, l] of Object.entries(want)) assert.strictEqual(Langs.fromTag(t), l, t);
   assert.strictEqual(Langs.fromTag('zh-TW', ['vi', 'zh']), 'zh', 'chỉ có giản thể: không chọn mã không có');
-  assert.strictEqual(Langs.fromAccept('fr-FR,ja;q=0.8,en;q=0.9'), 'en');
+  assert.strictEqual(Langs.fromAccept('sv-SE,ja;q=0.8,en;q=0.9'), 'en');
   assert.strictEqual(Langs.fromAccept('zh-TW,zh;q=0.9'), 'zh-Hant');
   assert.strictEqual(Langs.fromAccept('ja;q=0,ko;q=0.5'), 'ko');
-  assert.strictEqual(Langs.fromAccept('de'), null);
+  assert.strictEqual(Langs.fromAccept('sk'), null);
   assert.strictEqual(Langs.pick({ vi: 1, en: 2 }, 'ja'), 2, 'pick: ngôn ngữ thư mục chưa có → tiếng Anh');
   assert.strictEqual(Langs.pick({ vi: 1, en: 2 }, '__proto__'), 1, 'pick: mã lạ → tiếng Việt');
 });
@@ -77,11 +77,11 @@ function runI18n({ stored = null, languages = ['vi'], search = '', packs = null,
 test('i18n.js: chọn ngôn ngữ (trình duyệt, ?lang=, đã lưu); thiếu khoá thì tiếng Anh; ô chọn có đủ 8 ngôn ngữ', () => {
   assert.strictEqual(runI18n({ languages: ['zh-TW', 'en'] }).I18N.lang, 'zh-Hant');
   assert.strictEqual(runI18n({ languages: ['zh-CN'] }).I18N.lang, 'zh');
-  assert.strictEqual(runI18n({ languages: ['fr', 'ja-JP'] }).I18N.lang, 'ja');
+  assert.strictEqual(runI18n({ languages: ['sv', 'ja-JP'] }).I18N.lang, 'ja');
   assert.strictEqual(runI18n({ search: '?lang=zh-Hant', stored: 'vi' }).I18N.lang, 'zh-Hant');
   assert.strictEqual(runI18n({ search: '?x=1&lang=ko' }).I18N.lang, 'ko');
   assert.strictEqual(runI18n({ stored: 'cs', languages: ['vi'] }).I18N.lang, 'cs');
-  assert.strictEqual(runI18n({ stored: 'xx', languages: ['de'] }).I18N.lang, 'vi');
+  assert.strictEqual(runI18n({ stored: 'xx', languages: ['sk'] }).I18N.lang, 'vi');
   const { I18N, document } = runI18n({ stored: 'ja' });
   assert.strictEqual(JSON.stringify(I18N.LANGS.map((x) => x[1])), JSON.stringify(Langs.LIST.map((x) => x.name)));
   I18N.extend('vi', { k_a: 'Việt A', k_b: 'Việt B', k_c: 'Việt C {n}' });
@@ -115,7 +115,7 @@ test('i18n.js: hướng chữ (dir="rtl"), ngôn ngữ hidden chỉ mở bằng 
   assert.strictEqual(ar.document.documentElement.lang, 'ar');
   assert.strictEqual(ar.document.documentElement.dir, 'rtl');
   // Mã 3 chữ / có vùng vẫn nhận qua ?lang=
-  const fil = runI18n({ search: '?lang=fil', langsSrc: NL.addToLangs(src, NL.cldrInfo('fil')) });
+  const fil = runI18n({ search: '?lang=fil', langsSrc: NL.addToLangs(without(src, 'fil'), NL.cldrInfo('fil')) });
   assert.strictEqual(fil.I18N.lang, 'fil');
   assert.strictEqual(fil.document.documentElement.dir, 'ltr');
   // Số nhiều: 'khoá|few'… chọn theo loại số của ngôn ngữ; thiếu dạng thì khoá gốc; n không phải số thì khoá gốc

@@ -79,6 +79,10 @@
 @media (min-width: 900px) and (max-width: 1279px) {
   .tb-logo > span { display: none; }
   .tb-logo { margin-inline-end: 6px; }
+}
+/* Ô tìm thu về kính lúp tới 1519px, tab bớt đệm: từ 1280px ô tìm rộng + nút Đăng nhập / Đăng ký làm chữ tab bị cắt
+   (vi/de/fr/pt, báo cáo Laplace 03/12; tiếng Pháp "Créer un compte" dài nhất – đo ở e2e topbar) */
+@media (min-width: 900px) and (max-width: 1519px) {
   .tabbar > button { padding: 0 9px; }
   #tb-tools .tb-search { position: static; }
   #tb-tools .tb-search input { display: none; }

@@ -33,6 +33,7 @@ const { makeBroadcastPage } = require('./broadcast-page.js'); // Tường thuậ
 const { makeDomainMove } = require('./domain-move.js'); // chuyển tên miền không mất dữ liệu
 const Seo = require('./seo.js'); // canonical, hreflang, JSON-LD, robots.txt, sitemap.xml
 const { makeRelease } = require('./release.js'); // bản cài tải về mới nhất (trang giới thiệu about.html)
+const { makeAboutStats } = require('./about-stats.js'); // đếm lượt trang giới thiệu theo biến thể tiêu đề (không IP / cookie)
 
 const STATIC_DIR = path.resolve(__dirname, '..', '..', 'caro');
 const PNG_CACHE = 300;
@@ -115,6 +116,7 @@ function origin(req) {
 function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0', release = makeRelease({ repo: process.env.CARO_RELEASE_REPO }) }) {
   const B = bundle ? makeBundle(STATIC_DIR) : null; // gộp mã trang chính (web-bundle.js)
   const rum = new Rum(); // số đo tốc độ từ máy người chơi (rum.js)
+  const aboutStats = makeAboutStats({ store: store || (hub && hub.store) });
   const move = makeDomainMove({ clientIp }); // tên miền cũ → tên mới (domain-move.js)
   const seo = Seo.makeSeo({ hub }); // /robots.txt, /sitemap.xml
   const mcp = process.env.CARO_MCP === '0' ? null : require('./mcp/index.js').makeMcp({ hub, clientIp }); // connector MCP cho Claude (mcp/)
@@ -322,6 +324,7 @@ function makeHandler({ store, hub, bundle = process.env.CARO_BUNDLE !== '0', rel
     }
     if (mcp && url === '/mcp') return mcp(req, res);
     if (rum.handle(req, res, url, clientIp(req))) return;
+    if (aboutStats(req, res, url, clientIp(req))) return;
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); return res.end(); }
     if (url === '/healthz') { res.writeHead(200); return res.end('ok'); }
     if (url === '/.well-known/assetlinks.json') return serveAssetLinks(res);

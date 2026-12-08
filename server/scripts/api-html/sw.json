@@ -1,0 +1,36 @@
+{
+  "label": "Kiswahili",
+  "host": "kikoa-chako",
+  "title": "Caro x Gomoku – API ya umma",
+  "back": "Rudi kwenye mchezo",
+  "h1": "API ya umma (v1)",
+  "meta": "Data ya JSON ya kusoma tu kwa tovuti, roboti za Discord / Telegram na zana za takwimu.",
+  "chips": ["Kusoma tu", "Bila ufunguo", "CORS wazi", "OpenAPI 3.1"],
+  "rules_h": "Kanuni za jumla",
+  "rules": [
+    "URL ya msingi: <code>/api/v1</code> (kikoa sawa na ukurasa huu).",
+    "Kila anwani ya IP inaweza kutuma <strong>maombi 120 kwa dakika</strong>; ukizidi kikomo utapokea <code>429</code> pamoja na kichwa <code>Retry-After</code> (kwa sekunde).",
+    "Kila jibu lina <code>ETag</code>: lirudishe katika <code>If-None-Match</code> ili upate <code>304</code> (bila kupakua upya).",
+    "Hitilafu daima huonekana hivi: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Hakuna data binafsi: barua pepe, marafiki, wachezaji waliozuiwa, vifaa. Michezo ya hivi karibuni hurudishwa tu ikiwa historia ya michezo ya mchezaji ni ya umma; mashindano ya faragha, ya klabu na rasimu hayapatikani."
+  ],
+  "nota_h": "Uandishi wa visanduku",
+  "nota": "Ubao hauna mipaka. Visanduku vinaitwa kwenye fremu ya 15×15 kuzunguka katikati: safu wima a…o kutoka kushoto kwenda kulia, safu mlalo 1…15 kutoka chini kwenda juu, na katikati ni <code>h8</code>; nje ya fremu uhesabuji unaendelea (safu wima p, q…, safu mlalo 16…, safu mlalo 0, -1…). Katika JSON hatua ni <code>[x, y]</code>: x huongezeka kwenda kulia, y huongezeka kwenda chini, na <code>[0, 0]</code> = h8.",
+  "ep_h": "Sehemu za mwisho (endpoints)",
+  "col": ["Njia", "Hurudisha"],
+  "ex_h": "Mifano",
+  "spec": "Maelezo kamili (OpenAPI 3.1):",
+  "eps": [
+    "Wasifu wa umma: kiwango kwa kila kasi ya mchezo, ushindi / kushindwa / sare, matokeo ya mashindano",
+    "Historia ya kiwango: <code>[muda kwa ms, kiwango]</code> kwa kila kundi",
+    "Michezo ya hivi karibuni (<code>?max=1…50</code>); historia ya michezo isiyo ya umma → <code>\"hidden\": true</code>",
+    "Mchezo mmoja kwa kitambulisho chake cha kushiriki (kama kiungo cha marudio)",
+    "Mchezo kama maandishi yanayofanana na PGN katika uandishi wa Caro",
+    "Taarifa za mashindano ya umma",
+    "Msimamo wa mashindano",
+    "Wachezaji 50 bora (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Matangazo ya mashindano: michezo inayoendelea, msimamo, matokeo ya hivi karibuni (<code>key</code> = kitambulisho cha mashindano; nje ya mtandao: <code>o.</code> + kitambulisho)",
+    "Fumbo la siku (hubadilika saa 0:00 kwa saa za Vietnam; <code>?date=YYYY-MM-DD</code>)",
+    "Hati ya OpenAPI 3.1"
+  ]
+}

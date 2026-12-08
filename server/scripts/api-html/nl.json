@@ -1,0 +1,36 @@
+{
+  "label": "Nederlands",
+  "host": "jouw-domein",
+  "title": "Caro x Gomoku – openbare API",
+  "back": "Terug naar het spel",
+  "h1": "Openbare API (v1)",
+  "meta": "Alleen-lezen JSON-gegevens voor websites, Discord- / Telegram-bots en statistiektools.",
+  "chips": ["Alleen lezen", "Geen sleutel", "Open CORS", "OpenAPI 3.1"],
+  "rules_h": "Algemene regels",
+  "rules": [
+    "Basis-URL: <code>/api/v1</code> (hetzelfde domein als deze pagina).",
+    "Elk IP-adres mag <strong>120 verzoeken per minuut</strong> doen; daarboven krijg je <code>429</code> met de header <code>Retry-After</code> (in seconden).",
+    "Elk antwoord bevat een <code>ETag</code>: stuur die terug in <code>If-None-Match</code> om <code>304</code> te krijgen (niets opnieuw downloaden).",
+    "Fouten zien er altijd zo uit: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Geen privégegevens: geen e-mailadressen, vrienden, geblokkeerde spelers of apparaten. Recente partijen worden alleen teruggegeven als de partijgeschiedenis van de speler openbaar is; privé-, club- en concepttoernooien zijn niet beschikbaar."
+  ],
+  "nota_h": "Veldnotatie",
+  "nota": "Het bord is onbegrensd. Velden worden benoemd op een kader van 15×15 rond het midden: kolommen a…o van links naar rechts, rijen 1…15 van onder naar boven, en het midden is <code>h8</code>; buiten het kader loopt de nummering door (kolommen p, q…, rijen 16…, rijen 0, -1…). In JSON is een zet <code>[x, y]</code>: x loopt op naar rechts, y loopt op naar beneden, en <code>[0, 0]</code> = h8.",
+  "ep_h": "Endpoints",
+  "col": ["Pad", "Geeft terug"],
+  "ex_h": "Voorbeelden",
+  "spec": "Volledige beschrijving (OpenAPI 3.1):",
+  "eps": [
+    "Openbaar profiel: rating per speeltempo, winst / verlies / remise, toernooiresultaten",
+    "Ratinggeschiedenis: <code>[tijd in ms, rating]</code> per categorie",
+    "Recente partijen (<code>?max=1…50</code>); niet-openbare partijgeschiedenis → <code>\"hidden\": true</code>",
+    "Eén partij op deel-ID (zoals een link naar een herhaling)",
+    "Partij als PGN-achtige tekst in Caro-notatie",
+    "Informatie over een openbaar toernooi",
+    "Stand van een toernooi",
+    "Top 50 spelers (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Toernooiuitzending: lopende partijen, stand, laatste resultaten (<code>key</code> = toernooi-ID; offline: <code>o.</code> + ID)",
+    "Puzzel van de dag (wisselt om 0:00 Vietnamese tijd; <code>?date=YYYY-MM-DD</code>)",
+    "OpenAPI 3.1-document"
+  ]
+}

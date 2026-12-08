@@ -31,6 +31,23 @@ const { boardPng } = require('../../../server/src/png.js');
   ok(await g.evaluate(() => document.getElementById('auth').open && document.getElementById('auth-form').classList.contains('register')), 'bấm Đăng ký: mở hộp thoại tạo tài khoản');
   await g.keyboard.press('Escape');
   ok(!gErr.length, 'khách: không lỗi JS ' + gErr.join(' | '));
+  // Khách, màn hình rộng: chữ tab không bị cắt (báo cáo Laplace 03/12: 1280px vi/de/fr/pt cắt chữ khi ô tìm hiện đủ rộng)
+  for (const lang of ['vi', 'de', 'fr', 'es', 'pt', 'en']) {
+    const c = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await c.addInitScript((l) => localStorage.setItem('caro.lang', l), lang);
+    const q = await c.newPage();
+    await q.goto(`http://localhost:${PORT}/?lang=${lang}`);
+    await sleep(700);
+    for (const w of [1280, 1366, 1440, 1520, 1920]) {
+      await q.setViewportSize({ width: w, height: 800 });
+      await sleep(150);
+      const cut = await q.evaluate(() => [...document.querySelectorAll('.tabbar > button')].filter((b) => b.offsetParent)
+        .flatMap((b) => [b, ...b.querySelectorAll('span')]).filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim()));
+      const auth = await visible(q, '#tb-auth [data-auth="login"]');
+      ok(!cut.length && auth, `khách ${lang} ${w}px: chữ tab không bị cắt, còn nút Đăng nhập ${cut.join(' | ')}`);
+    }
+    await c.close();
+  }
 
   // ---------------------------------------------------------------- 2. Hai tài khoản; tìm kỳ thủ
   const a = await user('vi', 'tb_an', 1280);
