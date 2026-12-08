@@ -25,7 +25,7 @@ window.I18N.extend('fil', {
   a11y_no_threat: "Wala pang banta",
   a11y_none: "Wala pang tira",
   a11y_cell_empty: "{cell}: bakante",
-  a11y_cell_stone: "{cell}: piyesa ni {p}",
+  a11y_cell_stone: "{cell}: bato ni {p}",
   a11y_cant: "Hindi maitira sa {cell}: hindi mo pa tira o may laman na ang kahon",
   a11y_bad_cmd: "Hindi kilalang utos. Mag-type ng pangalan ng kahon (hal. h8) o \"help\"",
   a11y_input: "Kahon o utos (hal. h8)",
