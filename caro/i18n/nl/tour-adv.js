@@ -1,0 +1,22 @@
+// Nederlands (nl) – bản dịch của caro/i18n-tour-adv.js (docs/dich/nl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('nl', {
+  tadv_settings: 'Geavanceerde instellingen',
+  tadv_title: 'Geavanceerde instellingen',
+  tadv_back_quick: 'Snel formulier',
+  tadv_tab_basic: 'Basisinfo',
+  tadv_tab_format: 'Opzet',
+  tadv_tab_games: 'Partijen',
+  tadv_tab_reg: 'Inschrijving en aanmelding',
+  tadv_tab_access: 'Zichtbaarheid en toegang',
+  tadv_help_basic: 'De naam en beschrijving verschijnen in de toernooilijst en op de toernooipagina.',
+  tadv_help_format: 'Kies een sjabloon of combineer tot 3 fasen. Het aantal wedstrijden en de geschatte tijd worden onderaan direct bijgewerkt.',
+  tadv_help_games: 'Geldt voor elke partij van het toernooi.',
+  tadv_help_reg: 'Starttijd, maximaal aantal spelers, aanmelding vóór de start en plaatsing.',
+  tadv_help_access: 'Wie het toernooi in de lijst ziet en wie mag meedoen.',
+  draft_reset: 'Resetten',
+  tour_name_required: 'Geef het toernooi een naam.',
+  tour_bad_max: 'Het maximaal aantal spelers moet tussen {lo} en {hi} liggen.',
+  est_line: '≈ {m} wedstrijden · {w} ronden · ongeveer {t} (met {n} spelers)',
+  est_arena: 'Arena · {t} · tot {n} spelers',
+  est_hm: '{h} u {m} min',
+});

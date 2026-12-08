@@ -1,0 +1,21 @@
+// Nederlands (nl) – bản dịch của caro/i18n-fairplay.js (docs/dich/nl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('nl', {
+  fp_title: 'Fairplaycontrole',
+  fp_hint: 'Partijen om te controleren. De cijfers zijn alleen ter referentie: er wordt niets automatisch bestraft, een beheerder beslist.',
+  fp_open_n: 'Wachten op controle: {n} partijen',
+  fp_empty: 'Geen partijen in deze lijst.',
+  fp_st_open: 'Te controleren',
+  fp_st_reviewed: 'Gecontroleerd',
+  fp_st_dismissed: 'Afgewezen',
+  fp_st_all: 'Alle',
+  fp_why_blur: 'Verliet vaak het tabblad',
+  fp_why_tour_top: 'Topbord van toernooi',
+  fp_why_report: 'Gemeld voor valsspelen',
+  fp_blur: 'tabblad {n} keer verlaten, {s} s',
+  fp_stats: 'overeenkomst met engine {m}% · gemiddelde daling {l}% · nauwkeurigheid {a}% ({n} zetten)',
+  fp_analyze: 'Vergelijken met engine',
+  fp_running: 'Analyseren…',
+  fp_mark_reviewed: 'Gecontroleerd',
+  fp_mark_dismissed: 'Afwijzen',
+  fp_alarm: 'Waarschuwing: in de afgelopen 24 uur is de fairplaycontrole voor geen van de {n} partijen tussen accounts afgerond. Controleer het serverlog.',
+});

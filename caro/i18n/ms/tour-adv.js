@@ -1,0 +1,22 @@
+// Melayu (ms) – bản dịch của caro/i18n-tour-adv.js (docs/dich/ms.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ms', {
+  tadv_settings: 'Tetapan lanjutan',
+  tadv_title: 'Tetapan lanjutan',
+  tadv_back_quick: 'Borang ringkas',
+  tadv_tab_basic: 'Maklumat asas',
+  tadv_tab_format: 'Format',
+  tadv_tab_games: 'Permainan',
+  tadv_tab_reg: 'Pendaftaran & daftar masuk',
+  tadv_tab_access: 'Keterlihatan & akses',
+  tadv_help_basic: 'Nama dan penerangan dipaparkan dalam senarai kejohanan dan pada halaman kejohanan.',
+  tadv_help_format: 'Pilih pratetap atau gabungkan hingga 3 peringkat. Bilangan perlawanan dan anggaran masa dikemas kini secara langsung di bahagian bawah.',
+  tadv_help_games: 'Terpakai pada setiap permainan dalam kejohanan.',
+  tadv_help_reg: 'Masa mula, had pemain, daftar masuk sebelum bermula dan susunan pilihan.',
+  tadv_help_access: 'Siapa melihat kejohanan dalam senarai dan siapa boleh menyertai.',
+  draft_reset: 'Set semula',
+  tour_name_required: 'Sila namakan kejohanan.',
+  tour_bad_max: 'Had pemain mestilah antara {lo} dan {hi}.',
+  est_line: '≈ {m} perlawanan · {w} pusingan · kira-kira {t} (dengan {n} pemain)',
+  est_arena: 'Arena · {t} · hingga {n} pemain',
+  est_hm: '{h} j {m} min',
+});
