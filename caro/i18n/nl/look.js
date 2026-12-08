@@ -1,0 +1,23 @@
+// Nederlands (nl) – bản dịch của caro/i18n-look.js (docs/dich/nl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('nl', {
+  board_style: 'Bord',
+  board_color: 'Bordkleur',
+  board_paper: 'Papier (volgt thema)',
+  board_wood: 'Hout',
+  board_green: 'Groen',
+  board_blue: 'Blauw',
+  board_night: 'Nacht',
+  piece_style: 'Stukken',
+  pieces_classic: 'Dunne X/O',
+  pieces_bold: 'Dikke X/O',
+  pieces_stones: 'Zwarte / witte stenen',
+  sound_style: 'Geluidsstijl',
+  sound_classic: 'Standaard',
+  sound_wood: 'Houtklop',
+  sound_soft: 'Zacht',
+  set_g_game: 'Spel',
+  set_g_display: 'Weergave',
+  set_g_sound: 'Geluid en bediening',
+  set_motion: 'Minder beweging',
+  set_motion_hint: 'Zet animaties van stukken, winnende rij, draaien en verschuiven van het bord uit. Volgt standaard de instelling van je apparaat.',
+});

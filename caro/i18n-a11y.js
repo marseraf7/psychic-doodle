@@ -13,7 +13,7 @@
     a11y_keys: 'Phím tắt',
     a11y_k_move: 'Dời ô đang chọn (giữ Shift: 5 ô)',
     a11y_k_place: 'Đánh vào ô đang chọn',
-    a11y_k_undo: 'Đi lại',
+    a11y_k_undo: 'Hoàn tác',
     a11y_k_new: 'Ván mới',
     a11y_k_flip: 'Quay bàn 90°',
     a11y_k_an: 'Phân tích ván',

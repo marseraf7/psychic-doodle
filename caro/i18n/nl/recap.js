@@ -1,0 +1,23 @@
+// Nederlands (nl) – bản dịch của caro/i18n-recap.js (docs/dich/nl.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('nl', {
+  rc_title: 'Terugblik',
+  rc_t_month: 'Maand',
+  rc_t_year: 'Jaar',
+  rc_year: 'Jaar {y}',
+  rc_prev: 'Vorige periode',
+  rc_next: 'Volgende periode',
+  rc_empty: 'Nog geen partijen in deze periode.',
+  rc_dl: 'Remise / verloren',
+  rc_streak: 'Langste winstreeks',
+  rc_days: 'Speeldagen',
+  rc_pz: 'Opgeloste puzzels',
+  rc_storm: 'Storm-record',
+  rc_fav_rule: 'Favoriete regelset: {rule} ({n} partijen)',
+  rc_fav_pool: 'Favoriete bedenktijd: {pool} ({n} partijen)',
+  rc_best: 'Beste overwinning: tegen {name} ({r} punten)',
+  rc_best_anon: 'Beste overwinning: tegen een tegenstander met rating {r}',
+  rc_opp: 'Vaakst gespeelde tegenstander: {name} ({n} partijen)',
+  rc_note: 'Gebaseerd op de partijen die in je account zijn opgeslagen. Puzzels en Storm komen van dit apparaat. Namen van tegenstanders worden alleen getoond als jullie allebei je partijgeschiedenis openbaar delen. Maanden, jaren en speeldagen volgen de tijdzone van je apparaat.',
+  rc_note_local: 'Gebaseerd op de partijen die op dit apparaat zijn opgeslagen. Maanden, jaren en speeldagen volgen de tijdzone van je apparaat.',
+  rc_share: 'Afbeelding van terugblik delen',
+});

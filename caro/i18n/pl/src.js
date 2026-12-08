@@ -14,4 +14,11 @@ window.I18N.extend('pl', {
   src_games: 'Partie online',
   src_empty: 'Na razie brak danych.',
   src_na: '–',
+  src_about: 'Strona powitalna (test nagłówków)',
+  src_about_hint: 'Każde urządzenie dostaje losowo nagłówek A, B lub C. Odsetki liczone są od liczby wyświetleń; tylko łączne liczniki, bez plików cookie, adresy IP nie są zapisywane.',
+  src_about_v: 'Nagłówek',
+  src_about_view: 'Wyświetlenia',
+  src_about_try: 'Wypróbowali planszę',
+  src_about_play: 'Kliknęli „Graj”',
+  src_about_dl: 'Kliknęli „Pobierz”',
 });

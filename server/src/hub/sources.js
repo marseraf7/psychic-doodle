@@ -5,7 +5,8 @@
  *                          khách vừa đăng ký / đăng nhập thì tài khoản (chưa có dòng nào) nhận nguồn của khách
  *   srcGames(pids)      – gọi khi ván online xong (rooms.js)
  *   srcSweep(now)       – gọi mỗi phút từ core.sweep: dọn dữ liệu cũ mỗi ngày một lần
- *   on_srcStats         – bảng cho quản trị viên (requireAdmin): 30 ngày, người mới / D1 / D7 / số ván mỗi người theo nguồn
+ *   on_srcStats         – bảng cho quản trị viên (requireAdmin): 30 ngày, người mới / D1 / D7 / số ván mỗi người theo nguồn,
+ *                          kèm số đếm trang giới thiệu theo biến thể tiêu đề (about: store-about.js, ghi ở about-stats.js)
  * Không lưu IP / UA; không có API công khai. Lỗi CSDL ở đây không được làm hỏng đăng nhập / ván đấu (chỉ ghi log).
  */
 'use strict';
@@ -52,6 +53,7 @@ class Sources {
     if (now - (this.srcPrunedAt || 0) < 24 * 3600 * 1000) return false;
     this.srcPrunedAt = now;
     this.srcSafe(() => this.store.srcPrune(now));
+    this.srcSafe(() => this.store.aboutPrune(now));
     return true;
   }
 
@@ -60,6 +62,7 @@ class Sources {
     const n = Number.isInteger(days) && days >= 7 && days <= MAX_REPORT_DAYS ? days : 30;
     this.srcSafe(() => this.store.srcPrune());
     const r = this.srcSafe(() => this.store.srcReport(n)) || { sources: [], refs: [], daily: [], days: n };
+    r.about = this.srcSafe(() => this.store.aboutReport(n)) || { variants: [], daily: [] }; // trang giới thiệu (store-about.js)
     conn.send({ t: 'srcStats', ...r });
   }
 }

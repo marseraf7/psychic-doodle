@@ -1,0 +1,23 @@
+// Filipino (fil) – bản dịch của caro/i18n-look.js (docs/dich/fil.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fil', {
+  board_style: 'Board',
+  board_color: 'Kulay ng board',
+  board_paper: 'Papel (sumusunod sa tema)',
+  board_wood: 'Kahoy',
+  board_green: 'Berde',
+  board_blue: 'Asul',
+  board_night: 'Gabi',
+  piece_style: 'Mga piyesa',
+  pieces_classic: 'Manipis na X/O',
+  pieces_bold: 'Makapal na X/O',
+  pieces_stones: 'Itim / puting bato',
+  sound_style: 'Istilo ng tunog',
+  sound_classic: 'Default',
+  sound_wood: 'Katok sa kahoy',
+  sound_soft: 'Malambot',
+  set_g_game: 'Laro',
+  set_g_display: 'Display',
+  set_g_sound: 'Tunog at kontrol',
+  set_motion: 'Bawasan ang galaw',
+  set_motion_hint: 'Pinapatay ang animasyon ng piyesa, linya ng panalo, pag-ikot at pag-slide ng board. Sumusunod sa setting ng device mo bilang default.',
+});

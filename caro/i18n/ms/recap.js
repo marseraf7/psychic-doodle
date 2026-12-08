@@ -1,0 +1,23 @@
+// Bahasa Melayu (ms) – bản dịch của caro/i18n-recap.js (docs/dich/ms.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ms', {
+  rc_title: "Imbasan",
+  rc_t_month: "Bulan",
+  rc_t_year: "Tahun",
+  rc_year: "Tahun {y}",
+  rc_prev: "Tempoh sebelumnya",
+  rc_next: "Tempoh seterusnya",
+  rc_empty: "Belum ada permainan dalam tempoh ini.",
+  rc_dl: "Seri / kalah",
+  rc_streak: "Rentetan kemenangan terpanjang",
+  rc_days: "Hari bermain",
+  rc_pz: "Teka-teki diselesaikan",
+  rc_storm: "Rekod Storm",
+  rc_fav_rule: "Peraturan kegemaran: {rule} ({n} permainan)",
+  rc_fav_pool: "Kawalan masa kegemaran: {pool} ({n} permainan)",
+  rc_best: "Kemenangan terbaik: menentang {name} ({r} mata)",
+  rc_best_anon: "Kemenangan terbaik: menentang lawan berpenarafan {r}",
+  rc_opp: "Lawan paling kerap: {name} ({n} permainan)",
+  rc_note: "Berdasarkan permainan yang disimpan dalam akaun anda. Teka-teki dan Storm datang dari peranti ini. Nama lawan hanya dipaparkan jika anda berdua berkongsi sejarah permainan secara umum. Bulan, tahun dan hari bermain mengikut zon waktu peranti anda.",
+  rc_note_local: "Berdasarkan permainan yang disimpan pada peranti ini. Bulan, tahun dan hari bermain mengikut zon waktu peranti anda.",
+  rc_share: "Kongsi imej imbasan",
+});

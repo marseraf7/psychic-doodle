@@ -38,7 +38,7 @@ window.I18N.extend('pt', {
   qs_look_mode: 'Esquema de cores',
   qs_off: 'Sem som',
   tb_register: 'Cadastrar-se',
-  ps_placeholder: 'Buscar jogadores…',
+  ps_placeholder: 'Buscar jogador…',
   ps_none: 'Nenhum jogador encontrado',
   ps_min: 'Digite pelo menos 2 caracteres',
   ps_offline: 'Conecte-se ao servidor para buscar jogadores',

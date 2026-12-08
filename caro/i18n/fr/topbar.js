@@ -38,7 +38,7 @@ window.I18N.extend('fr', {
   qs_look_mode: 'Palette de couleurs',
   qs_off: 'Muet',
   tb_register: 'Créer un compte',
-  ps_placeholder: 'Rechercher des joueurs…',
+  ps_placeholder: 'Trouver un joueur…',
   ps_none: 'Aucun joueur trouvé',
   ps_min: 'Saisissez au moins 2 caractères',
   ps_offline: 'Connectez-vous au serveur pour rechercher des joueurs',

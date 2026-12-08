@@ -17,6 +17,13 @@
     src_games: 'Ván online',
     src_empty: 'Chưa có số liệu.',
     src_na: '–',
+    src_about: 'Trang giới thiệu (thử tiêu đề)',
+    src_about_hint: 'Mỗi máy được một tiêu đề A / B / C ngẫu nhiên. Tỉ lệ tính trên số lượt xem; đếm gộp, không cookie, không lưu IP.',
+    src_about_v: 'Tiêu đề',
+    src_about_view: 'Lượt xem',
+    src_about_try: 'Đi thử',
+    src_about_play: 'Bấm Chơi',
+    src_about_dl: 'Bấm tải',
   });
   I.extend('en', {
     src_title: 'Player sources',
@@ -33,6 +40,13 @@
     src_games: 'Online games',
     src_empty: 'No data yet.',
     src_na: '–',
+    src_about: 'About page (headline test)',
+    src_about_hint: 'Each device gets headline A, B or C at random. Rates are per page view; aggregate counts only, no cookies, no IP addresses stored.',
+    src_about_v: 'Headline',
+    src_about_view: 'Views',
+    src_about_try: 'Tried the board',
+    src_about_play: 'Clicked Play',
+    src_about_dl: 'Clicked download',
   });
   I.extend('ru', {
     src_title: 'Источники игроков',
@@ -49,6 +63,13 @@
     src_games: 'Партии онлайн',
     src_empty: 'Данных пока нет.',
     src_na: '–',
+    src_about: 'Страница «О игре» (проверка заголовков)',
+    src_about_hint: 'Каждое устройство случайно получает заголовок A, B или C. Доли считаются от числа просмотров; только общие счётчики, без cookie, IP-адреса не хранятся.',
+    src_about_v: 'Заголовок',
+    src_about_view: 'Просмотры',
+    src_about_try: 'Попробовали доску',
+    src_about_play: 'Нажали «Играть»',
+    src_about_dl: 'Нажали «Скачать»',
   });
   I.extend('zh', {
     src_title: '玩家来源',
@@ -65,5 +86,12 @@
     src_games: '在线对局',
     src_empty: '暂无数据。',
     src_na: '–',
+    src_about: '介绍页（标题测试）',
+    src_about_hint: '每台设备随机分到标题 A、B 或 C。比例按浏览次数计算；只记总数，不用 Cookie，不保存 IP。',
+    src_about_v: '标题',
+    src_about_view: '浏览',
+    src_about_try: '试玩棋盘',
+    src_about_play: '点击“开始游戏”',
+    src_about_dl: '点击下载',
   });
 })();

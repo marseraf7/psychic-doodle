@@ -1,0 +1,22 @@
+// Marathi (mr) – bản dịch của caro/i18n-tour-adv.js (docs/dich/mr.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('mr', {
+  tadv_settings: 'प्रगत सेटिंग्ज',
+  tadv_title: 'प्रगत सेटिंग्ज',
+  tadv_back_quick: 'झटपट फॉर्म',
+  tadv_tab_basic: 'मूलभूत माहिती',
+  tadv_tab_format: 'स्वरूप',
+  tadv_tab_games: 'डाव',
+  tadv_tab_reg: 'नोंदणी आणि चेक-इन',
+  tadv_tab_access: 'दृश्यता आणि प्रवेश',
+  tadv_help_basic: 'नाव आणि वर्णन स्पर्धांच्या यादीत आणि स्पर्धेच्या पानावर दिसतात.',
+  tadv_help_format: 'तयार नमुना निवडा किंवा जास्तीत जास्त 3 टप्पे एकत्र करा. सामन्यांची संख्या आणि अंदाजे वेळ खाली लगेच अपडेट होतात.',
+  tadv_help_games: 'स्पर्धेतील प्रत्येक डावाला लागू.',
+  tadv_help_reg: 'सुरुवातीची वेळ, खेळाडूंची कमाल संख्या, सुरुवातीपूर्वी चेक-इन आणि मानांकन.',
+  tadv_help_access: 'यादीत स्पर्धा कोणाला दिसते आणि कोण सामील होऊ शकतो.',
+  draft_reset: 'रीसेट करा',
+  tour_name_required: 'कृपया स्पर्धेला नाव द्या.',
+  tour_bad_max: 'खेळाडूंची कमाल संख्या {lo} ते {hi} दरम्यान हवी.',
+  est_line: '≈ {m} सामने · {w} फेऱ्या · सुमारे {t} ({n} खेळाडूंसह)',
+  est_arena: 'अरेना · {t} · जास्तीत जास्त {n} खेळाडू',
+  est_hm: '{h} तास {m} मिनिटे',
+});

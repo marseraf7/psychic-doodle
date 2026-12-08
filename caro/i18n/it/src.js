@@ -14,4 +14,11 @@ window.I18N.extend('it', {
   src_games: 'Partite online',
   src_empty: 'Ancora nessun dato.',
   src_na: '–',
+  src_about: 'Pagina di presentazione (test dei titoli)',
+  src_about_hint: 'Ogni dispositivo riceve a caso il titolo A, B o C. Le percentuali sono calcolate sulle visualizzazioni; solo conteggi complessivi, niente cookie, nessun indirizzo IP memorizzato.',
+  src_about_v: 'Titolo',
+  src_about_view: 'Visualizzazioni',
+  src_about_try: 'Hanno provato la scacchiera',
+  src_about_play: 'Hanno premuto «Gioca»',
+  src_about_dl: 'Hanno premuto Scarica',
 });

@@ -14,4 +14,11 @@ window.I18N.extend('id', {
   src_games: 'Permainan online',
   src_empty: 'Belum ada data.',
   src_na: '–',
+  src_about: 'Halaman perkenalan (uji judul)',
+  src_about_hint: 'Setiap perangkat mendapat judul A, B, atau C secara acak. Persentase dihitung per tayangan halaman; hanya hitungan total, tanpa cookie, alamat IP tidak disimpan.',
+  src_about_v: 'Judul',
+  src_about_view: 'Tayangan',
+  src_about_try: 'Mencoba papan',
+  src_about_play: 'Menekan "Main"',
+  src_about_dl: 'Menekan unduh',
 });

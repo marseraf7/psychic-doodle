@@ -20,6 +20,7 @@ const { StatsStore } = require('./store-stats.js'); // đọc ván cho thống k
 const { LeagueStore } = require('./store-league.js'); // hạng đấu tuần
 const { FairplayStore } = require('./store-fairplay.js'); // soát chơi đẹp: rời tab, hàng chờ quản trị
 const { SourcesStore } = require('./store-sources.js'); // nguồn người chơi (thống kê theo src)
+const { AboutStore } = require('./store-about.js'); // số đếm trang giới thiệu (không IP / cookie)
 const { CorrStore } = require('./store-corr.js'); // ván chơi theo lượt (C1)
 const { ClassStore } = require('./store-class.js'); // lớp học / nghiên cứu (C2)
 const { WeeklyStore } = require('./store-weekly.js'); // giải tuần: số thứ tự #N, giữ chỗ mỗi lần giải
@@ -449,7 +450,8 @@ async function dummyCheckPassword(password) {
 // + đọc ván cho thống kê (store-stats.js) + hạng đấu tuần (store-league.js) + soát chơi đẹp (store-fairplay.js)
 // + chơi theo lượt (store-corr.js – C1) + lớp học / nghiên cứu (store-class.js – C2) + giải tuần (store-weekly.js)
 // + liên kết Telegram / VK (store-hostlinks.js) + báo cáo nội dung / nhật ký xử lý (store-moderation.js) + xuất dữ liệu cá nhân (store-export.js)
-for (const part of [Sessions, ClubStore, OTourStore, ProgressStore, StatsStore, LeagueStore, FairplayStore, CorrStore, ClassStore, SourcesStore, WeeklyStore, HostLinkStore, ModerationStore, ExportStore]) for (const name of Object.getOwnPropertyNames(part.prototype)) {
+// + số đếm trang giới thiệu theo biến thể tiêu đề (store-about.js)
+for (const part of [Sessions, ClubStore, OTourStore, ProgressStore, StatsStore, LeagueStore, FairplayStore, CorrStore, ClassStore, SourcesStore, AboutStore, WeeklyStore, HostLinkStore, ModerationStore, ExportStore]) for (const name of Object.getOwnPropertyNames(part.prototype)) {
   if (name !== 'constructor') Object.defineProperty(Store.prototype, name, Object.getOwnPropertyDescriptor(part.prototype, name));
 }
 

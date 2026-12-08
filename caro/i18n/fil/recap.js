@@ -1,0 +1,23 @@
+// Filipino (fil) – bản dịch của caro/i18n-recap.js (docs/dich/fil.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('fil', {
+  rc_title: "Recap",
+  rc_t_month: "Buwan",
+  rc_t_year: "Taon",
+  rc_year: "Taong {y}",
+  rc_prev: "Nakaraang panahon",
+  rc_next: "Susunod na panahon",
+  rc_empty: "Wala pang laro sa panahong ito.",
+  rc_dl: "Tabla / talo",
+  rc_streak: "Pinakamahabang sunod-sunod na panalo",
+  rc_days: "Mga araw na naglaro",
+  rc_pz: "Mga nasagot na palaisipan",
+  rc_storm: "Record sa Storm",
+  rc_fav_rule: "Paboritong patakaran: {rule} ({n} laro)",
+  rc_fav_pool: "Paboritong time control: {pool} ({n} laro)",
+  rc_best: "Pinakamagandang panalo: laban kay {name} ({r} puntos)",
+  rc_best_anon: "Pinakamagandang panalo: laban sa kalabang may rating na {r}",
+  rc_opp: "Pinakamadalas na kalaban: {name} ({n} laro)",
+  rc_note: "Batay sa mga larong naka-save sa account mo. Galing sa device na ito ang Mga Palaisipan at Storm. Ipinapakita lang ang pangalan ng kalaban kung pareho ninyong ibinabahagi nang publiko ang kasaysayan ng laro. Sumusunod ang mga buwan, taon at araw na naglaro sa time zone ng device mo.",
+  rc_note_local: "Batay sa mga larong naka-save sa device na ito. Sumusunod ang mga buwan, taon at araw na naglaro sa time zone ng device mo.",
+  rc_share: "Ibahagi ang larawan ng recap",
+});

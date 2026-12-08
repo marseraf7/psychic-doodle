@@ -1,0 +1,23 @@
+// Telugu (te) – bản dịch của caro/i18n-look.js (docs/dich/te.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('te', {
+  board_style: 'బోర్డు',
+  board_color: 'బోర్డు రంగు',
+  board_paper: 'కాగితం (థీమ్ ప్రకారం)',
+  board_wood: 'చెక్క',
+  board_green: 'ఆకుపచ్చ',
+  board_blue: 'నీలం',
+  board_night: 'రాత్రి',
+  piece_style: 'పావులు',
+  pieces_classic: 'సన్నని X/O',
+  pieces_bold: 'మందమైన X/O',
+  pieces_stones: 'నలుపు / తెలుపు రాళ్లు',
+  sound_style: 'ధ్వని శైలి',
+  sound_classic: 'డిఫాల్ట్',
+  sound_wood: 'చెక్క తట్టు',
+  sound_soft: 'మృదువైన',
+  set_g_game: 'ఆట',
+  set_g_display: 'ప్రదర్శన',
+  set_g_sound: 'ధ్వని, నియంత్రణలు',
+  set_motion: 'కదలికలు తగ్గించు',
+  set_motion_hint: 'పావులు, గెలుపు గీత, తిప్పడం, బోర్డు జారడం యానిమేషన్లను ఆపివేస్తుంది. డిఫాల్ట్‌గా మీ పరికరం సెట్టింగ్‌ను అనుసరిస్తుంది.',
+});

@@ -14,4 +14,11 @@ window.I18N.extend('ko', {
   src_games: '온라인 대국',
   src_empty: '아직 데이터가 없어요.',
   src_na: '–',
+  src_about: '소개 페이지(제목 테스트)',
+  src_about_hint: '기기마다 제목 A, B, C 중 하나가 무작위로 보여요. 비율은 조회 수 기준이며, 합계만 세고 쿠키를 쓰지 않으며 IP 주소도 저장하지 않아요.',
+  src_about_v: '제목',
+  src_about_view: '조회 수',
+  src_about_try: '판 체험',
+  src_about_play: '‘대국’ 누름',
+  src_about_dl: '내려받기 누름',
 });

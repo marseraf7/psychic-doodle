@@ -1,0 +1,23 @@
+// Tamil (ta) – bản dịch của caro/i18n-look.js (docs/dich/ta.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ta', {
+  board_style: 'பலகை',
+  board_color: 'பலகையின் நிறம்',
+  board_paper: 'காகிதம் (தோற்றத்தைப் பின்பற்றும்)',
+  board_wood: 'மரம்',
+  board_green: 'பச்சை',
+  board_blue: 'நீலம்',
+  board_night: 'இரவு',
+  piece_style: 'காய்கள்',
+  pieces_classic: 'மெல்லிய X/O',
+  pieces_bold: 'தடித்த X/O',
+  pieces_stones: 'கருப்பு / வெள்ளைக் கற்கள்',
+  sound_style: 'ஒலி வகை',
+  sound_classic: 'இயல்புநிலை',
+  sound_wood: 'மரத் தட்டு',
+  sound_soft: 'மென்மை',
+  set_g_game: 'ஆட்டம்',
+  set_g_display: 'காட்சி',
+  set_g_sound: 'ஒலி & கட்டுப்பாடுகள்',
+  set_motion: 'அசைவைக் குறை',
+  set_motion_hint: 'காய், வெற்றி வரிசை, சுழற்சி மற்றும் பலகை நகர்வு அசைவூட்டங்களை அணைக்கும். இயல்பாக உங்கள் சாதன அமைப்பைப் பின்பற்றும்.',
+});

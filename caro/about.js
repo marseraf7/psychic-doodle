@@ -3,6 +3,10 @@
  * nút tải nổi bật theo máy đang dùng, video giới thiệu, bàn cờ chơi thử (about-board.js).
  * Chữ tiếng Việt nằm sẵn trong HTML (máy tìm kiếm đọc được, không chạy JS vẫn đủ); ngôn ngữ khác ở about-i18n-a.js / -b.js.
  * Ngôn ngữ ẩn (status 'hidden' trong langs.js) chưa có bản dịch trang này → tiếng Anh.
+ * Thử tiêu đề: 3 biến thể h1 (a = 'h1', b = 'h1_b', c = 'h1_c'), mỗi máy bốc ngẫu nhiên một lần và nhớ (localStorage chỉ giữ
+ * một chữ cái, không gửi đi kèm mã nào); ?h=a|b|c để xem thử. Đếm lượt: xem trang / đi thử một nước / bấm Chơi / bấm tải →
+ * POST /api/about/ev (server/src/about-stats.js: chỉ cộng số theo ngày × biến thể, không IP / cookie). Bật "Do Not Track"
+ * hoặc Global Privacy Control thì không gửi gì.
  */
 (function () {
   'use strict';
@@ -25,6 +29,42 @@
     return ok(q) || ok(saved) || fromNav || 'en';
   }
   let lang = pickLang();
+
+  // ---- Biến thể tiêu đề đang thử (A/B/C)
+  const HV = ['a', 'b', 'c'];
+  const hv = (() => {
+    let q = null, v = null;
+    try { q = new URLSearchParams(location.search).get('h'); } catch (e) { /* URL lạ */ }
+    if (HV.includes(q)) return q;
+    try { v = localStorage.getItem('caro.about.h'); } catch (e) { /* chế độ riêng tư */ }
+    if (!HV.includes(v)) {
+      v = HV[Math.floor(Math.random() * HV.length)];
+      try { localStorage.setItem('caro.about.h', v); } catch (e) { /* không nhớ được: lần sau bốc lại */ }
+    }
+    return v;
+  })();
+  const h1 = $('h1[data-k]');
+  if (h1 && hv !== 'a') h1.dataset.k = 'h1_' + hv;
+  const noTrack = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  const sent = new Set();
+  function ev(e) {
+    if (noTrack || sent.has(e)) return;
+    sent.add(e);
+    const body = JSON.stringify({ v: hv, e });
+    const url = (window.CARO_SERVER || '') + '/api/about/ev';
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return; // chuỗi → text/plain: không cần preflight
+      fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+    } catch (e2) { /* không gửi được thì thôi */ }
+  }
+  ev('view');
+  // Bấm Chơi (mọi link vào game) / bấm tải bản cài: đếm một lần mỗi lượt mở trang
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    if (a.dataset.asset) ev('dl');
+    else if (a.getAttribute('href') === './') ev('play');
+  });
   const T = (k, vars) => {
     const s = (lang !== 'vi' && PACKS[lang] && PACKS[lang][k]) || (lang !== 'vi' && PACKS.en && PACKS.en[k]) || VI[k] || k;
     return vars ? s.replace(/\{(\w+)\}/g, (m, v) => (v in vars ? vars[v] : m)) : s;
@@ -123,7 +163,7 @@
   let board = null;
   let status = 'try_you';
   if (window.CaroMini) {
-    board = window.CaroMini.mount($('#mini'), { t: (k) => T(k), onStatus: (k) => { status = k; $('#try-status').textContent = T(k); } });
+    board = window.CaroMini.mount($('#mini'), { t: (k) => T(k), onStatus: (k) => { status = k; $('#try-status').textContent = T(k); if (k === 'try_bot') ev('try'); } });
     board.relabel = () => { $('#try-status').textContent = T(status); };
     $('#try-new').addEventListener('click', () => board.reset());
   }

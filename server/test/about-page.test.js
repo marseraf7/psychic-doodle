@@ -11,6 +11,7 @@ const html = fs.readFileSync(path.join(CARO, 'about.html'), 'utf8');
 global.CaroAboutI18n = undefined;
 require('../../caro/about-i18n-a.js');
 require('../../caro/about-i18n-b.js');
+require('../../caro/about-i18n-c.js');
 const P = globalThis.CaroAboutI18n;
 const Mini = require('../../caro/about-board.js');
 const LG = require('../../caro/langs.js');
@@ -55,7 +56,7 @@ test('HTML: không script nội tuyến chạy được (CSP), JSON-LD hợp l�
 
 test('service worker có đủ file trang, CACHE đã đổi; sitemap có trang', () => {
   const sw = fs.readFileSync(path.join(CARO, 'sw.js'), 'utf8');
-  for (const f of ['about.html', 'about.css', 'about.js', 'about-board.js', 'about-i18n-a.js', 'about-i18n-b.js']) {
+  for (const f of ['about.html', 'about.css', 'about.js', 'about-board.js', 'about-i18n-a.js', 'about-i18n-b.js', 'about-i18n-c.js']) {
     assert.ok(sw.includes(`'${f}'`), `sw.js FILES thiếu ${f}`);
     assert.ok(fs.existsSync(path.join(CARO, f)), `không có file ${f}`);
   }

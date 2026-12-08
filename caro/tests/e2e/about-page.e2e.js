@@ -19,7 +19,7 @@ const { setup, sleep } = require('./helpers.js');
     p.on('pageerror', (e) => errs.push(String(e)));
     p.on('console', (m) => { if (m.type() === 'error' && !/favicon|404|net::ERR/.test(m.text())) errs.push(m.text()); });
     if (release !== undefined) await p.route('**/api/release', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(release) }));
-    await p.goto(`${base}/about.html${lang ? '?lang=' + lang : ''}`);
+    await p.goto(`${base}/about.html?h=a${lang ? '&lang=' + lang : ''}`); // h=a: tiêu đề gốc (không bốc ngẫu nhiên)
     await sleep(400);
     return { p, ctx, errs };
   }
@@ -82,11 +82,32 @@ const { setup, sleep } = require('./helpers.js');
   }
 
   // ---- Mọi ngôn ngữ đang hiện ở 390px: không tràn, không lộ {x}
-  for (const lang of ['ja', 'ko', 'cs', 'zh-Hant', 'ru']) {
+  for (const lang of ['ja', 'ko', 'cs', 'zh-Hant', 'ru', 'es', 'pt', 'fr', 'de']) {
     const { p, ctx } = await open(390, lang, { release: { tag: null } });
     const o = await overflow(p);
     ok(o <= 0 && !(await rawVars(p)), `390px ${lang}: không tràn (${o}px), không lộ {x}`);
     await ctx.close();
+  }
+
+  // ---- Thử tiêu đề: ?h=b → tiêu đề B; gửi "view" một lần, bấm Chơi gửi "play"; giữ biến thể khi đổi ngôn ngữ
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+    const p = await ctx.newPage();
+    const evs = [];
+    await p.route('**/api/about/ev', (r) => { evs.push(JSON.parse(r.request().postData() || '{}')); r.fulfill({ status: 204 }); });
+    await p.goto(`${base}/about.html?lang=vi&h=b`); await sleep(400);
+    ok(/thẳng hàng là thắng/.test(await p.textContent('h1')), 'tiêu đề B (vi)');
+    await p.selectOption('#lang', 'de'); await sleep(200);
+    ok(/Fünf in einer Reihe/.test(await p.textContent('h1')), 'tiêu đề B (de) sau khi đổi ngôn ngữ');
+    await p.evaluate(() => { document.querySelector('a[data-k="nav_play"]').addEventListener('click', (e) => e.preventDefault()); });
+    await p.click('a[data-k="nav_play"]'); await sleep(300);
+    ok(evs.filter((e) => e.e === 'view').length === 1 && evs.some((e) => e.e === 'play' && e.v === 'b'), 'gửi view một lần + play, đúng biến thể ' + JSON.stringify(evs));
+    await ctx.close();
+  }
+  // ---- Số đếm thật trên máy chủ: POST /api/about/ev → 204
+  {
+    const r = await fetch(`${base}/api/about/ev`, { method: 'POST', body: '{"v":"a","e":"view"}', headers: { 'content-type': 'text/plain' } });
+    ok(r.status === 204, `/api/about/ev nhận số đếm (${r.status})`);
   }
 
   // ---- Máy chủ thật: /api/release trả JSON (không mạng ra ngoài trong CI → { tag: null } hoặc bản thật)

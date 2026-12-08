@@ -1,0 +1,21 @@
+// Kiswahili (sw) – bản dịch của caro/i18n-fairplay.js (docs/dich/sw.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('sw', {
+  fp_title: 'Ukaguzi wa mchezo wa haki',
+  fp_hint: 'Michezo ya kukagua. Takwimu ni za marejeo tu: hakuna adhabu ya moja kwa moja, msimamizi ndiye anayeamua.',
+  fp_open_n: 'Inasubiri ukaguzi: michezo {n}',
+  fp_empty: 'Hakuna michezo katika orodha hii.',
+  fp_st_open: 'Za kukagua',
+  fp_st_reviewed: 'Zimekaguliwa',
+  fp_st_dismissed: 'Zimetupiliwa',
+  fp_st_all: 'Zote',
+  fp_why_blur: 'Aliacha kichupo mara nyingi',
+  fp_why_tour_top: 'Ubao wa juu wa mashindano',
+  fp_why_report: 'Ameripotiwa kwa udanganyifu',
+  fp_blur: 'aliacha kichupo mara {n}, sekunde {s}',
+  fp_stats: 'kulingana na injini {m}% · upungufu wa wastani {l}% · usahihi {a}% (hatua {n})',
+  fp_analyze: 'Linganisha na injini',
+  fp_running: 'Inachanganua…',
+  fp_mark_reviewed: 'Imekaguliwa',
+  fp_mark_dismissed: 'Tupilia mbali',
+  fp_alarm: 'Onyo: katika saa 24 zilizopita, ukaguzi wa mchezo wa haki haujakamilika kwa yoyote kati ya michezo {n} kati ya akaunti. Angalia kumbukumbu za seva.',
+});

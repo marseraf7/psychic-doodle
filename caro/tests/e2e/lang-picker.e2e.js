@@ -1,6 +1,6 @@
 /*
  * Kiểm thử trình duyệt: ô chọn ngôn ngữ (caro/lang-picker.js) và nền đa ngôn ngữ (docs/quy-trinh-them-ngon-ngu.md).
- *   1. 8 ngôn ngữ hiện có: tên tự gọi + tên theo ngôn ngữ giao diện, nhãn "Bản dịch máy" cho status 'mt-draft', không ô tìm,
+ *   1. 12 ngôn ngữ hiện có: tên tự gọi + tên theo ngôn ngữ giao diện, nhãn "Bản dịch máy" cho status 'mt-draft', không ô tìm,
  *      không tràn ngang ở 390px; đổi ngôn ngữ thì nhãn đổi theo.
  *   2. Danh sách dài (giả lập thêm 15 ngôn ngữ bằng new-lang.js, chặn langs.js): có ô tìm, tìm bỏ dấu / theo mã, không thấy
  *      thì hiện "Không tìm thấy"; ngôn ngữ 'hidden' không có trong danh sách.
@@ -46,18 +46,18 @@ const ROOT = path.join(__dirname, '..', '..');
   })));
   const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
-  // ---------------------------------------------------------------- 1. 8 ngôn ngữ hiện có
+  // ---------------------------------------------------------------- 1. 12 ngôn ngữ hiện có
   const p1 = await open('vi');
   await toLangPage(p1);
   let r = await rows(p1);
-  ok(r.length === 8, '8 ngôn ngữ trong ô chọn: ' + r.map((x) => x.code).join(' '));
+  ok(r.length === 12, '12 ngôn ngữ trong ô chọn: ' + r.map((x) => x.code).join(' '));
   ok(r.find((x) => x.code === 'vi').checked, 'đang chọn tiếng Việt');
   const mt = r.filter((x) => /Bản dịch máy/.test(x.sub)).map((x) => x.code).sort().join(' ');
-  ok(mt === 'cs ja ko zh-Hant', 'nhãn "Bản dịch máy" đúng các ngôn ngữ mt-draft: ' + mt);
+  ok(mt === 'cs de es fr ja ko pt zh-Hant', 'nhãn "Bản dịch máy" đúng các ngôn ngữ mt-draft: ' + mt);
   ok(/Tiếng Nhật/.test(r.find((x) => x.code === 'ja').sub) && r.find((x) => x.code === 'ja').name === '日本語', 'tên tự gọi + tên tiếng Việt: ' + JSON.stringify(r.find((x) => x.code === 'ja')));
   ok(r.find((x) => x.code === 'vi').sub === '', 'tiếng Việt khi giao diện tiếng Việt: không lặp tên');
   ok(r.every((x) => x.lang), 'mọi tên có lang="…"');
-  ok(!(await p1.$('#lang-list .lang-q')), '8 ngôn ngữ: không có ô tìm');
+  ok(!(await p1.$('#lang-list .lang-q')), '12 ngôn ngữ (dưới 20): không có ô tìm');
   ok(await noHScroll(p1), 'không tràn ngang ở 390px');
   await shot(p1, 'lang-picker-vi-390.png');
   await p1.click('#lang-list label:has(input[value="en"])');
@@ -124,10 +124,11 @@ const ROOT = path.join(__dirname, '..', '..');
     await gotoRetry(p, `http://localhost:${PORT}/${page}`, { waitUntil: 'domcontentloaded' });
     await sleep(300);
     const nav = await p.$$eval('.langs a', (a) => a.map((x) => x.getAttribute('href').slice(1)));
-    ok(nav.length >= 8 && ['es', 'pt', 'fr', 'de'].every((c) => !nav.includes(c)), `${page}: thanh ngôn ngữ không có es / pt / fr / de (hidden): ${nav.join(' ')}`);
-    await p.goto(`http://localhost:${PORT}/${page}#es`, { waitUntil: 'domcontentloaded' });
+    ok(nav.length >= 12 && ['es', 'pt', 'fr', 'de'].every((c) => nav.includes(c)) && ['nl', 'ms', 'th', 'sw'].every((c) => !nav.includes(c)),
+      `${page}: thanh ngôn ngữ có es / pt / fr / de, không có nl / ms / th / sw (hidden): ${nav.join(' ')}`);
+    await p.goto(`http://localhost:${PORT}/${page}#nl`, { waitUntil: 'domcontentloaded' });
     await sleep(300);
-    ok(await p.evaluate(() => { const s = document.getElementById('es'); return !!s && !s.hidden && s.lang === 'es'; }), `${page}#es: mở được mục tiếng Tây Ban Nha bằng link`);
+    ok(await p.evaluate(() => { const s = document.getElementById('nl'); return !!s && !s.hidden && s.lang === 'nl'; }), `${page}#nl: mở được mục tiếng Hà Lan bằng link`);
     await ctx.close();
   }
 

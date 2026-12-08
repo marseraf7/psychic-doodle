@@ -1,0 +1,21 @@
+// Bahasa Melayu (ms) – bản dịch của caro/i18n-fairplay.js (docs/dich/ms.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ms', {
+  fp_title: "Semakan permainan adil",
+  fp_hint: "Permainan untuk disemak. Angka ini hanya sebagai rujukan: tiada hukuman automatik, pentadbir yang memutuskan.",
+  fp_open_n: "Menunggu semakan: {n} permainan",
+  fp_empty: "Tiada permainan dalam senarai ini.",
+  fp_st_open: "Perlu disemak",
+  fp_st_reviewed: "Sudah disemak",
+  fp_st_dismissed: "Ditolak",
+  fp_st_all: "Semua",
+  fp_why_blur: "Kerap meninggalkan tab",
+  fp_why_tour_top: "Papan teratas kejohanan",
+  fp_why_report: "Dilaporkan menipu",
+  fp_blur: "meninggalkan tab {n} kali, {s} s",
+  fp_stats: "padanan enjin {m}% · purata kejatuhan {l}% · ketepatan {a}% ({n} langkah)",
+  fp_analyze: "Bandingkan dengan enjin",
+  fp_running: "Menganalisis…",
+  fp_mark_reviewed: "Sudah disemak",
+  fp_mark_dismissed: "Tolak",
+  fp_alarm: "Amaran: dalam 24 jam lalu, semakan permainan adil tidak selesai bagi mana-mana daripada {n} permainan antara akaun. Semak log pelayan.",
+});

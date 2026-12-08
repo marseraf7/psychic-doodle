@@ -1,0 +1,22 @@
+// Thai (th) – bản dịch của caro/i18n-tour-adv.js (docs/dich/th.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('th', {
+  tadv_settings: 'การตั้งค่าขั้นสูง',
+  tadv_title: 'การตั้งค่าขั้นสูง',
+  tadv_back_quick: 'ฟอร์มด่วน',
+  tadv_tab_basic: 'ข้อมูลพื้นฐาน',
+  tadv_tab_format: 'รูปแบบ',
+  tadv_tab_games: 'เกม',
+  tadv_tab_reg: 'สมัครและเช็กอิน',
+  tadv_tab_access: 'การมองเห็นและสิทธิ์เข้า',
+  tadv_help_basic: 'ชื่อและคำอธิบายจะแสดงในรายการทัวร์นาเมนต์และหน้าทัวร์นาเมนต์',
+  tadv_help_format: 'เลือกแบบสำเร็จรูปหรือรวมได้สูงสุด 3 ช่วง จำนวนแมตช์และเวลาโดยประมาณอัปเดตทันทีด้านล่าง',
+  tadv_help_games: 'ใช้กับทุกเกมของทัวร์นาเมนต์',
+  tadv_help_reg: 'เวลาเริ่ม จำนวนผู้เล่นสูงสุด เช็กอินก่อนเริ่ม และการจัดลำดับมือวาง',
+  tadv_help_access: 'ใครเห็นทัวร์นาเมนต์ในรายการและใครเข้าร่วมได้',
+  draft_reset: 'รีเซ็ต',
+  tour_name_required: 'โปรดตั้งชื่อทัวร์นาเมนต์',
+  tour_bad_max: 'จำนวนผู้เล่นสูงสุดต้องอยู่ระหว่าง {lo} ถึง {hi}',
+  est_line: '≈ {m} แมตช์ · {w} รอบ · ประมาณ {t} (ผู้เล่น {n} คน)',
+  est_arena: 'อารีนา · {t} · สูงสุด {n} คน',
+  est_hm: '{h} ชม. {m} นาที',
+});

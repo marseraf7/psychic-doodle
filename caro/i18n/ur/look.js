@@ -1,0 +1,23 @@
+// Urdu (ur) – bản dịch của caro/i18n-look.js (docs/dich/ur.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ur', {
+  board_style: 'بورڈ',
+  board_color: 'بورڈ کا رنگ',
+  board_paper: 'کاغذ (تھیم کے مطابق)',
+  board_wood: 'لکڑی',
+  board_green: 'سبز',
+  board_blue: 'نیلا',
+  board_night: 'رات',
+  piece_style: 'مہرے',
+  pieces_classic: 'باریک X/O',
+  pieces_bold: 'موٹے X/O',
+  pieces_stones: 'کالے / سفید پتھر',
+  sound_style: 'آواز کا انداز',
+  sound_classic: 'پہلے سے طے شدہ',
+  sound_wood: 'لکڑی کی دستک',
+  sound_soft: 'نرم',
+  set_g_game: 'کھیل',
+  set_g_display: 'ڈسپلے',
+  set_g_sound: 'آواز اور کنٹرول',
+  set_motion: 'حرکت کم کریں',
+  set_motion_hint: 'مہروں، جیتنے والی لکیر، گھمانے اور بورڈ سرکنے کی اینیمیشن بند کرتا ہے۔ پہلے سے آپ کے آلے کی سیٹنگ کے مطابق۔',
+});

@@ -14,4 +14,11 @@ window.I18N.extend('cs', {
   src_games: 'Online hry',
   src_empty: 'Zatím žádná data.',
   src_na: '–',
+  src_about: 'Úvodní stránka (test titulků)',
+  src_about_hint: 'Každé zařízení dostane náhodně titulek A, B nebo C. Podíly se počítají z počtu zobrazení; jen souhrnné počty, bez cookies, IP adresy se neukládají.',
+  src_about_v: 'Titulek',
+  src_about_view: 'Zobrazení',
+  src_about_try: 'Vyzkoušeli desku',
+  src_about_play: 'Klikli na „Hrát“',
+  src_about_dl: 'Klikli na stažení',
 });

@@ -1,0 +1,36 @@
+{
+  "label": "Filipino",
+  "host": "iyong-domain",
+  "title": "Caro x Gomoku – Pampublikong API",
+  "back": "Bumalik sa laro",
+  "h1": "Pampublikong API (v1)",
+  "meta": "Read-only na JSON data para sa mga website, bot sa Discord / Telegram at mga tool sa istatistika.",
+  "chips": ["Read-only", "Walang key", "Bukas na CORS", "OpenAPI 3.1"],
+  "rules_h": "Mga pangkalahatang patakaran",
+  "rules": [
+    "Base URL: <code>/api/v1</code> (parehong domain ng pahinang ito).",
+    "Bawat IP address ay may <strong>120 request bawat minuto</strong>; kapag lumampas, makakatanggap ka ng <code>429</code> na may header na <code>Retry-After</code> (sa segundo).",
+    "May <code>ETag</code> ang bawat sagot: ipadala itong muli sa <code>If-None-Match</code> para makakuha ng <code>304</code> (walang muling pag-download).",
+    "Laging ganito ang hitsura ng mga error: <code>{\"error\": \"not_found\", \"message\": \"Not found\"}</code>.",
+    "Walang pribadong data: walang email, kaibigan, naka-block na manlalaro o device. Ibinabalik lang ang mga huling laro kapag pampubliko ang kasaysayan ng laro ng manlalaro; hindi makukuha ang mga pribado, pang-club at draft na torneo."
+  ],
+  "nota_h": "Notasyon ng mga parisukat",
+  "nota": "Walang hangganan ang board. Pinapangalanan ang mga parisukat sa isang 15×15 na frame sa paligid ng gitna: mga column a…o mula kaliwa pakanan, mga row 1…15 mula ibaba pataas, at <code>h8</code> ang gitna; sa labas ng frame, nagpapatuloy ang bilang (mga column p, q…, mga row 16…, mga row 0, -1…). Sa JSON, ang isang tira ay <code>[x, y]</code>: lumalaki ang x pakanan, lumalaki ang y pababa, at <code>[0, 0]</code> = h8.",
+  "ep_h": "Mga endpoint",
+  "col": ["Path", "Ibinabalik"],
+  "ex_h": "Mga halimbawa",
+  "spec": "Buong paglalarawan (OpenAPI 3.1):",
+  "eps": [
+    "Pampublikong profile: rating sa bawat bilis ng laro, panalo / talo / tabla, mga resulta sa torneo",
+    "Kasaysayan ng rating: <code>[oras sa ms, rating]</code> sa bawat kategorya",
+    "Mga huling laro (<code>?max=1…50</code>); hindi pampublikong kasaysayan ng laro → <code>\"hidden\": true</code>",
+    "Isang laro ayon sa share ID nito (gaya ng link ng replay)",
+    "Isang laro bilang tekstong parang PGN sa notasyon ng Caro",
+    "Impormasyon ng pampublikong torneo",
+    "Standings ng torneo",
+    "Top 50 na manlalaro (<code>?pool=bullet|blitz|rapid|classical</code>)",
+    "Live ng torneo: mga larong kasalukuyang nilalaro, standings, mga huling resulta (<code>key</code> = ID ng torneo; offline: <code>o.</code> + ID)",
+    "Palaisipan ng araw (nagpapalit sa 0:00 oras ng Vietnam; <code>?date=YYYY-MM-DD</code>)",
+    "Dokumentong OpenAPI 3.1"
+  ]
+}

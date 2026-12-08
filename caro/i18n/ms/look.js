@@ -1,0 +1,23 @@
+// Melayu (ms) – bản dịch của caro/i18n-look.js (docs/dich/ms.md). Bản dịch máy / AI, chưa có người bản xứ soát.
+window.I18N.extend('ms', {
+  board_style: 'Papan',
+  board_color: 'Warna papan',
+  board_paper: 'Kertas (ikut tema)',
+  board_wood: 'Kayu',
+  board_green: 'Hijau',
+  board_blue: 'Biru',
+  board_night: 'Malam',
+  piece_style: 'Buah',
+  pieces_classic: 'X/O nipis',
+  pieces_bold: 'X/O tebal',
+  pieces_stones: 'Batu hitam / putih',
+  sound_style: 'Gaya bunyi',
+  sound_classic: 'Lalai',
+  sound_wood: 'Ketukan kayu',
+  sound_soft: 'Lembut',
+  set_g_game: 'Permainan',
+  set_g_display: 'Paparan',
+  set_g_sound: 'Bunyi & kawalan',
+  set_motion: 'Kurangkan gerakan',
+  set_motion_hint: 'Mematikan animasi buah, garisan menang, putaran dan gelongsor papan. Secara lalai ikut tetapan peranti anda.',
+});

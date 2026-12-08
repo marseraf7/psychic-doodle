@@ -14,4 +14,11 @@ window.I18N.extend('fr', {
   src_games: 'Parties en ligne',
   src_empty: 'Pas encore de données.',
   src_na: '–',
+  src_about: 'Page de présentation (test des titres)',
+  src_about_hint: 'Chaque appareil reçoit au hasard le titre A, B ou C. Les taux sont calculés par page vue ; comptages globaux uniquement, sans cookies, aucune adresse IP n’est conservée.',
+  src_about_v: 'Titre',
+  src_about_view: 'Vues',
+  src_about_try: 'Ont essayé le plateau',
+  src_about_play: 'Ont cliqué sur « Jouer »',
+  src_about_dl: 'Ont cliqué sur Télécharger',
 });
