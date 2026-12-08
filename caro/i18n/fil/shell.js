@@ -52,7 +52,7 @@ window.I18N.extend('fil', {
   mu_you: "Ikaw",
   matchui_drag_hint: "I-drag ang toolbar at ang button na Bawiin ang tira mismo sa preview – agad na nalalapat sa totoong laro ang mga pagbabago.",
   matchui_reset: "Ibalik sa default",
-  focus_mode: "Focus mode",
+  focus_mode: "Mode na naka-focus",
   menu: "Menu",
   menu_rotate: "Iikot ang board",
   menu_draft_x: "Draft na bato X",
