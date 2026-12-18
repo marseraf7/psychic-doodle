@@ -174,7 +174,8 @@ Mã máy chủ: `server.js` (WebSocket), `src/web.js` (HTTP: file tĩnh, ảnh x
 `evals.js` (bộ nhớ chấm Rapfi dùng chung – lưu trữ ở `src/evalcache.js`).
 Tin nhắn loại `X` do phương thức `on_X` xử lý.
 
-Cần **Node.js 22.13 trở lên** (dùng SQLite có sẵn trong Node, không phải cài thêm CSDL).
+Cần **Node.js 22.13 trở lên** để chạy (dùng SQLite có sẵn trong Node, không phải cài thêm CSDL); máy chủ thật nên từ
+**22.24.0** (bản vá bảo mật 09/12/2026, mức tối thiểu `NODE_MIN` trong `deploy/node-version.sh`).
 
 Biến môi trường:
 
@@ -234,7 +235,9 @@ khởi động lại; bản mới không chạy được thì tự quay lại b�
 **Tự cập nhật** (`deploy/caro-update.timer` + `caro-update.service`, `install.sh` / `update.sh` tự cài): 10 phút một lần
 máy chủ chạy `update.sh --auto` – không có code mới thì thôi; có code mới (vd. vừa gộp PR vào nhánh máy chủ đang dùng)
 thì sao lưu, cập nhật, khởi động lại như chạy tay. Đang có ván đấu (hỏi `/api/stats`) thì hoãn để không làm người chơi
-mất kết nối giữa ván, tối đa 60 phút rồi cập nhật luôn. Xem nhật ký: `journalctl -u caro-update -n 50`; lịch:
+mất kết nối giữa ván, tối đa 60 phút rồi cập nhật luôn. Mỗi lần chạy cũng kiểm **bản Node.js**: dưới `NODE_MIN`
+(`deploy/node-version.sh`) thì nâng gói `nodejs` bằng apt (tối đa 1 tiếng thử một lần) rồi khởi động lại, cũng hoãn khi
+đang có ván – vì `unattended-upgrades` chỉ lấy bản vá từ kho Ubuntu, không nâng Node cài từ kho NodeSource. Xem nhật ký: `journalctl -u caro-update -n 50`; lịch:
 `systemctl list-timers caro-update`; tắt: `sudo systemctl disable --now caro-update.timer` (chạy tay sau đó không bật lại).
 
 Repo riêng tư: clone bằng *deploy key* (khoá chỉ đọc, GitHub → Settings → Deploy keys), rồi

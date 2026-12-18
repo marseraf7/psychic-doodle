@@ -21,34 +21,34 @@ main() {
 
   [ "$AUTO" = 1 ] || install_timer "$REPO"
   ensure_nets "$REPO"
+  # Node dưới mức có vá bảo mật thì nâng gói nodejs (node-version.sh); nâng xong thì đánh dấu cần khởi động lại caro,
+  # dấu này còn đến khi khởi động lại thành công (kể cả khi phải hoãn vì đang có ván).
+  # shellcheck source=server/deploy/node-version.sh
+  . "$REPO/server/deploy/node-version.sh"
+  local NODE_RESTART=/var/lib/caro-update/node-restart rc=0
+  ensure_node || rc=$?
+  if [ "$rc" = 10 ]; then install -d -m 700 "$(dirname "$NODE_RESTART")"; : > "$NODE_RESTART"; fi
 
   git fetch --quiet origin
   local OLD TARGET
   OLD="$(git rev-parse HEAD)"
   TARGET="$(git rev-parse '@{u}')"
   if [ "$OLD" = "$TARGET" ]; then
+    if [ -e "$NODE_RESTART" ]; then
+      if [ "$AUTO" = 1 ] && hold_for_games "$PENDING" "Đã nâng Node.js"; then return 0; fi
+      say "Khởi động lại với Node.js $(node -v)"
+      systemctl restart caro
+      healthy || die "Máy chủ không chạy sau khi nâng Node.js – xem: journalctl -u caro -n 100"
+      rm -f "$NODE_RESTART"
+      echo "Xong: máy chủ chạy Node.js $(node -v)."
+    fi
     rm -f "$PENDING"
     [ "$AUTO" = 1 ] || echo "Đã là bản mới nhất ($OLD)."
     return 0
   fi
   git merge-base --is-ancestor "$OLD" "$TARGET" || die "Không cập nhật được (nhánh trên máy đã bị sửa tay?). Không thay đổi gì."
 
-  if [ "$AUTO" = 1 ]; then
-    # Đang có ván: khởi động lại sẽ làm người chơi mất kết nối giữa ván – hoãn, chờ lần hẹn sau
-    local games now first
-    games="$(curl -fsS --max-time 5 http://127.0.0.1:8080/api/stats 2>/dev/null | sed -n 's/.*"games":\([0-9]*\).*/\1/p')"
-    now="$(date +%s)"
-    if [ "${games:-0}" -gt 0 ]; then
-      install -d -m 700 "$(dirname "$PENDING")"
-      [ -s "$PENDING" ] || echo "$now" > "$PENDING"
-      first="$(cat "$PENDING")"
-      if [ $((now - first)) -lt 3600 ]; then
-        echo "Có code mới nhưng đang có $games ván – hoãn cập nhật."
-        return 0
-      fi
-      echo "Đã hoãn 60 phút mà vẫn còn $games ván – cập nhật luôn."
-    fi
-  fi
+  if [ "$AUTO" = 1 ] && hold_for_games "$PENDING" "Có code mới"; then return 0; fi
 
   say "Sao lưu dữ liệu"
   install -d -o root -g root -m 700 /var/backups/caro
@@ -69,6 +69,7 @@ main() {
   (cd server && npm ci --omit=dev --no-audit --no-fund)
   systemctl restart caro
   if healthy; then
+    rm -f "$NODE_RESTART"
     say "Xong: $(git log -1 --format='%h %s')"
     return 0
   fi
@@ -78,7 +79,25 @@ main() {
   git reset --quiet --hard "$OLD"
   (cd server && npm ci --omit=dev --no-audit --no-fund)
   systemctl restart caro
-  if healthy; then echo "Đã quay lại bản cũ, máy chủ chạy bình thường."; else die "Bản cũ cũng không chạy – xem: journalctl -u caro -n 100"; fi
+  if healthy; then rm -f "$NODE_RESTART"; echo "Đã quay lại bản cũ, máy chủ chạy bình thường."; else die "Bản cũ cũng không chạy – xem: journalctl -u caro -n 100"; fi
+  return 1
+}
+
+# hold_for_games <tệp hẹn> <lý do>: đang có ván thì trả 0 (= hoãn, chờ lần hẹn sau), vì khởi động lại sẽ làm người chơi mất
+# kết nối giữa ván. Hoãn tối đa 60 phút tính từ lần đầu thấy việc cần làm, quá thì trả 1 (làm luôn).
+hold_for_games() {
+  local pending="$1" why="$2" games now first
+  games="$(curl -fsS --max-time 5 http://127.0.0.1:8080/api/stats 2>/dev/null | sed -n 's/.*"games":\([0-9]*\).*/\1/p')"
+  [ "${games:-0}" -gt 0 ] || return 1
+  now="$(date +%s)"
+  install -d -m 700 "$(dirname "$pending")"
+  [ -s "$pending" ] || echo "$now" > "$pending"
+  first="$(cat "$pending")"
+  if [ $((now - first)) -lt 3600 ]; then
+    echo "$why nhưng đang có $games ván – hoãn khởi động lại."
+    return 0
+  fi
+  echo "Đã hoãn 60 phút mà vẫn còn $games ván – làm luôn."
   return 1
 }
 

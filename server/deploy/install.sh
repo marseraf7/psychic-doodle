@@ -36,12 +36,14 @@ apt-get -y -q upgrade
 apt-get -y -q install git curl ca-certificates gnupg sqlite3 ufw fail2ban python3-systemd unattended-upgrades \
   debian-keyring debian-archive-keyring apt-transport-https
 
-node_ok() { command -v node >/dev/null && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=13)?0:1)'; }
+# NODE_MIN, node_ok: bản tối thiểu có vá bảo mật (server/deploy/node-version.sh, update.sh dùng chung)
+# shellcheck source=server/deploy/node-version.sh
+. "$REPO/server/deploy/node-version.sh"
 if ! node_ok; then
-  say "Cài Node.js 22"
+  say "Cài / nâng Node.js 22 (tối thiểu $NODE_MIN)"
   curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   apt-get -y -q install nodejs
-  node_ok || die "Node.js phải từ 22.13 trở lên (hiện có: $(node -v 2>/dev/null || echo không có))"
+  node_ok || die "Node.js phải từ $NODE_MIN trở lên (hiện có: $(node -v 2>/dev/null || echo không có))"
 fi
 
 if ! command -v caddy >/dev/null; then
